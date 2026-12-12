@@ -1,204 +1,107 @@
-# FocusBill - Professional Time Tracking & Invoicing Extension
+# FocusBill ? Focus. Track. Bill.
 
-## 🎉 Latest Updates
+FocusBill is a Chrome Manifest V3 extension for solo freelancers: focus on a task, track work by client and project, review billable time, and turn it into an invoice. The core workflow works locally and offline, without an account.
 
-**Version 2.1 - Critical Bug Fixes:**
-- 🐛 **Fixed: No time logs found** - Resolved client ID mismatch causing invoice generation to fail
-- 🐛 **Fixed: Website blocking** - Enhanced blocking logic and added state persistence
-- ✨ **Added: x.com blocking** - Twitter's new domain now included in blocked sites
-- 🔧 **Better debugging** - Console logs help troubleshoot issues (see DEBUG_GUIDE.md)
+## Latest version: 2.6.0
 
-**Version 2.0 - Professional PDF Invoices:**
-- ✨ **Beautiful PDF Invoices** - Generate professional, designed invoices with one click
-- 📄 **Print-Ready Format** - Perfect formatting for printing or saving as PDF
-- 💼 **Professional Design** - Modern gradient header, organized layout, and clear typography
-- 📥 **Easy Download** - Download as PDF or print directly from the invoice page
-- 📋 **Text Copy Option** - Still includes plain text copy for quick emails
+The repository contains version **2.6.0**. This does not mean that version has been published to the Chrome Web Store.
 
-## 🔧 All Fixed Issues
+### What's new
 
-### 1. ✅ Timer Persistence Fixed
-**Problem:** Timer was resetting when you clicked outside the popup or changed tabs.
+- **Unbilled Work:** group entries by client/project, filter by inclusive local date ranges, select work, and preview billable hours and value.
+- **Entry review:** correct kept work minutes and task descriptions, or exclude non-billable work. Older entries without reliable invoice links require explicit historical review.
+- **Safer invoices:** source-entry IDs, exact rates and amounts are saved on finalized lines. Repeated clicks and overlapping selections cannot finalize the same entries twice locally. Changing a client's rate does not change a finalized invoice.
+- **Clear invoice states:** save drafts, finalize reviewed work, and mark invoices paid. Only drafts can be deleted; finalized history is retained. Invoice numbers no longer depend on the number of existing invoices.
+- **Reliable countdown recovery:** saved session identity prevents duplicate logs; paused time and breaks are not billed, and delayed completion is capped at the planned session duration.
+- **Faster popup:** project selection, recent client/project combinations, and **Resume last task**.
+- **Offline printing:** **Print / Save as PDF** uses the browser's print dialog, with no external PDF library or internet connection required.
+- **Reduced permissions:** no all-site host permissions, automatic all-site content scripts, or `webNavigation` permission.
 
-**Solution:** 
-- Timer state is now saved to Chrome storage every 5 seconds
-- When you reopen the popup, the timer automatically resumes from where it left off
-- Works even if you close and reopen the browser!
+**Cloud-sync limitation:** version 2.6.0 pauses cloud sync after new timer/billing work is saved or entries are reviewed. Existing local data is retained. Cross-device billing needs a server upgrade and is not included in this build. This is a local/offline release, not a seamless upgrade for users relying on cloud sync.
 
-### 2. ✅ Website Blocking Fixed
-**Problem:** Blocked websites weren't actually being blocked.
+See the [changelog](./CHANGELOG.md) and [implementation and verification report](./BILLING-IMPLEMENTATION.md) for details and remaining limitations.
 
-**Solution:**
-- Added missing `webNavigation` permission to manifest.json
-- Improved blocking logic to handle various URL formats (with/without www, subdomains, etc.)
-- Added better error handling and logging for debugging
+## Install or test in Chrome / Brave
 
-### 3. ✅ Professional Invoice Generation
-**Problem:** Invoices were plain text files with poor formatting.
+1. Download or clone this repository and extract it if necessary.
+2. For testing, use a separate browser profile so existing FocusBill data stays separate.
+3. Open `chrome://extensions` in Chrome or `brave://extensions` in Brave.
+4. Enable **Developer mode**, click **Load unpacked**, and select the repository folder containing [manifest.json](./manifest.json).
+5. Pin FocusBill through the browser's Extensions menu and open it.
 
-**Solution:**
-- Created beautiful HTML invoice template with professional design
-- Integrated html2pdf.js for easy PDF generation
-- Modern purple gradient design matching the app theme
-- Clear line items, totals, and payment terms
-- Print-optimized layout
+For an existing unpacked installation using the same folder, click **Reload** on its extension card after updating the files, then reopen the popup and dashboard. Do not uninstall an existing installation just to update it: uninstalling can remove its local data. Use the dashboard's data export before migrating valuable records. An unpacked installation does not automatically inherit a Web Store installation's data.
 
-## 📦 Installation Instructions
+## Track work and create an invoice
 
-1. **Open Chrome Extensions Page:**
-   - Go to `chrome://extensions/`
-   - Enable "Developer mode" (toggle in top-right corner)
+1. Open the popup and add or select a client with an hourly rate.
+2. Optionally select a project, enter a task description, and click **Start Focus**.
+3. Close and reopen the popup as needed. Use **Pause**, **Resume**, or **Stop** to control the session.
+4. Open **Full Dashboard ? Sessions ? Unbilled Work**.
+5. Set the date range. Dates use your local timezone, include both endpoints, and assign a session to the date it started.
+6. Use **Review / correct** to adjust work minutes or the task description. Choose whether the entry is billable. For older entries, check historical invoices before confirming that the work has not already been billed.
+7. Select reviewed entries for one client and check the total. Choose **Save draft** or **Finalize selected work**.
+8. Open the invoice from **Invoices**. Click **Print / Save as PDF**, then choose **Save as PDF** in the browser's print dialog.
 
-2. **Remove Old Version (if installed):**
-   - Find "FocusBill" in your extensions list
-   - Click "Remove" to uninstall the old version
+For a quick check, create a client at $120/hour, record a short session, and correct it to 30 billable minutes. The preview should be $60. After finalization, changing the client's rate must leave that invoice at $60.
 
-3. **Load Updated Extension:**
-   - Click "Load unpacked"
-   - Select the folder containing these files
-   - The extension should now appear in your extensions list
+Drafts do not reserve entries. Finalizing a draft checks whether its time or rates changed or another invoice already claimed the work. Recreate a draft if its preview is stale. Finalized work cannot be edited or deleted through the billing workflow.
 
-4. **Pin to Toolbar (Recommended):**
-   - Click the puzzle piece icon in Chrome toolbar
-   - Find FocusBill and click the pin icon
-   - This makes it easier to access
+Selected-work invoices currently have no tax or discount. **Fixed / milestone invoice** remains available on the Invoices screen with tax and discount controls. Historical invoices retain their stored amounts.
 
-## 🎯 How to Use
+## Website blocking
 
-### Starting a Focus Session:
-1. Open FocusBill extension
-2. Select a client from the dropdown
-3. Enter task description
-4. Choose session type (Work, Short Break, or Long Break)
-5. Check "Block distracting websites" to enable blocking
-6. Click "Start Focus"
+Enable **Block Sites** deliberately in the popup and manage blocked domains in the dashboard's Settings. Blocking uses navigation redirects during active work sessions. It stops when the session ends and does not apply while paused or on a break.
 
-### Generating an Invoice:
-1. Go to the "Invoice" tab
-2. Select a client
-3. Choose time period (Today, This Week, This Month)
-4. Enter hourly rate
-5. Review the preview
-6. Click "📄 Generate Professional Invoice"
-7. A new tab opens with your invoice
-8. Click "Download PDF" or "Print" button
+This is best-effort redirect blocking, not a network firewall. Advanced blocking is deferred.
 
-### Managing Blocked Sites:
-1. Go to "Settings" tab
-2. Add custom sites or use preset categories
-3. Sites will be blocked during focus sessions
+## Permissions and data
 
-## 🚀 Key Features
+The manifest requests only:
 
-- **⏱️ Persistent Timer** - Never lose your progress when popup closes
-- **🚫 Website Blocking** - Stay focused by blocking distracting sites during work
-- **📊 Time Tracking** - Track billable hours by client/project automatically
-- **💰 Professional Invoices** - Generate beautiful PDF invoices with one click
-- **📈 Statistics** - View your daily productivity stats and session history
-- **👥 Client Management** - Add unlimited clients with custom hourly rates
-- **🎨 Beautiful Design** - Modern purple gradient design throughout
+| Permission | Purpose |
+|---|---|
+| `storage` | Save local clients, work, settings, timer state, and invoices |
+| `tabs` | Open extension pages and redirect blocked-site navigation |
+| `notifications` | Notify when a session completes |
+| `alarms` | Wake the service worker for countdown completion and existing sync scheduling |
 
-## 📁 Files Included
+The core workflow uses `chrome.storage.local` and needs no account. The repository also contains optional Supabase authentication and sync code, so it should not be described as never communicating with a server. New billing-ledger data pauses that sync path in this version; cross-device invoice finalization remains unfinished.
 
-- **manifest.json** - Extension configuration (with all permissions)
-- **popup.html** - Main interface with 4 tabs (Timer, Logs, Invoice, Settings)
-- **popup.css** - Modern styling with gradients and animations
-- **popup.js** - Core logic with timer persistence
-- **background.js** - Background worker for site blocking
-- **blocked.html** - Motivational page shown when sites are blocked
-- **invoice.html** - Professional invoice template (NEW!)
-- **content.js** - Content script for page interactions
-- **content.css** - Content styles
-- **README.md** - This comprehensive guide
+## Active extension files
 
-## 💡 Invoice Features
+| File | Role |
+|---|---|
+| [manifest.json](./manifest.json) | Version, permissions, and active entry points |
+| [popup-new.html](./popup-new.html), [popup-new.js](./popup-new.js), [popup-new.css](./popup-new.css) | Active toolbar popup |
+| [background.js](./background.js), [timer.js](./timer.js) | Service worker, durable countdown, and session blocking |
+| [store.js](./store.js) | Serialized local updates and legacy log migration |
+| [dashboard.html](./dashboard.html), [dashboard.js](./dashboard.js) | Clients, projects, sessions, invoices, and settings |
+| [unbilled.js](./unbilled.js), [billing.js](./billing.js) | Unbilled Work UI, invoice snapshots, and source-entry claims |
+| [invoice.html](./invoice.html), [invoice.js](./invoice.js) | Invoice rendering and offline printing |
+| [sync.js](./sync.js), [supabase.js](./supabase.js) | Optional cloud integration and billing compatibility guard |
 
-### What's Included:
-- **Professional Header** - Purple gradient with invoice number
-- **Company Details** - Your business info and client info side-by-side
-- **Invoice Metadata** - Issue date, due date, and period covered
-- **Detailed Line Items** - Date, description, hours, rate, and amount for each entry
-- **Clear Totals** - Subtotal and total due prominently displayed
-- **Payment Terms** - Standard 30-day payment terms included
-- **Modern Design** - Clean, professional layout that impresses clients
+The older [popup.html](./popup.html) and [popup.js](./popup.js) are not the manifest's active popup. Some older troubleshooting documents describe previous releases; follow this README and the implementation report for 2.6.0.
 
-### Download Options:
-1. **PDF Download** - Click "Download PDF" button to save as PDF file
-2. **Print** - Click "Print" button to print or save as PDF via browser
-3. **Copy Text** - Use "Copy Invoice Text" in popup for plain text version
+## Verification
 
-## 🎨 Customization
+Run the local regression suite with Node.js:
 
-### Personalize Your Invoices:
-1. Go to Settings tab
-2. Fill in "Your Name/Business"
-3. Add your email address
-4. Set your default hourly rate
-5. These details appear on all generated invoices
+```sh
+node --test tests/workflow.test.cjs
+```
 
-### Customize Timer Durations:
-1. Go to Settings > Timer Settings
-2. Adjust work duration (default: 25 min)
-3. Adjust short break (default: 5 min)
-4. Adjust long break (default: 15 min)
+Eight regression tests cover timer accounting/recovery, idempotency, overlapping invoice claims, frozen rates, historical review, migration, date boundaries, stale-page saves, and the sync guard.
 
-## 🐛 Troubleshooting
+The unpacked build was also exercised in isolated Chrome through popup/dashboard/invoice controls, including offline PDF generation, recent tasks, and session blocking. Browser test setup and commands are documented in the [verification report](./BILLING-IMPLEMENTATION.md#repeating-browser-checks).
 
-**Timer still resets?**
-- Make sure you're using the latest files
-- Check Chrome DevTools console for errors (F12)
-- Try removing and reinstalling the extension
+**Test limitations:** the popup document was driven in a tab rather than the native toolbar popup. Native print-dialog interaction, a real Web Store upgrade, and live authenticated multi-device sync were not verified. Restart recovery required reattaching the session-scoped unpacked extension after restarting the test browser. Brave manual testing is still recommended.
 
-**Websites not blocking?**
-- Verify "Block distracting websites" is checked before starting
-- Check that the site is in your blocked list (Settings tab)
-- Look for console errors in background page (chrome://extensions > Details > Inspect views)
+## Troubleshooting
 
-**Invoice not generating?**
-- Ensure you've selected a client
-- Verify you have time logs for the selected period
-- Check that you've entered your business info in Settings
-- Try refreshing the extension
+- **Missing work:** check the selected date range and client. Review older entries before billing them; already-finalized or non-billable entries cannot be selected.
+- **PDF export:** use **Print / Save as PDF** and select the PDF destination. No PDF download library or CDN is used.
+- **Sync paused:** this is the documented 2.6.0 billing limitation, not a sign that local work was lost.
+- **Changes not appearing:** reload the unpacked extension and reopen its pages. Check its Errors panel on the browser's extensions page.
+- **Blocking not active:** check the domain list, enable Block Sites, and ensure a work session is running and not paused.
 
-**PDF download not working?**
-- Make sure you have internet connection (loads html2pdf.js from CDN)
-- Try using Print option instead and save as PDF
-- Check browser's download settings
-
-## 🔒 Privacy & Data
-
-- All data stored locally in Chrome storage
-- No data sent to external servers
-- No tracking or analytics
-- Your time logs and client info stay on your device
-
-## 📊 Statistics & Reporting
-
-- **Today's Stats** - Quick view of hours and sessions completed today
-- **Time Logs** - Detailed history with filters (Today, Week, Month, All Time)
-- **Per-Client Tracking** - See all work done for each client
-- **Invoice Preview** - Real-time calculation of amounts before generating
-
-## 🎉 Tips for Success
-
-1. **Start with Test Session** - Try a 5-minute session first to test blocking
-2. **Add Your Top Distractions** - Use preset categories or add custom sites
-3. **Set Realistic Goals** - Start with 2-3 focus sessions per day
-4. **Review Weekly** - Check your time logs every Friday
-5. **Bill Regularly** - Generate invoices at the end of each week/month
-6. **Customize Settings** - Adjust timer durations to fit your workflow
-
-## 🚀 What's Next?
-
-Ready to boost your productivity and streamline your billing? Install FocusBill and:
-1. Set up your profile in Settings
-2. Add your first client
-3. Start your first focus session
-4. Track your time automatically
-5. Generate your first professional invoice
-
-**Focus on your work, we'll handle the rest!**
-
----
-
-*FocusBill - Focus. Track. Bill. ⚡*
+Recurring invoices, payment-provider integrations, advanced blocking, and server-backed billing sync remain follow-up work.
