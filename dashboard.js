@@ -1,3 +1,4 @@
+let savedSnapshot = {};
 // FocusBill - Dashboard Logic (Freelancer Mode)
 // ===============================================
 
@@ -73,26 +74,19 @@ function loadData() {
     if (result.appData) {
       appData = { ...appData, ...result.appData };
     }
-    // Migrate legacy timeLogs saved by background.js under separate key
-    if (result.timeLogs && result.timeLogs.length > 0) {
-      const existingIds = new Set(appData.timeLogs.map(l => l.id));
-      const newLogs = result.timeLogs.filter(l => !existingIds.has(l.id));
-      if (newLogs.length > 0) {
-        appData.timeLogs = [...appData.timeLogs, ...newLogs];
-        chrome.storage.local.remove('timeLogs');
-        saveData();
-      }
-    }
+    savedSnapshot = structuredClone(appData);
     updateAllPages();
   });
 }
 
 // Save data
 function saveData() {
-  chrome.storage.local.set({ appData }, () => {
-    debouncedSync();
-  });
+  const next = structuredClone(appData);
+  const previous = savedSnapshot;
+  savedSnapshot = next;
+  return FocusStore.save(previous, next).then(() => debouncedSync()).catch(error => { console.error(error); alert("Could not save: " + error.message); });
 }
+
 
 // Debounced sync — waits 5s after last save before syncing
 let _syncTimeout = null;
@@ -152,6 +146,7 @@ function setupEventListeners() {
 
   // Invoices
   document.getElementById('create-invoice-btn')?.addEventListener('click', showCreateInvoiceModal);
+  document.getElementById('fixed-invoice-btn')?.addEventListener('click', showFixedInvoiceModal);
   document.getElementById('save-invoice-btn')?.addEventListener('click', createInvoice);
 
   // Notes
@@ -269,7 +264,7 @@ function updateOverviewPage() {
   let totalRevenue = 0;
   thisMonthLogs.forEach(log => {
     const client = appData.clients.find(c => String(c.id) === String(log.client));
-    if (client) {
+    if (client && log.sessionType !== 'break' && log.billable !== false) {
       totalRevenue += (log.duration / 60) * client.rate;
     }
   });
@@ -286,7 +281,7 @@ function updateOverviewPage() {
   let todayRevenue = 0;
   todayLogs.forEach(log => {
     const client = appData.clients.find(c => String(c.id) === String(log.client));
-    if (client) todayRevenue += (log.duration / 60) * client.rate;
+    if (client && log.sessionType !== 'break' && log.billable !== false) todayRevenue += (log.duration / 60) * client.rate;
   });
   const earningsPill = document.getElementById('today-earnings-pill');
   const earningsVal = document.getElementById('today-earnings');
@@ -318,7 +313,7 @@ function updateRecentSessionsTable() {
   recentLogs.forEach(log => {
     const client = appData.clients.find(c => String(c.id) === String(log.client));
     const clientName = client ? client.name : 'Unknown';
-    const rate = client ? client.rate : 0;
+    const rate = client && log.sessionType !== 'break' && log.billable !== false ? client.rate : 0;
     const amount = ((log.duration / 60) * rate).toFixed(2);
     const date = new Date(log.date).toLocaleDateString();
 
@@ -364,7 +359,7 @@ function updateSessionsPage() {
     let summaryRevenue = 0;
     filteredLogs.forEach(l => {
       const c = appData.clients.find(c => String(c.id) === String(l.client));
-      if (c) summaryRevenue += (l.duration / 60) * c.rate;
+      if (c && l.sessionType !== 'break' && l.billable !== false) summaryRevenue += (l.duration / 60) * c.rate;
     });
     const uniqueClients = new Set(filteredLogs.map(l => l.client)).size;
     summaryEl.innerHTML = `
@@ -385,7 +380,7 @@ function updateSessionsPage() {
   filteredLogs.sort((a, b) => new Date(b.date) - new Date(a.date)).forEach(log => {
     const client = appData.clients.find(c => String(c.id) === String(log.client));
     const clientName = client ? client.name : 'Unknown';
-    const rate = client ? client.rate : 0;
+    const rate = client && log.sessionType !== 'break' && log.billable !== false ? client.rate : 0;
     const amount = ((log.duration / 60) * rate).toFixed(2);
     const datetime = new Date(log.date).toLocaleString();
 
@@ -435,7 +430,8 @@ function updateClientsPage() {
     const clientLogs = appData.timeLogs.filter(log => String(log.client) === String(client.id));
     const totalMinutes = clientLogs.reduce((sum, log) => sum + log.duration, 0);
     const totalHours = (totalMinutes / 60).toFixed(1);
-    const totalRevenue = ((totalMinutes / 60) * client.rate).toFixed(0);
+    const billableMinutes = clientLogs.filter(log => log.sessionType !== 'break' && log.billable !== false).reduce((sum, log) => sum + Number(log.duration), 0);
+    const totalRevenue = ((billableMinutes / 60) * client.rate).toFixed(0);
 
     const card = document.createElement('div');
     card.className = 'entity-card';
@@ -535,10 +531,10 @@ function saveClient() {
   }
 
   const saveBtn = document.getElementById('save-client-btn');
-  const editId = saveBtn?.dataset.editId ? parseInt(saveBtn.dataset.editId) : null;
+  const editId = saveBtn?.dataset.editId || null;
 
   if (editId) {
-    const client = appData.clients.find(c => c.id === editId);
+    const client = appData.clients.find(c => String(c.id) === String(editId));
     if (client) { client.name = name; client.email = email || ''; client.rate = rate; client.updated_at = new Date().toISOString(); }
     delete saveBtn.dataset.editId;
     saveBtn.textContent = 'Save Client';
@@ -562,16 +558,19 @@ function saveClient() {
 }
 
 window.deleteClient = function (clientId) {
+  if (appData.timeLogs.some(log => Billing.same(log.client, clientId)) || appData.invoices.some(invoice => Billing.same(invoice.clientId, clientId))) {
+    dashboardToast('This client has work or invoice history and must be retained.', 'error'); return;
+  }
   if (!confirm('Delete this client? Time logs will not be deleted.')) return;
 
-  appData.clients = appData.clients.filter(c => c.id !== clientId);
+  appData.clients = appData.clients.filter(c => String(c.id) !== String(clientId));
   saveData();
   updateClientsPage();
   if (typeof SyncEngine !== 'undefined') SyncEngine.cloudDelete('clients', clientId);
 };
 
 window.editClient = function (clientId) {
-  const client = appData.clients.find(c => c.id === clientId);
+  const client = appData.clients.find(c => String(c.id) === String(clientId));
   if (!client) return;
 
   const modal = document.getElementById('client-modal');
@@ -717,7 +716,7 @@ function filterAndSortProjects() {
   // Apply search filter
   if (projectFilters.search) {
     filtered = filtered.filter(project => {
-      const client = appData.clients.find(c => c.id === project.clientId);
+      const client = appData.clients.find(c => String(c.id) === String(project.clientId));
       const clientName = client ? client.name.toLowerCase() : '';
       return project.name.toLowerCase().includes(projectFilters.search) ||
         project.description?.toLowerCase().includes(projectFilters.search) ||
@@ -775,7 +774,7 @@ function getProjectHealth(project) {
 }
 
 function createProjectCard(project, index) {
-  const client = appData.clients.find(c => c.id === project.clientId);
+  const client = appData.clients.find(c => String(c.id) === String(project.clientId));
   const clientName = client ? client.name : 'Unknown Client';
   const progress = calculateProjectProgress(project);
   const health = getProjectHealth(project);
@@ -854,10 +853,10 @@ function createProjectCard(project, index) {
 }
 
 function viewProjectDetails(projectId) {
-  const project = appData.projects.find(p => p.id === projectId);
+  const project = appData.projects.find(p => String(p.id) === String(projectId));
   if (!project) return;
 
-  const client = appData.clients.find(c => c.id === project.clientId);
+  const client = appData.clients.find(c => String(c.id) === String(project.clientId));
   const clientName = client ? client.name : 'Unknown Client';
   const progress = calculateProjectProgress(project);
 
@@ -938,7 +937,7 @@ function showCreateProjectModal() {
 
 function saveProject() {
   const name = document.getElementById('project-name')?.value.trim();
-  const clientId = parseInt(document.getElementById('project-client')?.value);
+  const clientId = document.getElementById('project-client')?.value;
   const type = document.getElementById('project-type')?.value;
   const description = document.getElementById('project-description')?.value.trim();
   const status = document.getElementById('project-status')?.value || 'active';
@@ -1010,7 +1009,7 @@ function saveProject() {
 
 window.deleteProject = function (projectId) {
   if (!confirm('Delete this project?')) return;
-  appData.projects = appData.projects.filter(p => p.id !== projectId);
+  appData.projects = appData.projects.filter(p => String(p.id) !== String(projectId));
   saveData();
   updateProjectsPage();
   if (typeof SyncEngine !== 'undefined') SyncEngine.cloudDelete('projects', projectId);
@@ -1062,7 +1061,7 @@ function renderInvoicesTable() {
 
   tbody.innerHTML = '';
   invoices.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).forEach(invoice => {
-    const client = appData.clients.find(c => c.id === invoice.clientId);
+    const client = invoice.clientSnapshot || appData.clients.find(c => String(c.id) === String(invoice.clientId));
     const clientName = client ? client.name : 'Unknown';
 
     const isOverdue = invoice.status === 'sent' && new Date(invoice.dueDate) < new Date();
@@ -1071,13 +1070,14 @@ function renderInvoicesTable() {
 
     const row = document.createElement('tr');
     row.innerHTML = `
-      <td><strong>${invoice.number}</strong></td>
+      <td><strong>${invoice.number}</strong>${!invoice.requestId && !(invoice.items || []).some(i => i.sourceEntryIds?.length) ? "<br>Historical invoice: source links need review" : ""}</td>
       <td>${clientName}</td>
       <td>${new Date(invoice.createdAt).toLocaleDateString()}</td>
       <td>${invoice.dueDate ? new Date(invoice.dueDate).toLocaleDateString() : '-'}</td>
       <td><strong>$${invoice.total.toFixed(2)}</strong></td>
       <td><span class="invoice-status status-${statusClass}">${statusText}</span></td>
       <td>
+        ${invoice.status === "draft" ? `<button class="btn btn-secondary" data-action="finalize-draft" data-id="${invoice.id}">Finalize</button>` : ""}
         <button class="entity-action-btn" type="button" data-action="view-invoice" data-id="${invoice.id}" title="View invoice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
         <button class="entity-action-btn" type="button" data-action="mark-paid" data-id="${invoice.id}" title="Mark as paid" style="color:#059669"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><polyline points="20 6 9 17 4 12"/></svg></button>
         <button class="entity-action-btn" type="button" data-action="delete-invoice" data-id="${invoice.id}" title="Delete invoice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg></button>
@@ -1087,7 +1087,40 @@ function renderInvoicesTable() {
   });
 }
 
-function showCreateInvoiceModal() {
+function showCreateInvoiceModal() { switchPage('sessions'); renderUnbilled(); }
+let fixedInvoiceRequest;
+let savingFixedInvoice = false;
+async function createInvoice() {
+  if (savingFixedInvoice) return;
+  savingFixedInvoice = true;
+  try {
+    const clientId = document.getElementById('invoice-client').value;
+    const type = document.getElementById('invoice-type').value;
+    const amount = Number(document.getElementById('invoice-fixed-amount').value);
+    const taxRate = Number(document.getElementById('invoice-tax').value);
+    const discount = Number(document.getElementById('invoice-discount').value);
+    if (!['fixed', 'milestone'].includes(type) || !Number.isFinite(amount) || amount <= 0 || !Number.isFinite(taxRate) || taxRate < 0 || taxRate > 100 || !Number.isFinite(discount) || discount < 0) throw new Error('Enter valid amount, tax and discount values.');
+    const subtotal = Billing.money(amount), taxAmount = Billing.money(subtotal * taxRate / 100), total = Billing.money(subtotal + taxAmount - discount);
+    if (total < 0) throw new Error('Discount cannot exceed the invoice total.');
+    await FocusStore.transaction(data => {
+      if (data.invoices.some(i => i.requestId === fixedInvoiceRequest)) return;
+      const client = data.clients.find(c => Billing.same(c.id, clientId));
+      if (!client) throw new Error('Select a client.');
+      const projectId = document.getElementById('invoice-project').value;
+      if (projectId && !data.projects.some(p => Billing.same(p.id, projectId) && Billing.same(p.clientId, clientId))) throw new Error('Select a project belonging to this client.');
+      data.invoices.push({ id: crypto.randomUUID(), requestId: fixedInvoiceRequest, number: `INV-${crypto.randomUUID().toUpperCase()}`,
+        clientId: client.id, clientSnapshot: structuredClone(client), type, subtotal, taxRate, taxAmount, discount, total,
+        items: [{ description: type === 'fixed' ? 'Fixed price project' : 'Milestone payment', quantity: 1, rate: subtotal, amount: subtotal, projectId }],
+        notes: document.getElementById('invoice-notes').value, dueDate: document.getElementById('invoice-due-date').value,
+        status: document.getElementById('invoice-status').value === 'draft' ? 'draft' : 'finalized',
+        createdAt: new Date().toISOString(), updated_at: new Date().toISOString() });
+      data.billingVersion = 2;
+    });
+    closeAllModals(); await reloadBilling();
+  } catch (error) { dashboardToast(error.message, 'error'); }
+  finally { savingFixedInvoice = false; }
+}
+function showFixedInvoiceModal() {
   const modal = document.getElementById('invoice-modal');
   if (!modal) return;
 
@@ -1105,7 +1138,7 @@ function showCreateInvoiceModal() {
   const projectSelect = document.getElementById('invoice-project');
   projectSelect.innerHTML = '<option value="">Select project...</option>';
   (appData.projects || []).forEach(project => {
-    const client = appData.clients.find(c => c.id === project.clientId);
+    const client = appData.clients.find(c => String(c.id) === String(project.clientId));
     const option = document.createElement('option');
     option.value = project.id;
     option.textContent = `${project.name} (${client ? client.name : 'Unknown'})`;
@@ -1117,131 +1150,29 @@ function showCreateInvoiceModal() {
   const hourlyOptions = document.getElementById('hourly-options');
   const fixedOptions = document.getElementById('fixed-options');
 
-  typeSelect.addEventListener('change', () => {
+  typeSelect.onchange = () => {
     hourlyOptions.style.display = typeSelect.value === 'hourly' ? 'block' : 'none';
     fixedOptions.style.display = typeSelect.value === 'fixed' || typeSelect.value === 'milestone' ? 'block' : 'none';
-  });
+  };
 
   // Set default due date (30 days from now)
   const dueDate = new Date();
   dueDate.setDate(dueDate.getDate() + 30);
-  document.getElementById('invoice-due-date').value = dueDate.toISOString().split('T')[0];
+  document.getElementById('invoice-due-date').value = Billing.localDate(dueDate);
 
+  document.querySelector('#invoice-type option[value=hourly]')?.remove();
+  typeSelect.value = 'fixed'; typeSelect.dispatchEvent(new Event('change'));
+  fixedInvoiceRequest = crypto.randomUUID();
   modal.classList.remove('hidden');
 }
 
-function createInvoice() {
-  const clientId = parseInt(document.getElementById('invoice-client')?.value);
-  const type = document.getElementById('invoice-type')?.value;
-  const taxRate = parseFloat(document.getElementById('invoice-tax')?.value) || 0;
-  const discount = parseFloat(document.getElementById('invoice-discount')?.value) || 0;
-  const notes = document.getElementById('invoice-notes')?.value.trim();
-  const dueDate = document.getElementById('invoice-due-date')?.value;
-  const status = document.getElementById('invoice-status')?.value;
 
-  if (!clientId) {
-    dashboardToast('Please select a client', 'error');
-    return;
-  }
-
-  const client = appData.clients.find(c => c.id === clientId);
-  if (!client) return;
-
-  let subtotal = 0;
-  let items = [];
-
-  if (type === 'hourly') {
-    // Get time logs for the period
-    const period = document.getElementById('invoice-period')?.value;
-    let logs = appData.timeLogs.filter(log => log.client === clientId);
-
-    const now = new Date();
-    if (period === 'today') {
-      logs = logs.filter(log => new Date(log.date).toDateString() === now.toDateString());
-    } else if (period === 'week') {
-      const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
-      logs = logs.filter(log => new Date(log.date) >= weekAgo);
-    } else if (period === 'month') {
-      logs = logs.filter(log => {
-        const logDate = new Date(log.date);
-        return logDate.getMonth() === now.getMonth() && logDate.getFullYear() === now.getFullYear();
-      });
-    }
-
-    if (logs.length === 0) {
-      dashboardToast('No time logs found for this period', 'warning');
-      return;
-    }
-
-    // Group logs by task/date
-    logs.forEach(log => {
-      const hours = log.duration / 60;
-      const amount = hours * client.rate;
-      subtotal += amount;
-      items.push({
-        description: log.task || 'Professional Services',
-        quantity: hours,
-        rate: client.rate,
-        amount: amount,
-        date: log.date
-      });
-    });
-  } else if (type === 'fixed' || type === 'milestone') {
-    const amount = parseFloat(document.getElementById('invoice-fixed-amount')?.value) || 0;
-    const projectId = parseInt(document.getElementById('invoice-project')?.value);
-
-    if (amount <= 0) {
-      dashboardToast('Please enter an amount', 'error');
-      return;
-    }
-
-    subtotal = amount;
-    items.push({
-      description: type === 'milestone' ? 'Milestone Payment' : 'Fixed Price Project',
-      quantity: 1,
-      rate: amount,
-      amount: amount,
-      projectId: projectId
-    });
-  }
-
-  // Calculate totals
-  const taxAmount = (subtotal * taxRate) / 100;
-  const total = subtotal + taxAmount - discount;
-
-  const invoice = {
-    id: Date.now(),
-    number: `INV-${String(appData.invoices.length + 1).padStart(4, '0')}`,
-    clientId: clientId,
-    type: type,
-    items: items,
-    subtotal: subtotal,
-    taxRate: taxRate,
-    taxAmount: taxAmount,
-    discount: discount,
-    total: total,
-    notes: notes,
-    dueDate: dueDate,
-    status: status,
-    createdAt: new Date().toISOString(),
-    paidAt: null,
-    updated_at: new Date().toISOString()
-  };
-
-  appData.invoices = appData.invoices || [];
-  appData.invoices.push(invoice);
-  saveData();
-  closeAllModals();
-
-  updateInvoicesPage();
-  dashboardToast(`Invoice ${invoice.number} created!`, 'success');
-}
 
 window.viewInvoice = function (invoiceId) {
-  const invoice = appData.invoices.find(inv => inv.id === invoiceId);
+  const invoice = appData.invoices.find(inv => String(inv.id) === String(invoiceId));
   if (!invoice) return;
 
-  const client = appData.clients.find(c => c.id === invoice.clientId);
+  const client = invoice.clientSnapshot || appData.clients.find(c => String(c.id) === String(invoice.clientId));
   if (!client) return;
 
   // Build invoice data for the invoice.html page
@@ -1263,35 +1194,28 @@ window.viewInvoice = function (invoiceId) {
   chrome.tabs.create({ url: url });
 };
 
-window.markInvoicePaid = function (invoiceId) {
-  const invoice = appData.invoices.find(inv => inv.id === invoiceId);
-  if (!invoice) return;
-
-  if (invoice.status === 'paid') {
-    dashboardToast('Invoice is already marked as paid', 'info');
-    return;
-  }
-
-  if (confirm(`Mark invoice ${invoice.number} as paid?`)) {
-    invoice.status = 'paid';
-    invoice.paidAt = new Date().toISOString();
-    invoice.updated_at = new Date().toISOString();
-    saveData();
-    renderInvoicesTable();
-    dashboardToast('Invoice marked as paid!', 'success');
-  }
+window.markInvoicePaid = async function (invoiceId) {
+  try {
+    await FocusStore.transaction(data => {
+      const invoice = data.invoices.find(i => Billing.same(i.id, invoiceId));
+      if (!invoice) throw new Error('Invoice not found.');
+      if (invoice.status === 'draft') throw new Error('Finalize the draft before marking it paid.');
+      invoice.status = 'paid'; invoice.paidAt = new Date().toISOString(); invoice.updated_at = invoice.paidAt;
+    });
+    await reloadBilling();
+  } catch (error) { dashboardToast(error.message, 'error'); }
 };
-
-window.deleteInvoice = function (invoiceId) {
-  const invoice = appData.invoices.find(inv => inv.id === invoiceId);
-  if (!invoice) return;
-
-  if (confirm(`Delete invoice ${invoice.number}? This cannot be undone.`)) {
-    appData.invoices = appData.invoices.filter(inv => inv.id !== invoiceId);
-    saveData();
-    renderInvoicesTable();
-    if (typeof SyncEngine !== 'undefined') SyncEngine.cloudDelete('invoices', invoiceId);
-  }
+window.deleteInvoice = async function (invoiceId) {
+  if (!confirm('Delete this draft? Finalized and historical invoices are retained to protect billing history.')) return;
+  try {
+    await FocusStore.transaction(data => {
+      const invoice = data.invoices.find(i => Billing.same(i.id, invoiceId));
+      if (!invoice || invoice.status !== 'draft') throw new Error('Only drafts can be deleted.');
+      data.invoices = data.invoices.filter(i => !Billing.same(i.id, invoiceId));
+      data.billingVersion = 2;
+    });
+    await reloadBilling();
+  } catch (error) { dashboardToast(error.message, 'error'); }
 };
 
 // Check for overdue invoices on load
@@ -1427,7 +1351,7 @@ function renderExpenseStats() {
   let totalRevenue = 0;
   thisMonthLogs.forEach(log => {
     const client = appData.clients.find(c => String(c.id) === String(log.client));
-    if (client) {
+    if (client && log.sessionType !== 'break' && log.billable !== false) {
       totalRevenue += (log.duration / 60) * client.rate;
     }
   });
@@ -1792,7 +1716,7 @@ function exportSessionsCSV() {
   logs.forEach(log => {
     const client = appData.clients.find(c => String(c.id) === String(log.client));
     const clientName = client ? client.name : 'Unknown';
-    const rate = client ? client.rate : 0;
+    const rate = client && log.sessionType !== 'break' && log.billable !== false ? client.rate : 0;
     const amount = ((log.duration / 60) * rate).toFixed(2);
     const date = new Date(log.date);
 
@@ -1839,12 +1763,16 @@ function clearAllData() {
   dashboardToast('All data cleared', 'info');
 }
 
-window.deleteSession = function (sessionId) {
-  if (!confirm('Delete this session?')) return;
-  appData.timeLogs = appData.timeLogs.filter(log => log.id !== sessionId);
-  saveData();
-  updateSessionsPage();
-  updateOverviewPage();
+window.deleteSession = async function (sessionId) {
+  if (!confirm('Delete this unbilled entry?')) return;
+  try {
+    await FocusStore.transaction(data => {
+      if (Billing.claimed(data, sessionId)) throw new Error('Finalized work cannot be deleted.');
+      data.timeLogs = data.timeLogs.filter(log => !Billing.same(log.id, sessionId));
+      data.billingVersion = 2;
+    });
+    await reloadBilling();
+  } catch (error) { dashboardToast(error.message, 'error'); }
 };
 
 
@@ -1889,10 +1817,10 @@ document.addEventListener('click', (e) => {
       saveClient();
       break;
     case 'edit-client':
-      editClient(Number(id));
+      editClient(id);
       break;
     case 'delete-client':
-      deleteClient(Number(id));
+      deleteClient(id);
       break;
 
     // Projects
@@ -1900,26 +1828,29 @@ document.addEventListener('click', (e) => {
       showCreateProjectModal();
       break;
     case 'delete-project':
-      deleteProject(Number(id));
+      deleteProject(id);
       break;
 
     // Invoices
     case 'create-invoice':
       showCreateInvoiceModal();
       break;
+    case 'finalize-draft':
+      Billing.finalize(id).then(reloadBilling).catch(error => dashboardToast(error.message, 'error'));
+      break;
     case 'view-invoice':
-      viewInvoice(Number(id));
+      viewInvoice(id);
       break;
     case 'mark-paid':
-      markInvoicePaid(Number(id));
+      markInvoicePaid(id);
       break;
     case 'delete-invoice':
-      deleteInvoice(Number(id));
+      deleteInvoice(id);
       break;
 
     // Sessions
     case 'delete-session':
-      deleteSession(Number(id));
+      deleteSession(id);
       break;
 
     // Notes

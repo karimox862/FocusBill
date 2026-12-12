@@ -101,7 +101,7 @@
 
       <div class="sidebar-footer">
         <div class="version-info">
-          v2.5.0 - Freelancer Edition
+          v2.6.0 - Freelancer Edition
         </div>
       </div>
     </aside>
@@ -368,6 +368,7 @@
         <div class="page-header">
           <h2 class="page-title">Invoices</h2>
           <div class="page-actions">
+            <button class="btn btn-secondary" id="fixed-invoice-btn">Fixed / milestone invoice</button>
             <button class="btn btn-primary" id="create-invoice-btn" type="button" data-action="create-invoice">
               <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg></span>
               New Invoice
@@ -379,7 +380,7 @@
         <div class="invoice-tabs">
           <button class="invoice-tab active" data-status="all">All Invoices</button>
           <button class="invoice-tab" data-status="draft">Drafts</button>
-          <button class="invoice-tab" data-status="sent">Sent</button>
+          <button class="invoice-tab" data-status="finalized">Finalized</button>
           <button class="invoice-tab" data-status="paid">Paid</button>
           <button class="invoice-tab" data-status="overdue">Overdue</button>
         </div>
@@ -877,7 +878,7 @@
             <label class="field-label">Invoice Status</label>
             <select class="field-select" id="invoice-status">
               <option value="draft">Draft</option>
-              <option value="sent" selected>Sent</option>
+              <option value="finalized" selected>Finalized</option>
             </select>
           </div>
         </div>
@@ -1056,11 +1057,14 @@
     </div>
   </div>
 
+  <script src="store.js"></script>
   <script src="theme.js"></script>
   <script src="expenses.js"></script>
   <script src="supabase.js"></script>
   <script src="sync.js"></script>
+  <script src="billing.js"></script>
   <script src="dashboard.js" defer></script>
+  <script src="unbilled.js" defer></script>
   <script>
     // Greeting bar: set time-aware greeting and today's date
     (function() {

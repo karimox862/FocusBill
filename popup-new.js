@@ -1,3 +1,4 @@
+let savedSnapshot = {};
 // FocusBill - Modern Popup Logic (Freelancer Mode Only)
 // ======================================================
 
@@ -20,7 +21,7 @@ let appData = {
     'facebook.com', 'twitter.com', 'x.com', 'instagram.com',
     'youtube.com', 'reddit.com', 'tiktok.com', 'netflix.com'
   ],
-  blockerEnabled: true,
+  blockerEnabled: false,
   settings: {
     workDuration: 25,
     shortBreak: 5,
@@ -77,15 +78,18 @@ function loadData() {
       // Deep merge settings so workDuration/shortBreak/longBreak are never lost
       appData.settings = { ...defaults, ...appData.settings };
     }
+    savedSnapshot = structuredClone(appData);
     syncTimerStateFromBackground(() => updateUI());
   });
 }
 
 function saveData() {
-  chrome.storage.local.set({ appData }, () => {
-    chrome.runtime.sendMessage({ action: 'triggerSync' }).catch(() => {});
-  });
+  const next = structuredClone(appData);
+  const previous = savedSnapshot;
+  savedSnapshot = next;
+  return FocusStore.save(previous, next).then(() => chrome.runtime.sendMessage({ action: 'triggerSync' })).catch(error => { console.error(error); alert("Could not save: " + error.message); });
 }
+
 
 // ─── Background Sync ──────────────────────────────────
 function syncTimerStateFromBackground(callback) {
@@ -101,6 +105,12 @@ function syncTimerStateFromBackground(callback) {
         resumeTimerUI();
       } else if (timerState.isRunning && timerState.isPaused) {
         showPausedUI();
+      }
+      if (!timerState.isRunning) {
+        document.getElementById("start-btn").classList.remove("hidden");
+        document.getElementById("pause-btn").classList.add("hidden");
+        document.getElementById("stop-btn").classList.add("hidden");
+        updateStatusBadge("idle");
       }
       updateTimerDisplay();
     }
@@ -175,6 +185,7 @@ function startTimer() {
     sessionDuration: appData.settings.workDuration * 60,
     sessionType: 'work',
     client,
+    project: document.getElementById('project-select')?.value || '',
     task
   }, (response) => {
     if (chrome.runtime.lastError) {
@@ -182,14 +193,7 @@ function startTimer() {
       return;
     }
     if (response && response.success) {
-      timerState.isRunning = true;
-      timerState.isPaused = false;
-      timerState.client = client;
-      timerState.task = task;
-      timerState.startTime = Date.now();
-      timerState.currentTime = appData.settings.workDuration * 60;
-      timerState.sessionDuration = appData.settings.workDuration * 60;
-
+      timerState = { ...timerState, ...response.timerState };
       document.getElementById('start-btn').classList.add('hidden');
       document.getElementById('pause-btn').classList.remove('hidden');
       document.getElementById('stop-btn').classList.remove('hidden');
@@ -213,7 +217,7 @@ function startTimer() {
 function pauseTimer() {
   chrome.runtime.sendMessage({ action: 'pauseTimer' }, (response) => {
     if (response && response.success) {
-      timerState.isPaused = response.isPaused;
+      timerState = { ...timerState, ...response.timerState };
 
       const pauseBtn = document.getElementById('pause-btn');
       if (timerState.isPaused) {
@@ -245,9 +249,9 @@ function stopTimer() {
       const minutes = response.elapsedMinutes;
 
       if (minutes > 0) {
-        chrome.storage.local.get(['timeLogs'], (result) => {
-          if (result.timeLogs) {
-            appData.timeLogs = result.timeLogs;
+        chrome.storage.local.get(['appData'], (result) => {
+          if (result.appData) {
+            appData.timeLogs = result.appData.timeLogs || [];
             updateTodayStats();
           }
         });
@@ -408,7 +412,9 @@ function closeClientModal() {
 
 function saveClient() {
   const name = document.getElementById('client-name-input').value.trim();
-  const rate = parseFloat(document.getElementById('client-rate-input').value) || appData.settings.defaultRate;
+  const rateInput = document.getElementById('client-rate-input').value;
+  const rate = rateInput === '' ? appData.settings.defaultRate : Number(rateInput);
+  if (!Number.isFinite(rate) || rate < 0) { showToast('Enter a valid hourly rate', 'error'); return; }
 
   if (!name) {
     showToast('Please enter a client name', 'warning');
@@ -471,6 +477,7 @@ function toggleBlocker() {
   const dot = document.getElementById('blocker-toggle-dot');
   if (dot) dot.classList.toggle('active', appData.blockerEnabled);
   saveData();
+  chrome.runtime.sendMessage({ action: appData.blockerEnabled && timerState.isRunning ? 'startBlocking' : 'stopBlocking', sites: appData.blockedSites });
   showToast(
     appData.blockerEnabled ? 'Site blocker enabled' : 'Site blocker disabled',
     appData.blockerEnabled ? 'success' : 'info',
@@ -481,7 +488,7 @@ function toggleBlocker() {
 // ─── Today's Stats ────────────────────────────────────
 function updateTodayStats() {
   const today = new Date().toDateString();
-  const sessions = appData.timeLogs.filter(l => new Date(l.date).toDateString() === today);
+  const sessions = appData.timeLogs.filter(l => l.sessionType !== 'break' && new Date(l.date).toDateString() === today);
   const totalMin = sessions.reduce((s, l) => s + l.duration, 0);
 
   document.getElementById('today-hours').textContent = (totalMin / 60).toFixed(1) + 'h';
@@ -490,7 +497,7 @@ function updateTodayStats() {
   let revenue = 0;
   sessions.forEach(log => {
     const c = appData.clients.find(c => String(c.id) === String(log.client));
-    if (c) revenue += (log.duration / 60) * c.rate;
+    if (c && log.billable !== false) revenue += (log.duration / 60) * c.rate;
   });
   document.getElementById('today-revenue').textContent = '$' + revenue.toFixed(0);
 }
@@ -503,6 +510,7 @@ function openDashboard() {
 // ─── Update UI ────────────────────────────────────────
 function updateUI() {
   updateClientsDropdown();
+  setupRecentTasks();
   updateTodayStats();
 
   const dot = document.getElementById('blocker-toggle-dot');
@@ -525,4 +533,43 @@ function updateUI() {
         : '';
     }
   });
+}
+
+// Recent combinations remain local and require no account.
+function setupRecentTasks() {
+  if (document.getElementById('recent-tasks')) return;
+  const clientSelect = document.getElementById('client-select');
+  const wrap = document.createElement('div'); wrap.className = 'form-group';
+  wrap.innerHTML = '<label class="field-label" for="project-select">Project</label><select id="project-select" class="field-select"></select><div id="recent-tasks"></div>';
+  clientSelect.closest('.info-field').after(wrap);
+  const projects = document.getElementById('project-select');
+  function populateProjects() {
+    projects.replaceChildren(new Option('No project', ''));
+    for (const project of appData.projects || []) {
+      if (String(project.clientId) === clientSelect.value) projects.add(new Option(project.name, project.id));
+    }
+  }
+  clientSelect.addEventListener('change', populateProjects); populateProjects();
+  const candidates = [timerState, ...[...appData.timeLogs].sort((a,b) => new Date(b.date)-new Date(a.date))];
+  const recent = []; const keys = new Set();
+  for (const task of candidates) {
+    const key = JSON.stringify([String(task.client), String(task.project || '')]);
+    if (task.sessionType === 'break' || !task.client || keys.has(key) || !appData.clients.some(c => String(c.id) === String(task.client))) continue;
+    keys.add(key); recent.push(task); if (recent.length === 3) break;
+  }
+  const container = document.getElementById('recent-tasks');
+  function selectTask(task) {
+    clientSelect.value = String(task.client); populateProjects(); projects.value = task.project || '';
+    document.getElementById('task-input').value = task.task || '';
+  }
+  if (recent.length) {
+    const resume = document.createElement('button'); resume.className = 'btn btn-secondary'; resume.textContent = 'Resume last task';
+    resume.addEventListener('click', () => { if (!timerState.isRunning) { selectTask(recent[0]); startTimer(); } }); container.append(resume);
+  }
+  for (const task of recent) {
+    const client = appData.clients.find(c => String(c.id) === String(task.client));
+    const project = (appData.projects || []).find(p => String(p.id) === String(task.project));
+    const button = document.createElement('button'); button.className = 'btn btn-secondary'; button.textContent = `${client.name} / ${project?.name || 'No project'}`;
+    button.addEventListener('click', () => { if (!timerState.isRunning) selectTask(task); }); container.append(button);
+  }
 }

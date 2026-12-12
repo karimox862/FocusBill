@@ -1,5 +1,20 @@
 # FocusBill - Changelog
 
+## Version 2.6.0 - Local billing workflow
+
+**Date:** December 12, 2026
+
+- Added Unbilled Work with client/project grouping, inclusive date filters, entry corrections, billable exclusions, and invoice previews.
+- Added source-entry claims, retry-safe invoice creation, unique invoice numbers, and frozen finalized rates and amounts.
+- Fixed timer recovery, duplicate completion logs, paused-time billing, client/project ID matching, and invoice rendering.
+- Added offline Print / Save as PDF, recent tasks, project selection, and Resume last task.
+- Removed webNavigation, all-URL host permissions, and automatic all-URL content scripts. Permissions are storage, tabs, notifications, and alarms.
+- Preserved historical records; entries without trustworthy billing links require review.
+
+**Known release limitation:** cloud sync pauses after new timer/billing work is saved. Cross-device billing requires a server upgrade and is not included. This version is a local/offline build, not a seamless cloud-sync upgrade. Validate this limitation against existing users' needs before submitting to the Chrome Web Store.
+
+See [implementation and verification details](./BILLING-IMPLEMENTATION.md), including browser-test limitations.
+
 ## Version 2.0 - Professional Invoice Update 🎉
 
 **Release Date:** October 30, 2025

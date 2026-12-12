@@ -225,18 +225,18 @@ const SyncEngine = {
     var merged = new Map();
 
     (localArr || []).forEach(function (item) {
-      merged.set(item.id, Object.assign({}, item));
+      merged.set(String(item.id), Object.assign({}, item));
     });
 
     (remoteArr || []).forEach(function (remoteItem) {
-      var existing = merged.get(remoteItem.id);
+      var existing = merged.get(String(remoteItem.id));
       if (!existing) {
-        merged.set(remoteItem.id, remoteItem);
+        merged.set(String(remoteItem.id), remoteItem);
       } else {
         var localTime = new Date(existing.updated_at || 0).getTime();
         var remoteTime = new Date(remoteItem.updated_at || 0).getTime();
         if (remoteTime > localTime) {
-          merged.set(remoteItem.id, remoteItem);
+          merged.set(String(remoteItem.id), remoteItem);
         }
       }
     });
@@ -351,6 +351,13 @@ const SyncEngine = {
    * Returns { status, syncedAt?, message? }
    */
   fullSync: async function () {
+    return navigator.locks.request('focusbill-data', () => this._fullSync());
+  },
+  _fullSync: async function () {
+    const stored = await chrome.storage.local.get('appData');
+    if (stored.appData?.billingVersion >= 2) {
+      return { status: 'error', message: 'Cloud sync is paused for the local billing ledger. Cross-device invoice claims require a server upgrade. Your local data is saved.' };
+    }
     if (this._syncing) return { status: 'already_syncing' };
     this._syncing = true;
 

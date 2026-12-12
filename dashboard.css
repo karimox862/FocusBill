@@ -1605,3 +1605,7 @@ body.dark .toggle-slider { background: #334155; }
   .stats-grid { grid-template-columns: 1fr; }
   .invoice-tabs, .project-status-tabs { width: 100%; }
 }
+
+#unbilled-work { padding: 24px; margin-bottom: 24px; }
+#unbilled-work p { margin: 12px 0; }
+.billing-entry { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid #ddd; }

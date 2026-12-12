@@ -1,0 +1,18 @@
+const extension=process.env.FOCUSBILL_EXTENSION_ID || 'lnmfhmbooldaniijlnbbnapdfenidaje';
+const {CDP}=require('./cdp.cjs');const assert=require('node:assert/strict');const delay=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{const base=process.env.FOCUSBILL_CDP || 'http://localhost:9438';const t=await(await fetch(base+'/json/new?'+encodeURIComponent('chrome-extension://'+extension+'/popup-new.html'),{method:'PUT'})).json();const c=new CDP(t.webSocketDebuggerUrl);await delay(500);
+await c.eval(`(async()=>{const {appData}=await chrome.storage.local.get('appData');appData.projects=[{id:'project-a',name:'Test project',clientId:appData.clients[0].id}];appData.blockedSites=['focusbill-test.invalid'];appData.blockerEnabled=false;await chrome.storage.local.set({appData});})()`);
+await c.call('Page.reload');await delay(500);
+await c.eval(`document.getElementById('client-select').value=String(appData.clients[0].id);document.getElementById('client-select').dispatchEvent(new Event('change'));document.getElementById('project-select').value='project-a';document.getElementById('start-btn').click()`);await delay(1100);
+assert.equal(await c.eval(`chrome.storage.local.get('blockingState').then(r=>r.blockingState?.enabled||false)`),false);
+await c.eval("document.getElementById('toggle-blocker').click()");await delay(200);
+const tabId=await c.eval(`chrome.tabs.create({url:'https://focusbill-test.invalid'}).then(t=>t.id)`);await delay(400);
+assert.match(await c.eval('chrome.tabs.get('+tabId+').then(t=>t.url)'),/blocked.html/);
+await c.eval("document.getElementById('stop-btn').click()");await delay(400);
+assert.equal(await c.eval(`chrome.storage.local.get('blockingState').then(r=>r.blockingState.enabled)`),false);
+await c.eval(`chrome.tabs.update(${tabId},{url:'https://focusbill-test.invalid/after'})`);await delay(300);assert.doesNotMatch(await c.eval('chrome.tabs.get('+tabId+').then(t=>t.url)'),/blocked.html/);
+await c.call('Page.reload');await delay(500);assert.match(await c.eval("document.getElementById('recent-tasks').textContent"),/Test project/);
+await c.eval("document.querySelector('#recent-tasks button').click()");await delay(300);assert.equal(await c.eval('timerState.isRunning'),true);assert.equal(await c.eval('timerState.project'),'project-a');
+await c.eval("document.getElementById('stop-btn').click()");await delay(300);
+console.log('PASS: project selection, recent combinations, Resume last task, blocker off by default, explicit enabling, redirect during session, no redirect after stop.');c.close();
+})().catch(e=>{console.error(e);process.exitCode=1;setTimeout(()=>process.exit(1),500)});

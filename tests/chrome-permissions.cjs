@@ -1,0 +1,3 @@
+const extension=process.env.FOCUSBILL_EXTENSION_ID || 'lnmfhmbooldaniijlnbbnapdfenidaje';
+const {CDP}=require('./cdp.cjs');
+(async()=>{const base=process.env.FOCUSBILL_CDP || 'http://localhost:9438';const t=await(await fetch(base+'/json/new?chrome://extensions/',{method:'PUT'})).json();const c=new CDP(t.webSocketDebuggerUrl);await new Promise(r=>setTimeout(r,500));console.log(JSON.stringify(await c.eval(`chrome.developerPrivate.getExtensionInfo('${extension}').then(x=>({name:x.name,permissions:x.permissions,manifestErrors:x.manifestErrors,runtimeErrors:x.runtimeErrors,installWarnings:x.installWarnings}))`),null,2));c.close();})().catch(console.error);
