@@ -215,8 +215,8 @@ const Theme = {
   /**
    * Load fonts into the document.
    * @param {Object} opts
-   * @param {'local'|'google'|null} opts.mode - 'local' (MV3 safe), 'google' (remote), or null to skip.
-   * @param {string} [opts.basePath='assets/fonts'] - path for local .woff2 files.
+   * @param {'local'|null} opts.mode - 'local' (MV3 safe), or null to skip.
+   * @param {string} [opts.basePath='assets/fonts'] - path for local .ttf files.
    * @param {boolean} [opts.injectBaseCSS=true] - also inject base CSS rules (body/headings).
    */
   loadFonts(opts = {}) {
@@ -226,15 +226,7 @@ const Theme = {
     const style = document.createElement('style');
     style.setAttribute('data-focusbill-fonts', 'true');
 
-    if (mode === 'google') {
-      // Note: remote fonts may be blocked by MV3 CSP; local is recommended.
-      const link = document.createElement('link');
-      link.rel = 'stylesheet';
-      link.href =
-        'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap';
-      document.head.appendChild(link);
-      // Keep stacks as defined; Google serves Inter/Poppins if allowed.
-    } else if (mode === 'local') {
+    if (mode === 'local') {
   style.textContent = `
   /* Inter */
   @font-face{

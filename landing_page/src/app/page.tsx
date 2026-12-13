@@ -3,6 +3,8 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import CTA from "@/components/CTA";
 
+export const metadata = { alternates: { canonical: "/" } };
+
 const gallery = [
     ["01-timer", "Choose a client and start a focus timer in Chrome"],
     ["02-clients", "Compare tracked hours and earnings by client"],

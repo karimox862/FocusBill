@@ -3,9 +3,9 @@
 import Image from "next/image";
 
 const links = [
-    { label: "Features", href: "#solution" },
-    { label: "How It Works", href: "#how-it-works" },
-    { label: "Get FocusBill", href: "#install" },
+    { label: "Features", href: "/#solution" },
+    { label: "How It Works", href: "/#how-it-works" },
+    { label: "Get FocusBill", href: "https://chromewebstore.google.com/detail/focusbill-time-tracking-i/glplibjdioejcpplfcighonmllnmhall" },
     { label: "Privacy Policy", href: "/privacy-policy" },
 ];
 
@@ -51,21 +51,6 @@ export default function Footer() {
                     </p>
                 </div>
 
-                {/* Fine print */}
-                <div className="mt-8 pt-6 border-t border-[#F0FFFB]/5 flex flex-col sm:flex-row items-center justify-between gap-3">
-                    <p className="text-[#F0FFFB]/18 text-xs">
-                        FocusBill is free for all freelancers. Built with care.
-                    </p>
-                    <div className="flex items-center gap-4">
-                        <a href="#" className="text-[#F0FFFB]/20 hover:text-[#F0FFFB]/40 text-xs transition-colors">
-                            Privacy Policy
-                        </a>
-                        <span className="text-[#F0FFFB]/15">·</span>
-                        <a href="#" className="text-[#F0FFFB]/20 hover:text-[#F0FFFB]/40 text-xs transition-colors">
-                            Terms of Service
-                        </a>
-                    </div>
-                </div>
             </div>
         </footer>
     );

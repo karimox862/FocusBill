@@ -1900,10 +1900,9 @@ async function initSyncUI() {
     chrome.storage.local.set({ syncBannerDismissed: true });
   });
 
-  // Banner CTA → jump to settings page account section
+  // Open the existing local export action.
   document.getElementById('sync-banner-btn')?.addEventListener('click', () => {
-    switchPage('settings');
-    setTimeout(() => document.getElementById('sync-email')?.focus(), 200);
+    document.getElementById('export-all-data')?.click();
   });
 }
 
@@ -1941,10 +1940,12 @@ function showSyncLoggedIn(email) {
   hideSyncBanner();
 
   // Load last sync time and auto-sync setting
-  chrome.storage.local.get(['lastSyncAt', 'autoSyncEnabled'], (result) => {
+  chrome.storage.local.get(['lastSyncAt', 'autoSyncEnabled', 'appData'], (result) => {
     const el = document.getElementById('sync-last-time');
     if (el) {
-      if (result.lastSyncAt) {
+      if (result.appData?.billingVersion >= 2) {
+        el.textContent = 'Sync paused · billing data saved locally';
+      } else if (result.lastSyncAt) {
         const d = new Date(result.lastSyncAt);
         const now = new Date();
         const diff = now - d;
@@ -2084,3 +2085,25 @@ function handleAutoSyncToggle() {
   chrome.runtime.sendMessage({ action: enabled ? 'enableAutoSync' : 'disableAutoSync' });
   chrome.storage.local.set({ autoSyncEnabled: enabled });
 }
+
+
+    // Greeting bar: set time-aware greeting and today's date
+    (function() {
+      const h = new Date().getHours();
+      const greetings = [
+        [5,  12, 'Good morning'],
+        [12, 17, 'Good afternoon'],
+        [17, 21, 'Good evening'],
+        [21, 24, 'Working late?'],
+        [0,  5,  'Burning the midnight oil?']
+      ];
+      const text = greetings.find(([s, e]) => h >= s && h < e)?.[2] ?? 'Hello';
+      const el = document.getElementById('greeting-text');
+      if (el) el.textContent = text;
+
+      const badge = document.getElementById('today-date-badge');
+      if (badge) {
+        const d = new Date();
+        badge.textContent = d.toLocaleDateString('en-US', { weekday: 'short', month: 'long', day: 'numeric', year: 'numeric' });
+      }
+    })();

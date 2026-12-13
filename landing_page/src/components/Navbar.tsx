@@ -5,8 +5,8 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 
 const navLinks = [
-    { label: "Features", href: "#solution" },
-    { label: "How It Works", href: "#how-it-works" },
+    { label: "Features", href: "/#solution" },
+    { label: "How It Works", href: "/#how-it-works" },
     { label: "Calculator", href: "/billable-hours-calculator.html" },
 ];
 

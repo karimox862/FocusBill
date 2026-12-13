@@ -53,7 +53,7 @@ function populateInvoice() {
     year: 'numeric', month: 'short', day: 'numeric'
   });
   const dates = (invoice.items || []).map(item => item.date).filter(Boolean).sort();
-  document.getElementById('period').textContent = dates.length ? `${new Date(dates[0]).toLocaleDateString()} ? ${new Date(dates.at(-1)).toLocaleDateString()}` : 'Custom period';
+  document.getElementById('period').textContent = dates.length ? `${new Date(dates[0]).toLocaleDateString()} – ${new Date(dates.at(-1)).toLocaleDateString()}` : 'Custom period';
   document.getElementById('invoice-status-label').textContent = (invoice.status || 'Historical invoice').toUpperCase();
 
   // Items

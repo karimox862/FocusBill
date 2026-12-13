@@ -1,6 +1,8 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
+export const metadata = { title: "Privacy Policy | FocusBill", alternates: { canonical: "/privacy-policy" } };
+
 export default function PrivacyPolicy() {
     return (
         <main className="relative bg-[#050a0e] min-h-screen overflow-x-hidden">
@@ -9,7 +11,7 @@ export default function PrivacyPolicy() {
                 <div className="prose prose-invert prose-lg max-w-none">
                     <h1 className="text-4xl font-bold text-[#F0FFFB] mb-8">Privacy Policy</h1>
                     <p className="text-[#F0FFFB]/70 mb-6">
-                        Last updated: March 16, 2026
+                        Last updated: December 13, 2026
                     </p>
 
                     <p className="text-[#F0FFFB]/80 mb-6">
@@ -20,7 +22,7 @@ export default function PrivacyPolicy() {
 
                     <h3 className="text-xl font-medium text-[#F0FFFB] mt-6 mb-3">Waitlist Data</h3>
                     <p className="text-[#F0FFFB]/80 mb-4">
-                        When you join our waitlist through our landing page, we collect:
+                        If you joined our previous waitlist, you may have provided:
                     </p>
                     <ul className="text-[#F0FFFB]/80 mb-4 list-disc list-inside">
                         <li>Email address</li>
@@ -62,14 +64,15 @@ export default function PrivacyPolicy() {
                     <h2 className="text-2xl font-semibold text-[#F0FFFB] mt-8 mb-4">Data Storage and Security</h2>
 
                     <p className="text-[#F0FFFB]/80 mb-4">
-                        Your data is stored securely using Supabase, a PostgreSQL-based platform with enterprise-grade security features including:
+                        FocusBill stores work locally in Chrome. If you sign in, automatic sync can send eligible
+                        records to Supabase over HTTPS, including expenses, notes, business settings and blocked domains.
+                        Version 2.6.0 pauses sync after new billing work or entry review. Previously synced records may remain in the cloud.
+                        Export a local copy before removing the extension.
                     </p>
-                    <ul className="text-[#F0FFFB]/80 mb-6 list-disc list-inside">
-                        <li>End-to-end encryption</li>
-                        <li>Row Level Security (RLS) policies</li>
-                        <li>Regular security audits and compliance checks</li>
-                        <li>Secure API access with authentication</li>
-                    </ul>
+                    <p className="text-[#F0FFFB]/80 mb-6">
+                        When site blocking is active, FocusBill checks the hostname of a changing tab locally
+                        against your list to redirect matching sites. This check does not send your browsing history to Supabase.
+                    </p>
 
                     <h2 className="text-2xl font-semibold text-[#F0FFFB] mt-8 mb-4">Data Sharing and Third Parties</h2>
 
@@ -125,7 +128,7 @@ export default function PrivacyPolicy() {
                         If you have any questions about this Privacy Policy or our data practices, please contact us at:
                     </p>
                     <p className="text-[#F0FFFB]/80 mb-4">
-                        Email: privacy@focusbill.app
+                        FocusBill at www.focusbill.me · Contact the developer at aslkarim6@gmail.com
                     </p>
                     <p className="text-[#F0FFFB]/80">
                         We will respond to your inquiries within 30 days.

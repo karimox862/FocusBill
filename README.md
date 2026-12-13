@@ -105,3 +105,10 @@ The unpacked build was also exercised in isolated Chrome through popup/dashboard
 - **Blocking not active:** check the domain list, enable Block Sites, and ensure a work session is running and not paused.
 
 Recurring invoices, payment-provider integrations, advanced blocking, and server-backed billing sync remain follow-up work.
+
+## Chrome Web Store package
+
+Run `python3 package-extension.py` from the repository root. Upload the generated versioned ZIP only. The legacy `files.zip` is obsolete. The package excludes the website, tests and development files.
+
+Website: https://www.focusbill.me/
+Privacy: https://www.focusbill.me/privacy-policy

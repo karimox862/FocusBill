@@ -5,9 +5,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FocusBill Dashboard</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="dashboard.css">
   <style>
@@ -137,9 +134,9 @@
           </div>
           <div class="sync-banner-text">
             <strong>Your data is only stored locally.</strong>
-            If you uninstall, clear browser data, or switch devices you will lose everything.
+            Export your data before removing FocusBill or switching devices.
           </div>
-          <button class="btn btn-primary btn-sm" id="sync-banner-btn">Create Free Account</button>
+          <button class="btn btn-primary btn-sm" id="sync-banner-btn">Export data</button>
           <button class="sync-banner-close" id="sync-banner-close" title="Dismiss">&times;</button>
         </div>
 
@@ -666,9 +663,9 @@
                   <path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/>
                 </svg>
               </div>
-              <h4 class="sync-promo-title">Protect your work</h4>
+              <h4 class="sync-promo-title">Optional account</h4>
               <p class="sync-promo-desc">
-                Create a free account to back up your clients, invoices, time logs, and expenses. Sync across devices and never lose data.
+                Recording or reviewing work pauses cloud sync in this version. Use Export All Data (JSON) to keep a local copy.
               </p>
             </div>
             <div class="sync-auth-form">
@@ -695,7 +692,7 @@
             </div>
             <div class="sync-status-row">
               <div class="sync-status-left">
-                <span class="sync-dot synced" id="sync-dot-indicator"></span>
+                <span class="sync-dot" id="sync-dot-indicator"></span>
                 <span class="sync-status-text" id="sync-last-time">Never synced</span>
               </div>
               <div style="display:flex;gap:8px;align-items:center;">
@@ -717,7 +714,7 @@
               <div class="setting-item">
                 <div class="setting-info">
                   <div class="setting-label">Auto-Sync</div>
-                  <div class="setting-description">Backs up every 10 minutes automatically</div>
+                  <div class="setting-description">Checks every 10 minutes while sync is available. New billing work pauses sync.</div>
                 </div>
                 <label class="toggle-switch">
                   <input type="checkbox" id="sync-auto-toggle" checked>
@@ -1065,28 +1062,7 @@
   <script src="billing.js"></script>
   <script src="dashboard.js" defer></script>
   <script src="unbilled.js" defer></script>
-  <script>
-    // Greeting bar: set time-aware greeting and today's date
-    (function() {
-      const h = new Date().getHours();
-      const greetings = [
-        [5,  12, 'Good morning'],
-        [12, 17, 'Good afternoon'],
-        [17, 21, 'Good evening'],
-        [21, 24, 'Working late?'],
-        [0,  5,  'Burning the midnight oil?']
-      ];
-      const text = greetings.find(([s, e]) => h >= s && h < e)?.[2] ?? 'Hello';
-      const el = document.getElementById('greeting-text');
-      if (el) el.textContent = text;
 
-      const badge = document.getElementById('today-date-badge');
-      if (badge) {
-        const d = new Date();
-        badge.textContent = d.toLocaleDateString('en-US', { weekday: 'short', month: 'long', day: 'numeric', year: 'numeric' });
-      }
-    })();
-  </script>
 
   <!-- Toast notifications -->
   <div id="dashboard-toast-container"></div>
