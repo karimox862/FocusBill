@@ -1,0 +1,45 @@
+FocusBill  |  Chrome Web Store copy
+
+CURRENT LISTING
+Keep the current title for the first test. Replace the long description below the summary in the developer dashboard.
+
+Track billable hours and create invoices in Chrome. FocusBill helps freelancers keep client work organised from the moment they start a task until it’s time to bill.
+
+Working on a logo, editing a website or making a quick client revision? Start a focus session while you work. Track your time and use your hourly rate to see what the work is worth.
+
+• Keep client hours and rates together.
+• Block selected distracting websites during focus sessions.
+• Check your tracked time and earnings.
+• Create invoices for client work.
+
+Start with one client and one task. When you finish, check the time you recorded.
+
+VERSION 2.6.0
+Once the update is available, insert the following before the last sentence.
+
+Ready to invoice? Open Time Logs and find Unbilled Work. Choose a date range, check the minutes and select one client’s tasks. Preview the total, save a draft or finalise the invoice. Use Print / Save as PDF to share a copy.
+
+For example, 75 minutes of logo work, 45 minutes on colours and 30 minutes on type samples add up to 2.5 hours. At $60 an hour, that’s a $150 invoice.
+
+The timer and billing tools work offline without an account. New billing work pauses cloud sync in this version. Export a backup before switching devices or removing the extension.
+
+OPTIONAL NEXT RELEASE — manifest fields
+Name
+FocusBill – Freelance Time Tracker & Invoices
+Description
+Track billable hours by client, block distracting sites and turn your work into PDF invoices in Chrome. Built for freelancers.
+
+DIRECT LINK
+https://chromewebstore.google.com/detail/focusbill-time-tracking-i/glplibjdioejcpplfcighonmllnmhall
+
+ORGANIC POST — pair with the invoice screenshot once 2.6.0 is available
+
+How much would you bill for 75 minutes of logo work, 45 minutes on colours and 30 minutes on type samples?
+
+At $60/hour, that’s $150. Skip the last half hour when you write the invoice and you leave $30 off the bill.
+
+I built FocusBill to make those small tasks easier to remember. You can start a timer in Chrome, review the work for one client and save an itemised invoice as a PDF.
+
+How do you keep track of small revisions between bigger projects?
+
+https://chromewebstore.google.com/detail/focusbill-time-tracking-i/glplibjdioejcpplfcighonmllnmhall

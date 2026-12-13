@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "FocusBill - Time Tracking & Invoicing",
+  "name": "FocusBill – Freelance Time Tracker & Invoices",
   "version": "2.6.0",
-  "description": "Focus on work, track billable time, and generate invoices - all in one extension for freelancers.",
+  "description": "Track billable hours by client, block distracting sites and turn your work into PDF invoices in Chrome. Built for freelancers.",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
