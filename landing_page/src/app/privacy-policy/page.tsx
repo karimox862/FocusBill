@@ -1,141 +1,31 @@
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import Link from "next/link";
 
-export const metadata = { title: "Privacy Policy | FocusBill", alternates: { canonical: "/privacy-policy" } };
+export const metadata = {
+    title: "FocusBill privacy policy | Chrome extension and website",
+    description: "What FocusBill stores on your device, what optional Supabase sync transfers, and how to request access or deletion.",
+    alternates: { canonical: "/privacy-policy" },
+};
 
 export default function PrivacyPolicy() {
-    return (
-        <main className="relative bg-[#050a0e] min-h-screen overflow-x-hidden">
-            <Navbar />
-            <div className="max-w-4xl mx-auto px-6 py-24">
-                <div className="prose prose-invert prose-lg max-w-none">
-                    <h1 className="text-4xl font-bold text-[#F0FFFB] mb-8">Privacy Policy</h1>
-                    <p className="text-[#F0FFFB]/70 mb-6">
-                        Last updated: December 13, 2026
-                    </p>
-
-                    <p className="text-[#F0FFFB]/80 mb-6">
-                        At FocusBill, we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy explains how we collect, use, and safeguard your data when you use our Chrome extension and website.
-                    </p>
-
-                    <h2 className="text-2xl font-semibold text-[#F0FFFB] mt-8 mb-4">Information We Collect</h2>
-
-                    <h3 className="text-xl font-medium text-[#F0FFFB] mt-6 mb-3">Waitlist Data</h3>
-                    <p className="text-[#F0FFFB]/80 mb-4">
-                        If you joined our previous waitlist, you may have provided:
-                    </p>
-                    <ul className="text-[#F0FFFB]/80 mb-4 list-disc list-inside">
-                        <li>Email address</li>
-                        <li>Date and time of signup</li>
-                        <li>Waitlist status (pending, invited, converted)</li>
-                    </ul>
-                    <p className="text-[#F0FFFB]/80 mb-6">
-                        This information is used solely to notify you when FocusBill becomes available and to manage our beta program.
-                    </p>
-
-                    <h3 className="text-xl font-medium text-[#F0FFFB] mt-6 mb-3">Extension User Data</h3>
-                    <p className="text-[#F0FFFB]/80 mb-4">
-                        When you use the FocusBill Chrome extension and opt into cloud sync, we collect:
-                    </p>
-                    <ul className="text-[#F0FFFB]/80 mb-4 list-disc list-inside">
-                        <li>Email address and display name (for account creation)</li>
-                        <li>Extension version and usage data</li>
-                        <li>Subscription plan information</li>
-                        <li>Client information (names, rates)</li>
-                        <li>Project details (names, descriptions, deadlines, amounts)</li>
-                        <li>Time tracking logs (dates, durations, tasks, projects)</li>
-                        <li>Invoice data (client info, items, amounts, status)</li>
-                    </ul>
-
-                    <h2 className="text-2xl font-semibold text-[#F0FFFB] mt-8 mb-4">How We Use Your Information</h2>
-
-                    <p className="text-[#F0FFFB]/80 mb-4">
-                        We use the collected information for the following purposes:
-                    </p>
-                    <ul className="text-[#F0FFFB]/80 mb-6 list-disc list-inside">
-                        <li><strong>Service Provision:</strong> To provide and maintain the FocusBill extension functionality</li>
-                        <li><strong>Account Management:</strong> To create and manage your user account</li>
-                        <li><strong>Communication:</strong> To send you updates, newsletters, and important service notifications</li>
-                        <li><strong>Waitlist Management:</strong> To manage beta access and notify you of availability</li>
-                        <li><strong>Analytics:</strong> To improve our service and understand usage patterns</li>
-                        <li><strong>Support:</strong> To provide customer support and troubleshooting</li>
-                    </ul>
-
-                    <h2 className="text-2xl font-semibold text-[#F0FFFB] mt-8 mb-4">Data Storage and Security</h2>
-
-                    <p className="text-[#F0FFFB]/80 mb-4">
-                        FocusBill stores work locally in Chrome. If you sign in, automatic sync can send eligible
-                        records to Supabase over HTTPS, including expenses, notes, business settings and blocked domains.
-                        Version 2.6.0 pauses sync after new billing work or entry review. Previously synced records may remain in the cloud.
-                        Export a local copy before removing the extension.
-                    </p>
-                    <p className="text-[#F0FFFB]/80 mb-6">
-                        When site blocking is active, FocusBill checks the hostname of a changing tab locally
-                        against your list to redirect matching sites. This check does not send your browsing history to Supabase.
-                    </p>
-
-                    <h2 className="text-2xl font-semibold text-[#F0FFFB] mt-8 mb-4">Data Sharing and Third Parties</h2>
-
-                    <p className="text-[#F0FFFB]/80 mb-6">
-                        We do not sell, trade, or otherwise transfer your personal information to third parties without your consent, except as described in this policy. We may share your information only in the following circumstances:
-                    </p>
-                    <ul className="text-[#F0FFFB]/80 mb-6 list-disc list-inside">
-                        <li><strong>Service Providers:</strong> With trusted third-party services that help us operate our service (e.g., Supabase for data storage)</li>
-                        <li><strong>Legal Requirements:</strong> When required by law or to protect our rights and safety</li>
-                        <li><strong>Business Transfers:</strong> In the event of a merger, acquisition, or sale of assets</li>
-                    </ul>
-
-                    <h2 className="text-2xl font-semibold text-[#F0FFFB] mt-8 mb-4">Your Rights</h2>
-
-                    <p className="text-[#F0FFFB]/80 mb-4">
-                        You have the following rights regarding your personal data:
-                    </p>
-                    <ul className="text-[#F0FFFB]/80 mb-6 list-disc list-inside">
-                        <li><strong>Access:</strong> Request a copy of the personal data we hold about you</li>
-                        <li><strong>Correction:</strong> Request correction of inaccurate or incomplete data</li>
-                        <li><strong>Deletion:</strong> Request deletion of your personal data</li>
-                        <li><strong>Portability:</strong> Request transfer of your data to another service</li>
-                        <li><strong>Opt-out:</strong> Unsubscribe from marketing communications at any time</li>
-                    </ul>
-
-                    <h2 className="text-2xl font-semibold text-[#F0FFFB] mt-8 mb-4">Data Retention</h2>
-
-                    <p className="text-[#F0FFFB]/80 mb-6">
-                        We retain your personal data for as long as necessary to provide our services and comply with legal obligations. Waitlist data is retained until you request deletion or convert to a full account. Extension data is retained while your account is active and for a reasonable period after account closure for legal and regulatory purposes.
-                    </p>
-
-                    <h2 className="text-2xl font-semibold text-[#F0FFFB] mt-8 mb-4">Cookies and Local Storage</h2>
-
-                    <p className="text-[#F0FFFB]/80 mb-6">
-                        The FocusBill Chrome extension uses local storage on your device to store your data when not synced to the cloud. This data remains on your device and is not transmitted to our servers unless you enable cloud sync. We do not use tracking cookies on our website.
-                    </p>
-
-                    <h2 className="text-2xl font-semibold text-[#F0FFFB] mt-8 mb-4">Children's Privacy</h2>
-
-                    <p className="text-[#F0FFFB]/80 mb-6">
-                        FocusBill is not intended for children under 13 years of age. We do not knowingly collect personal information from children under 13. If we become aware that we have collected personal information from a child under 13, we will take steps to delete such information.
-                    </p>
-
-                    <h2 className="text-2xl font-semibold text-[#F0FFFB] mt-8 mb-4">Changes to This Policy</h2>
-
-                    <p className="text-[#F0FFFB]/80 mb-6">
-                        We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new policy on this page and updating the "Last updated" date. We encourage you to review this Privacy Policy periodically.
-                    </p>
-
-                    <h2 className="text-2xl font-semibold text-[#F0FFFB] mt-8 mb-4">Contact Us</h2>
-
-                    <p className="text-[#F0FFFB]/80 mb-6">
-                        If you have any questions about this Privacy Policy or our data practices, please contact us at:
-                    </p>
-                    <p className="text-[#F0FFFB]/80 mb-4">
-                        FocusBill at www.focusbill.me · Contact the developer at aslkarim6@gmail.com
-                    </p>
-                    <p className="text-[#F0FFFB]/80">
-                        We will respond to your inquiries within 30 days.
-                    </p>
-                </div>
-            </div>
-            <Footer />
-        </main>
-    );
+    return <main className="max-w-3xl mx-auto px-6 py-32 text-lg leading-relaxed space-y-6">
+        <Navbar />
+        <Link href="/" className="text-emerald-300">← FocusBill</Link>
+        <h1 className="text-5xl font-bold">Privacy policy</h1>
+        <p>Updated 13 December 2026. This policy covers the FocusBill Chrome extension and www.focusbill.me.</p>
+        <h2 className="font-bold text-2xl">Using FocusBill on your device</h2>
+        <p>FocusBill stores work sessions, dates, durations, clients, projects, notes, rates, invoices, expenses, payment status, settings and selected blocked domains in your Chrome profile. You can use the timer and local billing without creating an account. Alarms support timing and sync checks. Notifications let you know when sessions end.</p>
+        <p>When site blocking is active, the extension compares the hostname of changing tab URLs with your chosen list locally. Matching tabs go to a packaged focus page. FocusBill does not upload visited URLs or collect page contents, browsing history, clicks or keystrokes for analytics. Your chosen block list is a setting that can sync.</p>
+        <h2 className="font-bold text-2xl">Optional accounts and cloud sync</h2>
+        <p>Signing up or signing in sends your email and password to Supabase Authentication over HTTPS. Chrome storage holds session tokens to keep you signed in. Legacy versions can also transmit your display name, plan and extension version.</p>
+        <p>Signing in enables sync. Supabase processes client names, contact information, company details, projects, task descriptions, session activity, invoices, hourly rates, amounts, tax, payment status, expenses, notes, configured payment links, settings and blocked domains so your records are available across devices. Only enter information you are authorised to share. Do not enter passwords or card numbers in notes.</p>
+        <p>Version 2.6.0 pauses cloud sync after billing activity. Starting with 2.6.1, linked profiles check invoice claims online to prevent duplicate billing. Turning off automatic sync stops background updates. Manual sync and invoice finalization still contact the service. Sign out to stop account sync. Local data remains and linked profiles require sign-in to finalize.</p>
+        <h2 className="font-bold text-2xl">Website and providers</h2>
+        <p>The calculator runs in your browser. Its inputs stay there. Vercel hosts this website, Google Fonts supplies website fonts and Supabase provides account services. These providers may process IP addresses and request details to deliver and protect their services. If you previously joined our waitlist, we may hold the contact details you supplied for product updates.</p>
+        <p>We use extension data for the features described here, support and service security. We do not sell it, use it for advertising, determine creditworthiness or make lending decisions. We share it only with providers needed to operate these features or as required by law. Use of information from Chrome APIs follows the <a className="underline" href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome Web Store Limited Use policy</a>.</p>
+        <h2 className="font-bold text-2xl">Retention, access and deletion</h2>
+        <p>Local records remain until removed or cleared. Export a private backup before removing the extension. Signing out or uninstalling does not delete server records. We retain synced records while needed for your account, including finalized invoice history and any earlier cloud copies. We may retain records where required by law or temporarily in backups.</p>
+        <p>For access, correction, deletion of cloud or waitlist data, or questions, email <a className="underline" href="mailto:aslkarim6@gmail.com">aslkarim6@gmail.com</a> from the address associated with your account. We may verify ownership. Never email a password or session token.</p>
+        <Link className="underline" href="/support">FocusBill support</Link>
+    </main>;
 }

@@ -1,9 +1,10 @@
+import Answers from "@/components/Answers";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import CTA from "@/components/CTA";
 
-export const metadata = { alternates: { canonical: "/" } };
+export const metadata = { alternates: { canonical: "/" }, openGraph: {type:"website",url:"https://www.focusbill.me/",siteName:"FocusBill",title:"FocusBill – Freelance Time Tracker and Invoices for Chrome",description:"Track client work in Chrome and turn your billable time into invoices.",images:[{url:"/gallery/01-timer.png",width:1280,height:800,alt:"FocusBill client timer in Chrome"}]}, twitter:{card:"summary_large_image"} };
 
 const gallery = [
     ["01-timer", "Choose a client and start a focus timer in Chrome"],
@@ -64,12 +65,14 @@ export default function Home() {
                     {gallery.slice(1).map(([file], i) => <Screenshot key={file} index={i + 1} />)}
                 </div>
                 <p className="mt-6 text-slate-300">
-                    Version 2.6.0 saves billing work locally. New billing activity pauses cloud sync.
+                    Check the release notes for your version before using sync across devices.
                     Export a backup before switching devices or removing the extension.
                 </p>
             </section>
+            <Answers />
             <footer className="flex flex-wrap items-center justify-between gap-6">
                 <CTA />
+                <Link className="underline" href="/support">Support and backups</Link>
                 <Link className="underline" href="/privacy-policy">Privacy policy</Link>
             </footer>
         </main>
