@@ -1,25 +1,75 @@
+import Image from "next/image";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import Problem from "@/components/Problem";
-import Solution from "@/components/Solution";
-import HowItWorks from "@/components/HowItWorks";
-import Testimonials from "@/components/Testimonials";
 import CTA from "@/components/CTA";
-import Footer from "@/components/Footer";
-import ScrollRevealProvider from "@/components/ScrollRevealProvider";
+
+const gallery = [
+    ["01-timer", "Choose a client and start a focus timer in Chrome"],
+    ["02-clients", "Compare tracked hours and earnings by client"],
+    ["03-review", "Review three unbilled tasks worth $150"],
+    ["04-invoice", "Check the invoice breakdown before saving a PDF"],
+    ["05-block", "Block selected sites during a focus session"],
+];
+
+function Screenshot({ index }: { index: number }) {
+    const [file, alt] = gallery[index];
+    const src = "/gallery/" + file + ".png";
+    return (
+        <a href={src} className="block rounded-2xl overflow-hidden border border-white/10">
+            <Image src={src} alt={alt} width={1280} height={800} unoptimized priority={index === 0} />
+        </a>
+    );
+}
 
 export default function Home() {
     return (
-        <main className="relative bg-[#050a0e] min-h-screen overflow-x-hidden">
-            <ScrollRevealProvider />
+        <main className="mx-auto max-w-7xl px-6 pb-12">
             <Navbar />
-            <Hero />
-            <Problem />
-            <Solution />
-            <HowItWorks />
-            <Testimonials />
-            <CTA />
-            <Footer />
+            <section className="grid lg:grid-cols-2 gap-10 items-center pt-36 pb-16">
+                <div>
+                    <p className="text-emerald-300 font-semibold mb-5">FocusBill for freelancers</p>
+                    <h1 className="text-5xl md:text-6xl font-bold tracking-tight">
+                        Track client hours. <span className="text-blue-300">Create invoices.</span>
+                    </h1>
+                    <p className="my-7 text-lg text-slate-300">
+                        Start a focus timer in Chrome, keep work organised by client and turn billable time into invoices.
+                    </p>
+                    <CTA />
+                </div>
+                <figure>
+                    <Screenshot index={0} />
+                    <figcaption className="mt-3 text-sm text-slate-300">
+                        Preview of version 2.6.0 with sample data. Check the store for the current release.
+                    </figcaption>
+                </figure>
+            </section>
+            <section id="how-it-works" className="scroll-mt-28 rounded-3xl bg-blue-950 p-8 md:p-12">
+                <h2 className="text-3xl font-bold">How three design tasks add up to $150</h2>
+                <p className="my-5 text-lg text-slate-200 max-w-3xl">
+                    You spend 75 minutes on a logo, 45 on colours and 30 on type samples.
+                    That’s 150 minutes, or 2.5 hours. At $60 an hour, your invoice comes to $150.
+                </p>
+                <a className="underline text-emerald-300" href="/billable-hours-calculator.html">
+                    Try your own rate in the free billable hours calculator
+                </a>
+            </section>
+            <section id="solution" className="scroll-mt-28 py-16">
+                <h2 className="text-3xl font-bold">Inside FocusBill 2.6.0</h2>
+                <p className="my-5 text-slate-300">
+                    Choose the work to bill, check the total and save a PDF. Open any preview for a closer look.
+                </p>
+                <div className="grid gap-6 md:grid-cols-2">
+                    {gallery.slice(1).map(([file], i) => <Screenshot key={file} index={i + 1} />)}
+                </div>
+                <p className="mt-6 text-slate-300">
+                    Version 2.6.0 saves billing work locally. New billing activity pauses cloud sync.
+                    Export a backup before switching devices or removing the extension.
+                </p>
+            </section>
+            <footer className="flex flex-wrap items-center justify-between gap-6">
+                <CTA />
+                <Link className="underline" href="/privacy-policy">Privacy policy</Link>
+            </footer>
         </main>
     );
 }

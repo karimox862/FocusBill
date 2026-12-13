@@ -1,4 +1,5 @@
 "use client";
+import { storeUrl } from "./CTA";
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
@@ -6,7 +7,7 @@ import Image from "next/image";
 const navLinks = [
     { label: "Features", href: "#solution" },
     { label: "How It Works", href: "#how-it-works" },
-    { label: "Testimonials", href: "#testimonials" },
+    { label: "Calculator", href: "/billable-hours-calculator.html" },
 ];
 
 export default function Navbar() {
@@ -61,7 +62,7 @@ export default function Navbar() {
                 {/* CTA + mobile toggle */}
                 <div className="flex items-center gap-3">
                     <a
-                        href="#install"
+                        href={storeUrl}
                         className="btn-primary px-5 py-2.5 rounded-xl text-sm font-semibold hidden sm:flex items-center gap-2"
                     >
                         <span>Get FocusBill Free</span>
@@ -109,7 +110,7 @@ export default function Navbar() {
                         </a>
                     ))}
                     <a
-                        href="#install"
+                        href={storeUrl}
                         onClick={() => setMenuOpen(false)}
                         className="btn-primary mt-2 px-5 py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2"
                     >
