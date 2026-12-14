@@ -1999,7 +1999,7 @@ async function handleSignIn() {
     await SupabaseAuth.signIn(email, password);
     showSyncLoggedIn(email);
     dashboardToast('Welcome back! Syncing your data...', 'success');
-    handleSyncNow();
+    await handleSyncNow();
     chrome.runtime.sendMessage({ action: 'enableAutoSync' });
   } catch (err) {
     showAuthError(err.message);
@@ -2022,7 +2022,7 @@ async function handleSignUp() {
     if (data.access_token) {
       showSyncLoggedIn(email);
       dashboardToast('Account created! Backing up all your data...', 'success');
-      handleSyncNow();
+      await handleSyncNow();
       chrome.runtime.sendMessage({ action: 'enableAutoSync' });
     } else {
       dashboardToast('Check your email to confirm your account, then sign in.', 'info');

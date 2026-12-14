@@ -27,14 +27,14 @@ chrome.runtime.onMessage.addListener((request, sender, respond) => {
 });
 chrome.alarms.onAlarm.addListener(alarm => {
   if (alarm.name === 'timerDeadline' || alarm.name === 'timerTick') FocusTimer.handle('getTimerState').catch(console.error);
-  if (alarm.name === 'autoSync') SyncEngine.fullSync(true).catch(console.error);
+  if (alarm.name === 'autoSync' || alarm.name === 'syncPending') SyncEngine.fullSync(true).catch(console.error);
 });
 async function recover() {
   await FocusStore.transaction(() => {});
   await chrome.alarms.clear('timerTick');
   await FocusTimer.handle('getTimerState');
   const { autoSyncEnabled } = await chrome.storage.local.get('autoSyncEnabled');
-  if (autoSyncEnabled !== false) await chrome.alarms.create('autoSync', { periodInMinutes: 10 });
+  if (autoSyncEnabled !== false && !await chrome.alarms.get('autoSync')) await chrome.alarms.create('autoSync', { periodInMinutes: 10 });
 }
 chrome.runtime.onStartup.addListener(() => recover().catch(console.error));
 chrome.runtime.onInstalled.addListener(() => recover().catch(console.error));
@@ -52,4 +52,19 @@ chrome.tabs.onUpdated.addListener(async (tabId, change) => {
       await chrome.tabs.update(tabId, { url: chrome.runtime.getURL('blocked.html') });
     }
   } catch (error) { console.debug(error); }
+});
+
+// Persist a retry wake-up before attempting a prompt upload. A sync commit
+// includes ledgerState, so a remote change cannot trigger an upload loop.
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area !== 'local' || !changes.appData || changes.ledgerState || changes.lastSyncAt) return;
+  if (JSON.stringify(changes.appData.oldValue?.timeLogs || []) ===
+      JSON.stringify(changes.appData.newValue?.timeLogs || [])) return;
+  (async () => {
+    const {autoSyncEnabled,supabaseSession} = await chrome.storage.local.get(['autoSyncEnabled','supabaseSession']);
+    if (!supabaseSession?.user || autoSyncEnabled === false) return;
+    await chrome.alarms.create('syncPending',{when:Date.now()+60000});
+    const result = await SyncEngine.fullSync(true);
+    if (result.status === 'success') await chrome.alarms.clear('syncPending');
+  })().catch(console.error);
 });

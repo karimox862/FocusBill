@@ -2,9 +2,9 @@
 
 FocusBill is a Chrome Manifest V3 extension for solo freelancers: focus on a task, track work by client and project, review billable time, and turn it into an invoice. The core workflow works locally and offline, without an account.
 
-## Latest version: 2.6.1
+## Latest version: 2.6.2
 
-The repository contains version **2.6.1**. This does not mean that version has been published to the Chrome Web Store.
+The repository contains version **2.6.2**. This does not mean that version has been published to the Chrome Web Store.
 
 ### What's new
 
@@ -17,7 +17,7 @@ The repository contains version **2.6.1**. This does not mean that version has b
 - **Offline printing:** **Print / Save as PDF** uses the browser's print dialog, with no external PDF library or internet connection required.
 - **Reduced permissions:** no all-site host permissions, automatic all-site content scripts, or `webNavigation` permission.
 
-**Cloud sync in 2.6.1** — Export a backup first and upgrade all devices. Deploy [ledger-v3.sql](supabase/ledger-v3.sql) before enabling the new client. The first sync imports legacy records. Tables with 1,000 or more rows require a separate import. Older clients cannot see new ledger changes. Use one account per Chrome profile.
+**Cloud sync in 2.6.2** — Export a backup first and upgrade all devices. Deploy [ledger-v3.sql](supabase/ledger-v3.sql) before enabling the new client. The first sync imports legacy records. The import reads records in pages. Apply [registration-v4.sql](supabase/registration-v4.sql) after the ledger migration for profile creation and the admin report. Older clients cannot see new ledger changes. Use one account per Chrome profile.
 
 Without an account you can work entirely offline. Signed-in invoice finalization syncs the workspace even when automatic sync is off. Once linked, you need the same account and internet to finalize an invoice. Timers and drafts still work offline. If both devices edit the same record, export both copies and reconcile differences before retrying.
 
@@ -92,7 +92,7 @@ Run the local regression suite with Node.js:
 node --test tests/workflow.test.cjs
 ```
 
-Twelve regression tests cover timer accounting/recovery, idempotency, overlapping invoice claims, frozen rates, historical review, migration, date boundaries, stale-page saves, and sync conflicts and network failures.
+Fifteen regression tests cover timer accounting/recovery, idempotency, overlapping invoice claims, frozen rates, historical review, migration, date boundaries, stale-page saves, and sync conflicts and network failures.
 
 The unpacked build was also exercised in isolated Chrome through popup/dashboard/invoice controls, including offline PDF generation, recent tasks, and session blocking. Browser test setup and commands are documented in the [verification report](./BILLING-IMPLEMENTATION.md#repeating-browser-checks).
 
@@ -114,3 +114,11 @@ Run `python3 package-extension.py` from the repository root. Upload the generate
 
 Website: https://www.focusbill.me/
 Privacy: https://www.focusbill.me/privacy-policy
+
+### Database checks for 2.6.2
+
+For a new project apply schema.sql, ledger-v3.sql and registration-v4.sql in that order. Existing v3 deployments need only registration-v4.sql. Use the Supabase SQL editor as an operator. Compare auth.users against public.users by ID. An Auth registration can exist before the email is confirmed. Resolve conflicting email ownership manually, never link by email alone.
+
+The admin view public.focusbill_time_logs returns duration in minutes, including fractions. It reads ledger entries for migrated accounts and falls back to public.time_logs for older accounts. Do not sum both stores. Sync all old devices before upgrading. Writes from 2.5 after ledger migration remain separate. Keep exports of every device. Local-only use and disabled automatic sync do not create automatic cloud logs. A signed-in manual sync includes local records. On connection failure use Sync Now after reconnecting.
+
+Run node --test tests/workflow.test.cjs and, with @electric-sql/pglite installed, node tests/database.mjs. The latter uses a temporary PostgreSQL database with synthetic identities.

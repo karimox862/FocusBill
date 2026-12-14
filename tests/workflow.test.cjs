@@ -119,3 +119,65 @@ test('network loss preserves a linked draft and the local timer remains usable',
   await a.run('Billing.finalize(id)');
   assert.equal(server.payload.invoices[0].status,'finalized');
 });
+
+test('auth handles confirmation, rejects profile swaps and serializes rotating refresh tokens',async()=>{
+ const h=harness(),ctx=h.run('globalThis');
+ ctx.AbortSignal=AbortSignal;
+ h.run(fs.readFileSync('supabase.js','utf8'));
+ const auth=h.run('SupabaseAuth');
+ let calls=0,reply={user:{id:'owner'}},status=200;
+ ctx.fetch=async()=>{calls++;return {ok:status===200,status,json:async()=>reply}};
+ await auth.signUp('person@example.test','dummy-only');
+ assert.equal(h.saved.supabaseSession,undefined);
+ reply={...reply,access_token:'old',refresh_token:'first',expires_in:1};
+ await auth.signIn('person@example.test','dummy-only');
+ status=503;
+ await assert.rejects(auth.getValidToken(),/Temporary/);
+ assert.equal(h.saved.supabaseSession.refresh_token,'first');
+ status=200;calls=0;
+ reply={...reply,access_token:'new',refresh_token:'second',expires_in:3600};
+ assert.deepEqual(await Promise.all([auth.getValidToken(),auth.getValidToken()]),['new','new']);
+ assert.equal(calls,1);
+ h.saved.ledgerState={owner:'owner'};
+ reply={...reply,user:{id:'other'}};
+ await assert.rejects(auth.signIn('other@example.test','dummy-only'),/original account/);
+ assert.equal(h.saved.supabaseSession.user.id,'owner');
+ await auth.signOut();
+ assert.equal(h.saved.supabaseSession,undefined);
+});
+
+test('legacy import reads >1000 entries and retries a concurrent initial revision once',async()=>{
+ const server={revision:0,payload:{}},a=cloudDevice(server);
+ const rows=Array.from({length:1003},(_,i)=>({local_id:i+1,duration:1}));
+ a.ctx.SupabaseDB.select=async(name,o)=>name==='time_logs'?rows.slice(o.offset,o.offset+o.limit):[];
+ const exchange=a.ctx.sync.exchange;
+ let stale=true;
+ a.ctx.sync.exchange=async(...args)=>{
+   if(args[2] && stale){stale=false;throw Error('Revision changed. Sync again.')}
+   return exchange(...args);
+ };
+ assert.equal((await a.ctx.sync.fullSync()).status,'success');
+ assert.equal(server.payload.timeLogs.length,1003);
+ assert.equal(server.payload.timeLogs.at(-1).id,1003);
+});
+
+test('worker keeps periodic alarm, uploads new logs, skips cloud echoes and disabled sync',async()=>{
+ const h=harness(),ctx=h.run('globalThis'),noop={addListener(){}},events=[];
+ const tick=()=>new Promise(resolve=>setImmediate(resolve));
+ ctx.importScripts=()=>{};
+ ctx.chrome.runtime={onStartup:noop,onInstalled:noop,onMessage:noop};
+ ctx.chrome.tabs={onUpdated:noop};
+ ctx.chrome.alarms={onAlarm:noop,get:async()=>({}),clear:async()=>{},create:async name=>events.push(name)};
+ ctx.chrome.storage.onChanged={addListener:fn=>ctx.change=fn};
+ ctx.SyncEngine={fullSync:async automatic=>{events.push(automatic);return {status:'success'}}};
+ h.run(fs.readFileSync('background.js','utf8'));
+ await tick();
+ const change={appData:{newValue:{timeLogs:[{id:'abc'}]}}};
+ ctx.change(change,'local');await tick();
+ h.saved.supabaseSession={user:{id:'user'}};
+ h.saved.autoSyncEnabled=false;ctx.change(change,'local');await tick();
+ h.saved.autoSyncEnabled=true;ctx.change({...change,ledgerState:{}},'local');await tick();
+ assert.deepEqual(events,[]);
+ ctx.change(change,'local');await tick();
+ assert.deepEqual(events,['syncPending',true]);
+});

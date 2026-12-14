@@ -1,5 +1,12 @@
 # FocusBill - Changelog
 
+## Version 2.6.2 - December 14, 2026
+
+- Backfill missing Auth profiles and provision new email accounts in Supabase.
+- Read public.focusbill_time_logs for current synced logs and legacy fallback.
+- Keep periodic alarms across worker wakes, sync saved time promptly and retry failed uploads.
+- Serialize token refresh, preserve sessions on temporary failures and paginate legacy imports.
+
 ## Version 2.6.1 - December 14, 2026
 
 - Sync billing changes and preserve invoice details across devices.

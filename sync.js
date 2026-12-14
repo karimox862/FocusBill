@@ -270,10 +270,15 @@ const SyncEngine = {
   async legacy(userId, local) {
     const payload = {};
     for (const [key, mapping] of Object.entries(SYNC_TABLES)) {
-      const rows = await SupabaseDB.select(mapping.remote, {
-        filters: [{column:'user_id', op:'eq', value:userId}], limit:1000
-      });
-      if (rows.length >= 1000) throw Error('Legacy account needs a paginated import. No records changed.');
+      const rows = [];
+      for (;;) {
+        const page = await SupabaseDB.select(mapping.remote, {
+          filters: [{column:'user_id', op:'eq', value:userId}],
+          order:'id.asc', offset:rows.length, limit:500
+        });
+        rows.push(...page);
+        if (page.length < 500) break;
+      }
       const present = new Set((local[key] || []).map(x => String(x.id)));
       payload[key] = rows.filter(row => !present.has(String(row.local_id))).map(mapping.remoteToLocal);
     }
@@ -376,7 +381,14 @@ const SyncEngine = {
         const session = await SupabaseAuth.getSession();
         if (!session?.user) return {status:'not_logged_in'};
         const data = saved.appData || {};
-        const meta = await this.reconcile(data,saved.ledgerState,session.user.id);
+        let meta;
+        try {
+          meta = await this.reconcile(data,saved.ledgerState,session.user.id);
+        } catch (err) {
+          // Only re-read a stale revision. Never retry invoice issuance or overwrite conflicts.
+          if (!/^Revision changed/.test(err.message)) throw err;
+          meta = await this.reconcile(data,saved.ledgerState,session.user.id);
+        }
         await chrome.storage.local.set({appData:data,...meta});
         return {status:'success',syncedAt:meta.lastSyncAt};
       } catch (err) {
