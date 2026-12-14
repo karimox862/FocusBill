@@ -1,0 +1,63 @@
+(() => {
+  const id = 'G-FRJ14N0RSD', key = 'fb-analytics-v1';
+  let choice;
+  try { choice = localStorage.getItem(key); } catch { return; }
+  const panel = document.createElement('aside');
+  panel.setAttribute('aria-label', 'Website analytics');
+  panel.style.cssText = 'position:fixed;bottom:12px;left:12px;z-index:9999;max-width:min(390px,94vw);box-sizing:border-box;background:#081938;color:white;border:1px solid #446084;border-radius:16px;font:15px/1.45 system-ui;box-shadow:0 6px 28px #0003';
+  document.body.append(panel);
+  function button(label, action, small=false) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.style.cssText = 'cursor:pointer;border:0;border-radius:12px;background:#112c51;color:#8effdb;width:auto;margin:3px;font:bold '+(small?12:15)+'px system-ui;padding:'+(small?'6px':'12px 18px');
+    b.textContent = label;
+    b.onclick = action;
+    panel.append(b);
+  }
+  function change(value) {
+    localStorage.setItem(key,value);
+    if (value === 'no' && choice === 'yes') {
+      window['ga-disable-'+id] = true;
+      for (const c of document.cookie.split(';')) {
+        const name = c.trim().split('=')[0];
+        if (/^_ga(_|$)/.test(name)) for (const domain of ['', '; Domain=focusbill.me']) document.cookie = name+'=; Max-Age=0; Path=/'+domain;
+      }
+      location.reload();
+      return;
+    }
+    if (value === 'yes' && choice !== 'yes') start();
+    choice = value;
+    compact();
+  }
+  function compact() {
+    panel.replaceChildren();
+    panel.style.padding = '0';
+    button('Analytics settings', openPanel, true);
+  }
+  function openPanel() {
+    panel.style.padding = '16px';
+    panel.innerHTML = 'Allow Google Analytics cookies to measure visits, calculator use and Chrome Store clicks? We keep your amounts private. <a style="color:#8effdb;text-decoration:underline" href="/privacy-policy">Privacy policy</a><br>';
+    button('Decline',()=>change('no'));
+    button('Allow',()=>change('yes'));
+  }
+  function start() {
+    window.dataLayer = window.dataLayer || [];
+    function tag() { window.dataLayer.push(arguments); }
+    tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    tag('js',new Date());
+    tag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:7776000,cookie_update:false,page_location:location.origin+location.pathname});
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id='+id;
+    document.head.append(script);
+    document.addEventListener('click', e=>{
+      const link = e.target.closest('a');
+      if (link?.hostname === 'chromewebstore.google.com') tag('event','chrome_store_click',{source_path:location.pathname});
+    },true);
+    document.addEventListener('change',e=>{
+      if (e.target.matches('form input:valid') && location.pathname === '/billable-hours-calculator.html') tag('event','calculator_use');
+    },true);
+  }
+  if (choice === 'yes') start();
+  if (choice) compact(); else openPanel();
+})();
