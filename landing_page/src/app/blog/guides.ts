@@ -1,0 +1,72 @@
+export const guides = [
+  {
+    slug:"overdue-invoice-email", topic:"Getting paid", title:"How do you follow up on an overdue invoice?",
+    summary:"Send a short reminder with the invoice number, remaining balance, original due date and a copy of the invoice. Ask for a specific payment date.",
+    intro:"Before you chase a client, check your bank, look for partial payments and confirm you sent the invoice to the right person. Imagine a $900 invoice due on 7 December. Your client has already sent $300. Here’s how to ask for the remaining $600 without making them dig through an old email thread.",
+    caption:"Sample reminder schedule for invoice FB-218",columns:["When","Action","Balance"],
+    rows:[["8 Dec","Check receipt","$600"],["14 Dec","Ask for a date","$600"],["21 Dec","Call accounts","$600"]],
+    result:"$900 invoiced − $300 received = $600 outstanding.",
+    sections:[
+      ["What should the first email say?","Subject line — FB-218 · $600 balance due 7 December. “Hi Sam, thanks for the $300 payment towards the homepage redesign. I’ve attached FB-218 again. My records show $600 remaining, due 7 December. Could you confirm you received it and let me know when I can expect payment? If it’s already on the way, the payment reference would help me match it. Thanks, Alex.”"],
+      ["What if a week passes without a reply?","Reply in the same thread. “Hi Sam, I’m following up on the $600 balance for FB-218. Is there a purchase order or approval missing? Please let me know by Wednesday which payment run will include it, or who I should contact in accounts.” If you get a date, put it on your calendar and wait until it passes before chasing again."],
+      ["What if the client disputes the hours?","Send the relevant time entries with dates, deliverables and the agreed rate. Ask which entry needs clarification and whether the client can pay the undisputed amount now. Keep unrelated client records out of the attachment."],
+      ["When should you call?","If two reminders go unanswered, use a known contact number and ask whether the invoice reached accounts payable. Write down the next step and confirm it by email. Check your contract and applicable rules before adding late fees or pausing agreed work."]
+    ]
+  },
+  {
+    slug:"deposit-invoice-example",topic:"Deposits",title:"How do you invoice a 50% deposit and the final balance?",
+    summary:"Multiply the agreed project price by 0.5 for the deposit. On the final statement, show the full price, subtract payments received and request only the balance.",
+    intro:"You’ve quoted $1,800 for a website. The client agrees to pay half before work begins and half at handover. Assume no tax or additional charges in this example. The key is to distinguish what you requested from what the client actually paid.",
+    caption:"Website redesign · $1,800 fixed fee",columns:["Stage","Calculation","Due now"],
+    rows:[["Booking","50% × $1,800","$900"],["Deposit received","$900 − $900","$0"],["Handover","$1,800 − $900","$900"]],
+    result:"Two $900 payments cover the entire $1,800 project.",
+    sections:[
+      ["What should the deposit request say?","Try “Website redesign under proposal W-12. This invoice requests a 50% advance of $900 against the agreed $1,800 fee. The remaining $900 is due at handover.” Include your invoice number, payment deadline, business details and payment instructions. Put cancellation and refund terms in the agreement before booking."],
+      ["How do you record the payment?","When the transfer clears, record its date, amount and reference against the deposit request. Send a receipt and keep the project total unchanged. An unpaid deposit request is not money received."],
+      ["What should appear on the final invoice?","Reference the deposit document and show the payment as a credit against the total. If your accounting system already recorded the first $900 as invoiced revenue, bill only the remaining portion and attach a project summary. Avoid recording $2,700 of sales for a $1,800 job. Check local rules for advance payments and tax timing."],
+      ["What if the scope changed?","Suppose the client approved an extra page for $240 in writing. The revised total is $2,040. Subtract the $900 already paid to get $1,140 due. Attach the approval and show the extra page on its own line so the client can reconcile the difference."]
+    ]
+  },
+  {
+    slug:"track-time-multiple-clients",topic:"Time tracking",title:"How do you track billable hours for multiple clients?",
+    summary:"Use one active timer, assign each entry to a client and project, and stop the timer before switching work. Review each client’s time separately before invoicing.",
+    intro:"You’re editing a shop page when another client calls. If you leave the original timer running, the same 20 minutes can end up on two invoices. Here’s a sample morning for two clients with different hourly rates.",
+    caption:"Two clients · one hour and 45 minutes elapsed",columns:["Time","Work","Charge"],
+    rows:[["9:00–9:40","A · Shop page","$40"],["9:40–10:00","B · Paid call","$30"],["10:00–10:15","Break","$0"],["10:15–10:45","A · QA","$30"]],
+    result:"Client A owes $70 at $60/hour. Client B owes $30 at $90/hour.",
+    sections:[
+      ["How do you set up the timer in Chrome?","In FocusBill, create each client with the agreed rate, then add the projects. Choose a client and project in the popup, enter a concrete task such as “Test mobile checkout” and start the session. End or save that session before moving to the next client."],
+      ["What should you do after an interruption?","Check the last saved timestamp before resuming. If you forgot to stop at 9:40, use the call record to correct the first entry before billing. Record the call only if it falls within the second client’s agreement. Keep a note of why you made the correction."],
+      ["How do you check for double billing?","Sort entries by start time. Compare each end time with the next start. In this example the two clients account for 70 + 20 = 90 minutes. Add the 15-minute break and you get the full 105 minutes. Check individual overlaps too, because a gap elsewhere can hide one."],
+      ["What should you send each client?","Group the work by client before you calculate the amount. Client A receives two task lines at $60 per hour. Client B receives a single 20-minute call at $90 per hour. Preview each invoice and check the recipient, rate and task descriptions before sharing it."]
+    ]
+  },
+  {
+    slug:"monthly-retainer-hours",topic:"Retainers",title:"How do you track monthly retainer hours and overages?",
+    summary:"Subtract approved time used from the hours included in the retainer. If you go over, charge extra only under the agreed overage terms.",
+    intro:"A client pays $1,200 for up to 20 hours of design each month. Extra time costs $80 an hour with written approval. By week three you’ve used 16 hours. A new request will take six. Here’s what to send before you start.",
+    caption:"20-hour monthly design retainer",columns:["Work","Hours used","Hours left"],
+    rows:[["Email layouts","9","11"],["Ad variations","7","4"],["New page","4","0"],["Approved extra","2","0"]],
+    result:"2 extra hours × $80 = $160. Total for the month is $1,360.",
+    sections:[
+      ["What should the client update say?","“We’ve used 16 of your 20 hours this month. I estimate six hours for the new page. We can use four hours now and finish next month, or you can approve up to two extra hours at $80 each. Which works better?” Wait for the answer before exceeding the allowance."],
+      ["How do you keep a retainer timesheet?","Use a separate project for the client and log each task in minutes. At the start of the month, note the included hours and renewal date. Each Friday, total the entries since renewal and compare them with the allowance. Flag extra work with the approval date."],
+      ["Do you invoice all 22 hours again?","If the client prepaid the $1,200, only $160 is outstanding. Attach the 22-hour summary, distinguish the 20 covered hours from the two extra hours and reference the written approval. If the agreement requires a fixed fee regardless of usage, keep that fee separate from hourly calculations."],
+      ["What happens to unused time?","Follow the rollover clause. If three hours remain and the agreement allows at most two to carry forward, next month starts with 22 available hours. Record any expiry date and use the oldest eligible hours first if that matches your agreement."]
+    ]
+  },
+  {
+    slug:"fixed-price-vs-hourly",topic:"Project pricing",title:"Should you charge hourly or a fixed price for freelance work?",
+    summary:"Use a fixed fee when you can define the deliverables and revision limits. Charge hourly when the work depends on discoveries, changing requirements or open-ended support.",
+    intro:"You’re quoting a landing page. Your hourly rate is $75 and you’re considering a $900 fixed fee. Dividing $900 by $75 gives 12 hours. That’s the point where the two prices pay you the same amount.",
+    caption:"A $900 project compared with $75 per hour",columns:["Actual time","Hourly bill","Fixed fee per hour"],
+    rows:[["9 hours","$675","$100"],["12 hours","$900","$75"],["15 hours","$1,125","$60"]],
+    result:"Three extra hours bring the effective fixed rate down from $75 to $60.",
+    sections:[
+      ["Which tasks belong in the estimate?","Allow two hours for the brief and research, five for design, two for implementation, one for testing and two for revisions. That uses the full 12 hours. A meeting or a second decision maker can push the project past the point where the hourly option pays more."],
+      ["How do you protect a fixed quote?","Write down what the client will receive. For example, “$900 covers one landing page using supplied copy, desktop and mobile layouts, and one consolidated revision round. Extra changes require a written estimate and approval at $75 per hour.” Specify who supplies assets and when payment is due."],
+      ["When is hourly work easier to approve?","For a broken checkout with an unknown cause, offer two hours of diagnosis capped at $150. Share what you find and ask for approval before starting repairs. A spending cap gives the client a clear decision point."],
+      ["How do you price the next job?","Track meetings, messages, testing and revisions even when you charge a fixed fee. If similar projects repeatedly take 15 hours, a $75 target implies a $1,125 quote before separate costs. Alternatively, reduce the deliverables to fit the client’s $900 budget."]
+    ]
+  }
+];

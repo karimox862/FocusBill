@@ -45,7 +45,8 @@
     function tag() { window.dataLayer.push(arguments); }
     tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     tag('js',new Date());
-    tag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:7776000,cookie_update:false,page_location:location.origin+location.pathname});
+    const campaign = new URLSearchParams(location.search).get('utm_campaign') === 'billing_guides' && new URLSearchParams(location.search).get('utm_source') === 'pinterest' ? {campaign_source:'pinterest',campaign_medium:'organic_social',campaign_name:'billing_guides'} : {};
+    tag('config',id,{...campaign,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:7776000,cookie_update:false,page_location:location.origin+location.pathname});
     const script = document.createElement('script');
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtag/js?id='+id;

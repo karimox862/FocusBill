@@ -1,4 +1,5 @@
-export const posts = [
+import {guides} from "./guides";
+export const posts = [...guides,
   {
     slug: "hourly-invoice-example",
     topic: "Invoicing",

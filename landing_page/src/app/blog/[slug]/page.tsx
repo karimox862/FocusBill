@@ -1,3 +1,5 @@
+import {guides} from "../guides";
+import Image from "next/image";
 import {notFound} from "next/navigation";
 import Navbar from "@/components/Navbar";
 import CTA from "@/components/CTA";
@@ -16,8 +18,9 @@ export function generateMetadata(props:Props){
 export default function Post(props:Props){
   const p=find(props),url=base+"/blog/"+p.slug;
   const author={"@type":"Organization",name:"FocusBill",url:base+"/"};
+  const picture=guides.some(g=>g.slug===p.slug) ? "/guides/"+p.slug+".svg" : undefined;
   const data={"@context":"https://schema.org","@graph":[
-    {"@type":"BlogPosting",mainEntityOfPage:url,headline:p.title,description:p.summary,datePublished:published,author,publisher:author,articleSection:p.topic,inLanguage:"en"},
+    {"@type":"BlogPosting",image:picture ? base+picture : undefined,mainEntityOfPage:url,headline:p.title,description:p.summary,datePublished:published,author,publisher:author,articleSection:p.topic,inLanguage:"en"},
     {"@type":"BreadcrumbList",itemListElement:[["FocusBill",base+"/"],["Blog",base+"/blog"],[p.title,url]].map(([name,item],i)=>({"@type":"ListItem",position:i+1,name,item}))}
   ]};
   return <main className="max-w-3xl mx-auto px-5 py-32 text-lg leading-relaxed">
@@ -28,6 +31,7 @@ export default function Post(props:Props){
       <p className="text-sm text-blue-200">By FocusBill · <time dateTime={published}>14 December 2026</time></p>
       <p className="text-xl border-l-4 border-emerald-300 pl-5">{p.summary}</p>
       <p>{p.intro}</p>
+      {picture && <Image unoptimized src={picture} width={1000} height={500} alt={p.caption+" — "+p.result} />}
       <div className="bg-blue-950/70 border border-blue-300/20 rounded-2xl p-4 md:p-7">
         <table className="w-full text-sm md:text-base text-left">
           <caption className="font-semibold text-left pb-5">{p.caption}</caption>
@@ -41,7 +45,7 @@ export default function Post(props:Props){
     </article>
     <div className="my-12"><CTA/></div>
     <aside className="space-y-4 border-t border-white/20 pt-6"><h2 className="font-bold text-xl">Related guides</h2>
-      {posts.filter(x=>x!==p).map(x=><a key={x.slug} className="block text-emerald-300" href={"/blog/"+x.slug}>{x.title}</a>)}
+      {posts.filter(x=>x!==p).slice(0,4).map(x=><a key={x.slug} className="block text-emerald-300" href={"/blog/"+x.slug}>{x.title}</a>)}
       <a className="block text-emerald-300" href="/billable-hours">How to calculate billable hours</a>
     </aside>
   </main>

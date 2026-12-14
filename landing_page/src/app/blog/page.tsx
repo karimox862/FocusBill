@@ -1,3 +1,5 @@
+import {guides} from "./guides";
+import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import {posts} from "./posts";
 
@@ -14,7 +16,7 @@ export default function Blog(){
     <p className="text-xl text-blue-100 mt-5 max-w-2xl">{description}</p>
     <div className="my-12 divide-y divide-white/20 border-y border-white/20">
     {posts.map(p=><a key={p.slug} href={"/blog/"+p.slug} className="grid md:grid-cols-[180px_1fr] gap-4 py-9 group">
-      <span className="text-emerald-300 font-semibold">{p.topic}</span>
+      <span className="text-emerald-300 font-semibold">{p.topic}{guides.some(g=>g.slug===p.slug) && <Image unoptimized className="mt-4 w-full" width={1000} height={500} src={"/guides/"+p.slug+".svg"} alt=""/>}</span>
       <div><h2 className="text-2xl md:text-3xl font-bold group-hover:text-emerald-300">{p.title}</h2>
       <p className="mt-4 text-blue-100 leading-relaxed">{p.summary}</p><span className="block mt-5 text-emerald-300">See the example →</span></div>
     </a>)}</div>
