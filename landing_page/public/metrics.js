@@ -65,6 +65,7 @@
       if (link?.hostname === 'chromewebstore.google.com') tag('event','chrome_store_click',{source_path:location.pathname});
     },true);
     document.addEventListener('change',e=>{
+      if (location.pathname === '/freelancers' && e.target.matches('#estimate input:valid')) tag('event','calculator_use',{source_path:location.pathname});
       if (e.target.matches('form input:valid') && location.pathname === '/billable-hours-calculator.html') tag('event','calculator_use');
     },true);
   }

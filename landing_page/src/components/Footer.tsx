@@ -4,6 +4,7 @@ import Image from "next/image";
 
 const links = [
     { label: "Features", href: "/#solution" },
+    { label: "For freelancers", href: "/freelancers" },
     { label: "How It Works", href: "/#how-it-works" },
     { label: "Get FocusBill", href: "https://chromewebstore.google.com/detail/focusbill-time-tracking-i/glplibjdioejcpplfcighonmllnmhall" },
     { label: "Privacy Policy", href: "/privacy-policy" },
