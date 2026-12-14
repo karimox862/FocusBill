@@ -3,7 +3,7 @@
 // ============================================================
 // Bidirectional sync between chrome.storage.local and Supabase.
 // Strategy: local-first — local storage is source of truth,
-//           cloud is backup. Push then pull on each sync.
+//           cloud revisions protect invoice history. Legacy tables are read once.
 // Requires: supabase.js (SupabaseAuth, SupabaseDB)
 // ============================================================
 
@@ -244,59 +244,6 @@ const SyncEngine = {
     return Array.from(merged.values());
   },
 
-  /** Push a local array to its Supabase table via upsert (batched) */
-  pushTable: async function (tableName, localItems, userId) {
-    var config = SYNC_TABLES[tableName];
-    if (!config || !localItems || localItems.length === 0) return { pushed: 0 };
-
-    var rows = localItems.map(function (item) {
-      return config.localToRemote(item, userId);
-    });
-
-    var BATCH_SIZE = 100;
-    var pushed = 0;
-    for (var i = 0; i < rows.length; i += BATCH_SIZE) {
-      var batch = rows.slice(i, i + BATCH_SIZE);
-      await SupabaseDB.upsert(config.remote, batch);
-      pushed += batch.length;
-    }
-    return { pushed: pushed };
-  },
-
-  /** Pull all user rows from a Supabase table and merge with local */
-  pullTable: async function (tableName, localItems) {
-    var config = SYNC_TABLES[tableName];
-    if (!config) return localItems;
-
-    var remoteRows = await SupabaseDB.select(config.remote);
-    var remoteItems = remoteRows.map(function (row) {
-      return config.remoteToLocal(row);
-    });
-
-    return this.mergeArrays(localItems || [], remoteItems);
-  },
-
-  /** Push settings to user_settings (single row per user) */
-  pushSettings: async function (settings, blockedSites, userId) {
-    var row = {
-      user_id: userId,
-      user_name: settings.userName || null,
-      user_email: settings.userEmail || null,
-      user_company: settings.userCompany || null,
-      company_address: settings.companyAddress || null,
-      company_logo: settings.companyLogo || null,
-      default_rate: settings.defaultRate || 75,
-      payment_terms: settings.paymentTerms || null,
-      tax_rate: settings.taxRate || 0,
-      stripe_link: settings.stripeLink || null,
-      paypal_link: settings.paypalLink || null,
-      work_duration: settings.workDuration || 25,
-      break_duration: settings.shortBreak || 5,
-      blocked_sites: blockedSites || []
-    };
-    await SupabaseDB.upsert('user_settings', row, 'user_id');
-  },
-
   /** Pull settings from user_settings and merge with local */
   pullSettings: async function (currentSettings) {
     var rows = await SupabaseDB.select('user_settings');
@@ -319,112 +266,124 @@ const SyncEngine = {
     };
   },
 
-  /** Ensure user record exists in users table */
-  ensureUser: async function (user) {
-    await SupabaseDB.upsert('users', {
-      id: user.id,
-      email: user.email,
-      display_name: (user.user_metadata && user.user_metadata.display_name) || user.email.split('@')[0],
-      plan: 'free',
-      extension_version: chrome.runtime.getManifest ? chrome.runtime.getManifest().version : '2.5.0'
-    }, 'id');
+  // Never update the old per-table format. It loses review flags and source IDs.
+  async legacy(userId, local) {
+    const payload = {};
+    for (const [key, mapping] of Object.entries(SYNC_TABLES)) {
+      const rows = await SupabaseDB.select(mapping.remote, {
+        filters: [{column:'user_id', op:'eq', value:userId}], limit:1000
+      });
+      if (rows.length >= 1000) throw Error('Legacy account needs a paginated import. No records changed.');
+      const present = new Set((local[key] || []).map(x => String(x.id)));
+      payload[key] = rows.filter(row => !present.has(String(row.local_id))).map(mapping.remoteToLocal);
+    }
+    const [old] = await SupabaseDB.select('user_settings', { filters:[{column:'user_id',op:'eq',value:userId}] });
+    if (old) {
+      payload.settings = await this.pullSettings(local.settings || {});
+      payload.blockedSites = old.blocked_sites || [];
+    }
+    return payload;
   },
 
-  /** Delete a single item from the cloud (best-effort) */
-  cloudDelete: async function (tableName, localId) {
-    var config = SYNC_TABLES[tableName];
-    if (!config) return;
-    try {
-      var session = await SupabaseAuth.getSession();
-      if (!session || !session.user) return;
-      await SupabaseDB.delete(config.remote, [
-        { column: 'user_id', op: 'eq', value: session.user.id },
-        { column: 'local_id', op: 'eq', value: localId }
-      ]);
-    } catch (e) {
-      // Fail silently — item will be absent locally, so next full sync won't re-add it
+  async exchange(userId, expected = null, proposed = null) {
+    const token = await SupabaseAuth.getValidToken();
+    if (!token) throw Error('Sign in again to sync.');
+    const res = await fetch(REST_URL + '/rpc/focusbill_sync_v3', {
+      method:'POST', headers:await SupabaseDB._headers(token),
+      signal:AbortSignal.timeout(15000),
+      body:JSON.stringify({account_id:userId, expected, proposed})
+    });
+    if (!res.ok) {
+      const {message} = await res.json().catch(() => ({}));
+      throw Error(message || 'Cloud unavailable. Check your connection and sync again.');
     }
+    return res.json();
   },
 
-  /**
-   * Full bidirectional sync: push local → cloud, then pull cloud → local.
-   * Returns { status, syncedAt?, message? }
-   */
-  fullSync: async function () {
-    return navigator.locks.request('focusbill-data', () => this._fullSync());
+  // JSONB reorders keys. Compare canonical content, never field insertion order.
+  canonical(value) {
+    return JSON.stringify(value, (_, v) => v && typeof v === 'object' && !Array.isArray(v)
+      ? Object.fromEntries(Object.keys(v).sort().map(k => [k,v[k]])) : v);
   },
-  _fullSync: async function () {
-    const stored = await chrome.storage.local.get('appData');
-    if (stored.appData?.billingVersion >= 2) {
-      return { status: 'error', message: 'Cloud sync is paused for the local billing ledger. Cross-device invoice claims require a server upgrade. Your local data is saved.' };
+
+  async fingerprint(item) {
+    if (item === undefined) return null;
+    const bytes = new TextEncoder().encode(this.canonical(item));
+    const hash = await crypto.subtle.digest('SHA-256', bytes);
+    return Array.from(new Uint8Array(hash), x => x.toString(16).padStart(2,'0')).join('');
+  },
+
+  async merge(local, remote, previous, finalizing) {
+    const payload = {}, hashes = {};
+    const choose = async (key, a, b, preference=false) => {
+      const [left,right] = await Promise.all([this.fingerprint(a),this.fingerprint(b)]);
+      const base = previous?.[key] ?? null;
+      let value;
+      if (left === right || right === base) value = a;
+      else if (left === base || (!previous && preference)) value = b;
+      else throw Error('Conflicting changes to ' + key + '. Export local data and review before retrying.');
+      if (finalizing && left !== right && value === b && !preference) {
+        throw Error('Another device changed work. Use Sync Now and review the invoice again.');
+      }
+      if (value !== undefined) hashes[key] = value === a ? left : right;
+      return value;
+    };
+    for (const key of Object.keys(SYNC_TABLES)) {
+      const indexed = rows => new Map((rows || []).map(row => [String(row.id),row]));
+      const a = indexed(local[key]), b = indexed(remote[key]);
+      payload[key] = [];
+      for (const id of new Set([...a.keys(), ...b.keys()])) {
+        const row = await choose(key + '/' + id, a.get(id), b.get(id));
+        if (row) payload[key].push(row);
+      }
     }
-    if (this._syncing) return { status: 'already_syncing' };
-    this._syncing = true;
-
-    try {
-      var session = await SupabaseAuth.getSession();
-      if (!session || !session.user || !session.user.id) {
-        this._syncing = false;
-        return { status: 'not_logged_in' };
-      }
-      var userId = session.user.id;
-
-      // Ensure user record
-      await this.ensureUser(session.user);
-
-      // Load local appData
-      var appData = await new Promise(function (resolve) {
-        chrome.storage.local.get(['appData'], function (result) {
-          resolve(result.appData || {});
-        });
-      });
-
-      // Stamp updated_at on items missing it (one-time migration)
-      var now = new Date().toISOString();
-      var tableNames = ['clients', 'timeLogs', 'projects', 'invoices', 'expenses', 'notes'];
-      tableNames.forEach(function (t) {
-        (appData[t] || []).forEach(function (item) {
-          if (!item.updated_at) item.updated_at = now;
-        });
-      });
-
-      // PUSH: local → cloud
-      for (var i = 0; i < tableNames.length; i++) {
-        var t = tableNames[i];
-        if (appData[t] && appData[t].length > 0) {
-          await this.pushTable(t, appData[t], userId);
-        }
-      }
-
-      // Push settings + blocked sites
-      if (appData.settings) {
-        await this.pushSettings(appData.settings, appData.blockedSites || [], userId);
-      }
-
-      // PULL: cloud → local (merge)
-      for (var j = 0; j < tableNames.length; j++) {
-        var t2 = tableNames[j];
-        appData[t2] = await this.pullTable(t2, appData[t2] || []);
-      }
-
-      // Pull settings
-      appData.settings = await this.pullSettings(appData.settings || {});
-
-      // Save merged data back to local
-      await new Promise(function (resolve) {
-        chrome.storage.local.set({ appData: appData }, resolve);
-      });
-
-      // Record sync timestamp
-      var syncTime = new Date().toISOString();
-      await this.setLastSyncTimestamp(syncTime);
-
-      this._syncing = false;
-      return { status: 'success', syncedAt: syncTime };
-    } catch (err) {
-      this._syncing = false;
-      return { status: 'error', message: err.message };
+    for (const key of ['settings','blockedSites']) {
+      const item = await choose(key,local[key],remote[key],true);
+      if (item !== undefined) payload[key] = item;
     }
+    return {payload,hashes};
+  },
+
+  async reconcile(data, state, userId, finalizing=false) {
+    if (state && state.owner !== userId) throw Error('This profile belongs to another sync account. Use a separate Chrome profile.');
+    const cloud = await this.exchange(userId);
+    if (state && cloud.revision < state.revision) throw Error('Cloud history changed. Export your local records before recovery.');
+    const remote = cloud.revision ? cloud.payload : await this.legacy(userId,data);
+    const {payload,hashes} = await this.merge(data,remote,state?.hashes,finalizing);
+    const result = cloud.revision && this.canonical(cloud.payload) === this.canonical(payload)
+      ? cloud : await this.exchange(userId,cloud.revision,payload);
+    Object.assign(data,payload,{billingVersion:2});
+    return {ledgerState:{owner:userId,revision:result.revision,hashes},lastSyncAt:new Date().toISOString(),syncError:null};
+  },
+
+  // Called inside the local write lock. No final invoice is exposed until
+  // the authenticated server commits the revision and checks source claims.
+  async commitInvoice(data, state) {
+    const session = await SupabaseAuth.getSession();
+    if (!session?.user) {
+      if (state) throw Error('Sign back in to verify billed entries. You can still save drafts offline.');
+      return {};
+    }
+    return this.reconcile(data,state,session.user.id,true);
+  },
+
+  fullSync(automatic=false) {
+    return navigator.locks.request('focusbill-data', async () => {
+      this._syncing = true;
+      try {
+        const saved = await chrome.storage.local.get(['appData','ledgerState','autoSyncEnabled']);
+        if (automatic && saved.autoSyncEnabled === false) return {status:'disabled'};
+        const session = await SupabaseAuth.getSession();
+        if (!session?.user) return {status:'not_logged_in'};
+        const data = saved.appData || {};
+        const meta = await this.reconcile(data,saved.ledgerState,session.user.id);
+        await chrome.storage.local.set({appData:data,...meta});
+        return {status:'success',syncedAt:meta.lastSyncAt};
+      } catch (err) {
+        await chrome.storage.local.set({syncError:err.message});
+        return {status:'error',message:err.message};
+      } finally { this._syncing = false; }
+    });
   }
 };
 

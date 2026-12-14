@@ -2,14 +2,18 @@
 const FocusStore = {
   transaction(fn) {
     return navigator.locks.request('focusbill-data', async () => {
-      const saved = await chrome.storage.local.get(['appData', 'timeLogs']);
+      const saved = await chrome.storage.local.get(['appData', 'timeLogs', 'ledgerState']);
       const data = saved.appData || {};
       for (const key of ['clients', 'projects', 'timeLogs', 'invoices']) data[key] ||= [];
       for (const log of saved.timeLogs || []) {
         if (!data.timeLogs.some(x => String(x.id) === String(log.id))) data.timeLogs.push(log);
       }
+      const issued = new Set(data.invoices.filter(i => i.status !== 'draft').map(i => String(i.id)));
       const result = await fn(data);
-      await chrome.storage.local.set({ appData: data });
+      const issuing = data.invoices.some(i => i.status === 'finalized' && !issued.has(String(i.id)));
+      const sync = issuing && typeof SyncEngine !== 'undefined'
+        ? await SyncEngine.commitInvoice(data, saved.ledgerState) : {};
+      await chrome.storage.local.set({ appData: data, ...sync });
       if (saved.timeLogs) await chrome.storage.local.remove('timeLogs');
       return result;
     });

@@ -13,4 +13,109 @@ test('invoice retry, overlapping entries, fixed rates, legacy review, draft dele
 test('stale page saves preserve a newly committed time log',async()=>{const h=harness();const before=structuredClone(h.saved.appData);const after=structuredClone(before);after.clients[0].name='Renamed';h.saved.appData.timeLogs.push({id:'new',duration:2});await h.run('FocusStore.save('+JSON.stringify(before)+','+JSON.stringify(after)+')');assert.equal(h.saved.appData.timeLogs.length,1);assert.equal(h.saved.appData.clients[0].name,'Renamed');});
 test('concurrent draft finalizations claim each entry once',async()=>{const h=harness();h.saved.appData.timeLogs=[{id:'entry',client:1,duration:60,date:'2026-12-11T12:00:00Z',billingReviewed:true}];await h.run('globalThis.d={ids:["entry"],draft:true,expectedLines:Billing.lines('+JSON.stringify(h.saved.appData)+',["entry"])}');const a=await h.run('Billing.create({...d,requestId:"a"})');const b=await h.run('Billing.create({...d,requestId:"b"})');const results=await Promise.allSettled([h.run('Billing.finalize('+JSON.stringify(a.id)+')'),h.run('Billing.finalize('+JSON.stringify(b.id)+')')]);assert.equal(results.filter(r=>r.status==='fulfilled').length,1);assert.equal(h.saved.appData.invoices.filter(i=>i.status==='finalized').length,1);});
 test('legacy storage is merged without guessing billing links; local calendar boundaries',async()=>{const h=harness();h.saved.timeLogs=[{id:1,duration:20,client:1},{id:'2',duration:30,client:'1'}];h.saved.appData.timeLogs=[{id:'1',duration:20,client:'1'}];await h.run('FocusStore.transaction(()=>{})');assert.equal(h.saved.appData.timeLogs.length,2);assert.equal(h.saved.timeLogs,undefined);assert.ok(h.saved.appData.timeLogs.every(e=>e.billingReviewed===undefined));assert.equal(await h.run("Billing.localDate('2026-12-11T23:59:59')"),'2026-12-11');assert.equal(await h.run("Billing.localDate('2026-12-12T00:00:00')"),'2026-12-12');});
-test('sync normalizes old numeric/string identities and fails closed for the new ledger',async()=>{const h=harness();h.run(fs.readFileSync('sync.js','utf8'));assert.equal(await h.run('SyncEngine.mergeArrays([{id:1,updated_at:"2026-01-01"}],[{id:"1",updated_at:"2026-02-01"}]).length'),1);h.saved.appData.billingVersion=2;const result=await h.run('SyncEngine.fullSync()');assert.equal(result.status,'error');assert.match(result.message,/paused/);});
+
+function cloudDevice(server) {
+  const device = harness();
+  const ctx = device.run('globalThis');
+  ctx.TextEncoder = TextEncoder;
+  ctx.SupabaseAuth = {getSession:async()=>({user:{id:'owner'}})};
+  ctx.SupabaseDB = {select:async()=>[]};
+  device.run(fs.readFileSync('sync.js','utf8'));
+  ctx.sync = device.run('SyncEngine');
+  ctx.sync.exchange = async (owner,revision,payload)=>{
+    if(server.offline) throw Error('offline');
+    if(payload) {
+      if(server.revision!==revision) throw Error('Revision changed');
+      server.payload=JSON.parse(JSON.stringify(payload));
+      server.revision++;
+    }
+    return structuredClone(server);
+  };
+  return {...device,ctx};
+}
+
+test('new sessions, review, draft, final, payment and deletion sync across devices',async()=>{
+  const server={revision:0,payload:{}},a=cloudDevice(server),b=cloudDevice(server);
+  b.saved.appData.clients=[];
+  await a.run("FocusTimer.handle('startTimer',{client:'1',sessionDuration:60})");
+  a.advance(15000);
+  await a.run("FocusTimer.handle('stopTimer')");
+  assert.equal((await a.ctx.sync.fullSync()).status,'success');
+  assert.equal((await b.ctx.sync.fullSync()).status,'success');
+  const entry=b.saved.appData.timeLogs[0];
+  assert.equal(entry.duration,15/60);
+  b.ctx.entry=entry;
+  await b.run('Billing.correct(entry.id,{duration:30,task:"Review",billable:true})');
+  assert.equal((await b.ctx.sync.fullSync()).status,'success');
+  await a.ctx.sync.fullSync();
+  a.ctx.data=a.saved.appData;
+  const draft=await a.run('Billing.create({ids:[data.timeLogs[0].id],draft:true,expectedLines:Billing.lines(data,[data.timeLogs[0].id]),requestId:"a"})');
+  await a.ctx.sync.fullSync();
+  await b.ctx.sync.fullSync();
+  b.ctx.id=draft.id;
+  b.saved.appData.invoices[0].items[0]=Object.fromEntries(Object.entries(draft.items[0]).reverse());
+  await b.run('Billing.finalize(id)');
+  assert.equal(server.payload.invoices[0].total,60);
+  await a.ctx.sync.fullSync();
+  assert.equal(a.saved.appData.invoices[0].status,'finalized');
+  a.saved.appData.invoices[0].status='paid';
+  a.saved.appData.notes=[{id:1,content:'Test'}];
+  await a.ctx.sync.fullSync();await b.ctx.sync.fullSync();
+  assert.equal(b.saved.appData.invoices[0].status,'paid');
+  b.saved.appData.notes=[];await b.ctx.sync.fullSync();await a.ctx.sync.fullSync();
+  assert.equal(a.saved.appData.notes.length,0);
+});
+test('stale device cannot issue a second invoice and offline drafts survive',async()=>{
+  const server={revision:0,payload:{}},a=cloudDevice(server),b=cloudDevice(server);
+  a.saved.appData.timeLogs=[{id:'x',duration:60,client:1,billingReviewed:true}];
+  await a.ctx.sync.fullSync();await b.ctx.sync.fullSync();
+  for(const d of [a,b])d.ctx.data=d.saved.appData;
+  const issue='Billing.create({ids:["x"],expectedLines:Billing.lines(data,["x"]),requestId:"r"})';
+  server.offline=true;
+  await assert.rejects(b.run(issue),/offline/);
+  assert.equal(b.saved.appData.invoices.length,0);
+  server.offline=false;
+  await a.run(issue);
+  await assert.rejects(b.run(issue),/Another device/);
+  await b.ctx.sync.fullSync();
+  assert.equal(b.saved.appData.invoices.length,1);
+  assert.equal(b.saved.appData.invoices[0].id,a.saved.appData.invoices[0].id);
+});
+test('account mismatch, disabled auto-sync and simultaneous edits cannot silently overwrite data',async()=>{
+  const server={revision:0,payload:{}},a=cloudDevice(server),b=cloudDevice(server);
+  a.saved.autoSyncEnabled=false;
+  assert.equal((await a.ctx.sync.fullSync(true)).status,'disabled');
+  await a.ctx.sync.fullSync();await b.ctx.sync.fullSync();
+  a.saved.appData.clients[0].rate=61;b.saved.appData.clients[0].rate=62;
+  await a.ctx.sync.fullSync();
+  assert.match((await b.ctx.sync.fullSync()).message,/Conflicting/);
+  assert.equal(b.saved.appData.clients[0].rate,62);
+  b.ctx.SupabaseAuth.getSession=async()=>({user:{id:'other'}});
+  assert.match((await b.ctx.sync.fullSync()).message,/another sync account/);
+  assert.equal(server.payload.clients[0].rate,61);
+});
+test('legacy import preserves local reviews and does not replay after deletion',async()=>{
+  const server={revision:0,payload:{}},a=cloudDevice(server);
+  a.ctx.SupabaseDB.select=async name=>name==='time_logs'?[{local_id:10,client:1,duration:12},{local_id:11,client:1,duration:4}]:[];
+  a.saved.appData.timeLogs=[{id:'10',duration:12.5,billingReviewed:true}];
+  assert.equal((await a.ctx.sync.fullSync()).status,'success');
+  assert.equal(a.saved.appData.timeLogs.length,2);
+  assert.equal(a.saved.appData.timeLogs[0].duration,12.5);
+  assert.ok(!a.saved.appData.timeLogs[1].billingReviewed);
+  a.saved.appData.timeLogs.pop();
+  await a.ctx.sync.fullSync();await a.ctx.sync.fullSync();
+  assert.equal(a.saved.appData.timeLogs.length,1);
+});
+test('network loss preserves a linked draft and the local timer remains usable',async()=>{
+  const server={revision:0,payload:{}},a=cloudDevice(server);
+  await a.ctx.sync.fullSync();server.offline=true;
+  await a.run("FocusTimer.handle('startTimer',{client:'1',sessionDuration:60})");
+  a.advance(30000);await a.run("FocusTimer.handle('stopTimer')");
+  a.ctx.data=a.saved.appData;
+  a.ctx.id=(await a.run('Billing.create({ids:[data.timeLogs[0].id],draft:true,expectedLines:Billing.lines(data,[data.timeLogs[0].id]),requestId:"offline"})')).id;
+  await assert.rejects(a.run('Billing.finalize(id)'),/offline/);
+  assert.equal(a.saved.appData.invoices[0].status,'draft');
+  server.offline=false;
+  await a.run('Billing.finalize(id)');
+  assert.equal(server.payload.invoices[0].status,'finalized');
+});

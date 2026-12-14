@@ -1,5 +1,11 @@
 # FocusBill - Changelog
 
+## Version 2.6.1 - December 14, 2026
+
+- Sync billing changes and preserve invoice details across devices.
+- Check invoice numbers and billed time on the server before finalizing linked invoices.
+- Keep local drafts available during connection failures. See README for migration limits.
+
 ## Version 2.6.0 - Local billing workflow
 
 **Date:** December 12, 2026

@@ -17,7 +17,7 @@ function renderUnbilled() {
       <div id="billing-entries"></div><p id="billing-total" role="status"></p>
       <button class="btn btn-secondary" id="billing-draft">Save draft</button>
       <button class="btn btn-primary" id="billing-finalize">Finalize selected work</button>
-      <p>Local billing: cloud sync pauses after recording or reviewing work in this build. Cloud billing will be available in a follow-up update.</p>`;
+      <p>Linked profiles need an internet connection to finalize invoices. You can save drafts offline.</p>`;
     panel.querySelectorAll('input[type=date]').forEach(input => input.addEventListener('change', () => { billingSelection.clear(); renderUnbilled(); }));
     panel.querySelector('#billing-draft').addEventListener('click', () => saveSelectedWork(true));
     panel.querySelector('#billing-finalize').addEventListener('click', () => saveSelectedWork(false));
@@ -73,6 +73,7 @@ function updateBillingTotal() {
   for (const id of ['billing-draft', 'billing-finalize']) document.getElementById(id).disabled = billingBusy || !billingPreview.length;
 }
 async function reloadBilling() {
+  debouncedSync();
   const { appData: data } = await chrome.storage.local.get('appData');
   appData = { ...appData, ...data }; savedSnapshot = structuredClone(appData);
   updateAllPages(); renderUnbilled();

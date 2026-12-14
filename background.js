@@ -11,8 +11,8 @@ chrome.runtime.onMessage.addListener((request, sender, respond) => {
     return { success: enabled };
   })();
   else if (request.action === 'stopBlocking') work = chrome.storage.local.set({ blockingState: { enabled: false, sites: [] } }).then(() => ({ success: true }));
-  else if (request.action === 'triggerSync') work = SyncEngine.fullSync();
-  else if (request.action === 'getSyncStatus') work = (async () => ({ loggedIn: await SupabaseAuth.isLoggedIn(), lastSyncAt: await SyncEngine.getLastSyncTimestamp(), syncing: SyncEngine._syncing }))();
+  else if (request.action === 'triggerSync') work = SyncEngine.fullSync(true);
+  else if (request.action === 'getSyncStatus') work = (async () => ({ loggedIn: await SupabaseAuth.isLoggedIn(), lastSyncAt: await SyncEngine.getLastSyncTimestamp(), syncing: SyncEngine._syncing, error: (await chrome.storage.local.get('syncError')).syncError }))();
   else if (request.action === 'enableAutoSync' || request.action === 'disableAutoSync') work = (async () => {
     const enabled = request.action === 'enableAutoSync';
     await chrome.storage.local.set({ autoSyncEnabled: enabled });
@@ -27,7 +27,7 @@ chrome.runtime.onMessage.addListener((request, sender, respond) => {
 });
 chrome.alarms.onAlarm.addListener(alarm => {
   if (alarm.name === 'timerDeadline' || alarm.name === 'timerTick') FocusTimer.handle('getTimerState').catch(console.error);
-  if (alarm.name === 'autoSync') SyncEngine.fullSync().catch(console.error);
+  if (alarm.name === 'autoSync') SyncEngine.fullSync(true).catch(console.error);
 });
 async function recover() {
   await FocusStore.transaction(() => {});

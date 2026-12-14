@@ -1,3 +1,5 @@
+> Historical report for 2.6.0. See README for 2.6.1 cloud sync.
+
 # Local timer-to-invoice implementation
 
 This is the first, local/offline portion of the requested change. **It is not a complete sync-enabled release.** New timer logs, entry review, or invoice creation set `appData.billingVersion = 2`; cloud sync then returns an explicit paused/error message without uploading or overwriting the ledger. Existing local data is retained. Do not publish this build as a seamless cloud-sync upgrade.

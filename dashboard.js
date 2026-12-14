@@ -94,7 +94,7 @@ function debouncedSync() {
   if (_syncTimeout) clearTimeout(_syncTimeout);
   _syncTimeout = setTimeout(async () => {
     if (typeof SupabaseAuth !== 'undefined' && await SupabaseAuth.isLoggedIn()) {
-      SyncEngine.fullSync().catch(() => {});
+      SyncEngine.fullSync(true).catch(() => {});
     }
   }, 5000);
 }
@@ -566,7 +566,6 @@ window.deleteClient = function (clientId) {
   appData.clients = appData.clients.filter(c => String(c.id) !== String(clientId));
   saveData();
   updateClientsPage();
-  if (typeof SyncEngine !== 'undefined') SyncEngine.cloudDelete('clients', clientId);
 };
 
 window.editClient = function (clientId) {
@@ -1012,7 +1011,6 @@ window.deleteProject = function (projectId) {
   appData.projects = appData.projects.filter(p => String(p.id) !== String(projectId));
   saveData();
   updateProjectsPage();
-  if (typeof SyncEngine !== 'undefined') SyncEngine.cloudDelete('projects', projectId);
 };
 
 // ============================================
@@ -1303,7 +1301,6 @@ window.deleteNote = function (noteId) {
   appData.notes = appData.notes.filter(n => n.id !== noteId);
   saveData();
   updateNotesPage();
-  if (typeof SyncEngine !== 'undefined') SyncEngine.cloudDelete('notes', noteId);
 };
 
 
@@ -1574,7 +1571,6 @@ window.deleteExpense = function (expenseId) {
   appData.expenses = appData.expenses.filter(e => e.id !== expenseId);
   saveData();
   updateExpensesPage();
-  if (typeof SyncEngine !== 'undefined') SyncEngine.cloudDelete('expenses', expenseId);
 };
 
 function exportExpensesCSV() {
@@ -1940,11 +1936,11 @@ function showSyncLoggedIn(email) {
   hideSyncBanner();
 
   // Load last sync time and auto-sync setting
-  chrome.storage.local.get(['lastSyncAt', 'autoSyncEnabled', 'appData'], (result) => {
+  chrome.storage.local.get(['lastSyncAt', 'autoSyncEnabled', 'syncError'], (result) => {
     const el = document.getElementById('sync-last-time');
     if (el) {
-      if (result.appData?.billingVersion >= 2) {
-        el.textContent = 'Sync paused · billing data saved locally';
+      if (result.syncError) {
+        el.textContent = 'Sync failed. Use Sync Now to retry.';
       } else if (result.lastSyncAt) {
         const d = new Date(result.lastSyncAt);
         const now = new Date();
@@ -2060,7 +2056,7 @@ async function handleSyncNow() {
   try {
     const result = await SyncEngine.fullSync();
     if (result.status === 'success') {
-      dashboardToast('All data backed up!', 'success');
+      dashboardToast('Sync complete.', 'success');
       if (dotEl) dotEl.className = 'sync-dot synced';
       const timeEl = document.getElementById('sync-last-time');
       if (timeEl) timeEl.textContent = 'Synced just now';

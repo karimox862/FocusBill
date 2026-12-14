@@ -14,16 +14,16 @@ Working on a logo, editing a website or making a quick client revision? Start a 
 
 Start with one client and one task. When you finish, check the time you recorded.
 
-VERSION 2.6.0
+VERSION 2.6.1
 Once the update is available, insert the following before the last sentence.
 
 Ready to invoice? Open Time Logs and find Unbilled Work. Choose a date range, check the minutes and select one client’s tasks. Preview the total, save a draft or finalise the invoice. Use Print / Save as PDF to share a copy.
 
 For example, 75 minutes of logo work, 45 minutes on colours and 30 minutes on type samples add up to 2.5 hours. At $60 an hour, that’s a $150 invoice.
 
-The timer and billing tools work offline without an account. New billing work pauses cloud sync in this version. Export a backup before switching devices or removing the extension.
+Work offline without an account or sign in for optional cloud sync. Finalising an invoice while signed in syncs your workspace even if automatic sync is off. Linked accounts need an internet connection to finalise invoices. Export a backup before switching devices or removing the extension.
 
-OPTIONAL NEXT RELEASE — manifest fields
+VERSION 2.6.1 — manifest fields
 Name
 FocusBill – Freelance Time Tracker & Invoices
 Description
@@ -32,7 +32,7 @@ Track billable hours by client, block distracting sites and turn your work into 
 DIRECT LINK
 https://chromewebstore.google.com/detail/focusbill-time-tracking-i/glplibjdioejcpplfcighonmllnmhall
 
-ORGANIC POST — pair with the invoice screenshot once 2.6.0 is available
+ORGANIC POST — pair with the invoice screenshot once 2.6.1 is available
 
 How much would you bill for 75 minutes of logo work, 45 minutes on colours and 30 minutes on type samples?
 

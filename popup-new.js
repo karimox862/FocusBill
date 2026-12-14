@@ -526,14 +526,10 @@ function updateUI() {
     if (chrome.runtime.lastError || !response) return;
     const syncDot = document.getElementById('sync-status-dot');
     if (syncDot) {
-      if (appData.billingVersion >= 2) {
-        syncDot.style.display = 'none';
-        return;
-      }
       syncDot.style.display = response.loggedIn ? 'inline-block' : 'none';
-      syncDot.className = 'sync-dot ' + (response.syncing ? 'syncing' : 'synced');
+      syncDot.className = 'sync-dot ' + (response.error ? 'error' : response.syncing ? 'syncing' : response.lastSyncAt ? 'synced' : '');
       syncDot.title = response.loggedIn
-        ? (response.lastSyncAt ? 'Synced: ' + new Date(response.lastSyncAt).toLocaleTimeString() : 'Not yet synced')
+        ? response.error || (response.lastSyncAt ? 'Synced: ' + new Date(response.lastSyncAt).toLocaleTimeString() : 'Not yet synced')
         : '';
     }
   });

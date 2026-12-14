@@ -1,5 +1,9 @@
 // Local billing ledger. Finalized lines are snapshots, never live rate calculations.
 const Billing = {
+  sameLines(a, b) {
+    const fields = ['sourceEntryIds','projectId','description','date','quantity','rate','amount'];
+    return JSON.stringify(a,fields) === JSON.stringify(b,fields);
+  },
   same(a, b) { return String(a) === String(b); },
   money(value) { return Math.round((value + Number.EPSILON) * 100) / 100; },
   claimed(data, id, except) {
@@ -32,7 +36,7 @@ const Billing = {
       const existing = data.invoices.find(i => i.requestId === requestId);
       if (existing) return existing;
       const items = this.lines(data, ids);
-      if (JSON.stringify(items) !== JSON.stringify(expectedLines)) throw new Error('Time or rates changed. Review the refreshed preview before saving.');
+      if (!this.sameLines(items, expectedLines)) throw new Error('Time or rates changed. Review the refreshed preview before saving.');
       const entry = data.timeLogs.find(e => this.same(e.id, ids[0]));
       const client = data.clients.find(c => this.same(c.id, entry.client));
       const subtotal = this.money(items.reduce((sum, item) => sum + item.amount, 0));
@@ -57,7 +61,7 @@ const Billing = {
       const ids = (invoice.items || []).flatMap(i => i.sourceEntryIds || []);
       if (!ids.length) throw new Error('Historical draft has no source links. Review its work and create a linked invoice.');
       const current = this.lines(data, ids);
-      if (JSON.stringify(current) !== JSON.stringify(invoice.items)) throw new Error('Draft time or rates changed. Delete this draft and review a fresh preview.');
+      if (!this.sameLines(current, invoice.items)) throw new Error('Draft time or rates changed. Delete this draft and review a fresh preview.');
       invoice.status = 'finalized'; invoice.updated_at = new Date().toISOString();
       data.billingVersion = 2;
       return invoice;

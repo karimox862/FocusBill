@@ -2,9 +2,9 @@
 
 FocusBill is a Chrome Manifest V3 extension for solo freelancers: focus on a task, track work by client and project, review billable time, and turn it into an invoice. The core workflow works locally and offline, without an account.
 
-## Latest version: 2.6.0
+## Latest version: 2.6.1
 
-The repository contains version **2.6.0**. This does not mean that version has been published to the Chrome Web Store.
+The repository contains version **2.6.1**. This does not mean that version has been published to the Chrome Web Store.
 
 ### What's new
 
@@ -17,7 +17,9 @@ The repository contains version **2.6.0**. This does not mean that version has b
 - **Offline printing:** **Print / Save as PDF** uses the browser's print dialog, with no external PDF library or internet connection required.
 - **Reduced permissions:** no all-site host permissions, automatic all-site content scripts, or `webNavigation` permission.
 
-**Cloud-sync limitation:** version 2.6.0 pauses cloud sync after new timer/billing work is saved or entries are reviewed. Existing local data is retained. Cross-device billing needs a server upgrade and is not included in this build. This is a local/offline release, not a seamless upgrade for users relying on cloud sync.
+**Cloud sync in 2.6.1** — Export a backup first and upgrade all devices. Deploy [ledger-v3.sql](supabase/ledger-v3.sql) before enabling the new client. The first sync imports legacy records. Tables with 1,000 or more rows require a separate import. Older clients cannot see new ledger changes. Use one account per Chrome profile.
+
+Without an account you can work entirely offline. Signed-in invoice finalization syncs the workspace even when automatic sync is off. Once linked, you need the same account and internet to finalize an invoice. Timers and drafts still work offline. If both devices edit the same record, export both copies and reconcile differences before retrying.
 
 See the [changelog](./CHANGELOG.md) and [implementation and verification report](./BILLING-IMPLEMENTATION.md) for details and remaining limitations.
 
@@ -65,7 +67,7 @@ The manifest requests only:
 | `notifications` | Notify when a session completes |
 | `alarms` | Wake the service worker for countdown completion and existing sync scheduling |
 
-The core workflow uses `chrome.storage.local` and needs no account. The repository also contains optional Supabase authentication and sync code, so it should not be described as never communicating with a server. New billing-ledger data pauses that sync path in this version; cross-device invoice finalization remains unfinished.
+The core workflow uses `chrome.storage.local` and needs no account. The repository also contains optional Supabase authentication and sync code, so it should not be described as never communicating with a server.
 
 ## Active extension files
 
@@ -78,9 +80,9 @@ The core workflow uses `chrome.storage.local` and needs no account. The reposito
 | [dashboard.html](./dashboard.html), [dashboard.js](./dashboard.js) | Clients, projects, sessions, invoices, and settings |
 | [unbilled.js](./unbilled.js), [billing.js](./billing.js) | Unbilled Work UI, invoice snapshots, and source-entry claims |
 | [invoice.html](./invoice.html), [invoice.js](./invoice.js) | Invoice rendering and offline printing |
-| [sync.js](./sync.js), [supabase.js](./supabase.js) | Optional cloud integration and billing compatibility guard |
+| [sync.js](./sync.js), [supabase.js](./supabase.js) | Optional cloud integration and revision checks |
 
-The older [popup.html](./popup.html) and [popup.js](./popup.js) are not the manifest's active popup. Some older troubleshooting documents describe previous releases; follow this README and the implementation report for 2.6.0.
+The older [popup.html](./popup.html) and [popup.js](./popup.js) are not the manifest's active popup. Some older troubleshooting documents describe previous releases. Follow this README for the latest release.
 
 ## Verification
 
@@ -90,7 +92,7 @@ Run the local regression suite with Node.js:
 node --test tests/workflow.test.cjs
 ```
 
-Eight regression tests cover timer accounting/recovery, idempotency, overlapping invoice claims, frozen rates, historical review, migration, date boundaries, stale-page saves, and the sync guard.
+Twelve regression tests cover timer accounting/recovery, idempotency, overlapping invoice claims, frozen rates, historical review, migration, date boundaries, stale-page saves, and sync conflicts and network failures.
 
 The unpacked build was also exercised in isolated Chrome through popup/dashboard/invoice controls, including offline PDF generation, recent tasks, and session blocking. Browser test setup and commands are documented in the [verification report](./BILLING-IMPLEMENTATION.md#repeating-browser-checks).
 
@@ -100,11 +102,11 @@ The unpacked build was also exercised in isolated Chrome through popup/dashboard
 
 - **Missing work:** check the selected date range and client. Review older entries before billing them; already-finalized or non-billable entries cannot be selected.
 - **PDF export:** use **Print / Save as PDF** and select the PDF destination. No PDF download library or CDN is used.
-- **Sync paused:** this is the documented 2.6.0 billing limitation, not a sign that local work was lost.
+- **Sync conflict** — Back up each device and check the account and connection before retrying.
 - **Changes not appearing:** reload the unpacked extension and reopen its pages. Check its Errors panel on the browser's extensions page.
 - **Blocking not active:** check the domain list, enable Block Sites, and ensure a work session is running and not paused.
 
-Recurring invoices, payment-provider integrations, advanced blocking, and server-backed billing sync remain follow-up work.
+Recurring invoices, payment integrations and advanced blocking remain follow-up work.
 
 ## Chrome Web Store package
 
