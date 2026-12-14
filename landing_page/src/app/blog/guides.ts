@@ -1,4 +1,5 @@
-export const guides = [
+import {pricing} from "./pricing";
+export const guides = [...pricing,
   {
     slug:"overdue-invoice-email", topic:"Getting paid", title:"How do you follow up on an overdue invoice?",
     summary:"Send a short reminder with the invoice number, remaining balance, original due date and a copy of the invoice. Ask for a specific payment date.",

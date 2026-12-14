@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import {posts} from "./posts";
 
 const title = "Freelance billing blog | FocusBill";
-const description = "Work out an hourly rate, check your billable time and write a clear invoice with these freelance guides and sample calculations.";
+const description = "Try free freelance calculators for day rates, rush fees, project margins, billable hours and scope changes. Get invoice examples and client email templates.";
 export const metadata = { title,description,alternates:{canonical:"/blog"},openGraph:{title,description,url:"/blog",type:"website"} };
 export default function Blog(){
   const url = "https://www.focusbill.me/blog";

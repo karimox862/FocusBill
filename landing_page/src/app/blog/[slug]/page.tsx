@@ -1,3 +1,5 @@
+import Calculator from "../Calculator";
+import {pricing} from "../pricing";
 import {guides} from "../guides";
 import Image from "next/image";
 import {notFound} from "next/navigation";
@@ -19,8 +21,9 @@ export default function Post(props:Props){
   const p=find(props),url=base+"/blog/"+p.slug;
   const author={"@type":"Organization",name:"FocusBill",url:base+"/"};
   const picture=guides.some(g=>g.slug===p.slug) ? "/guides/"+p.slug+".svg" : undefined;
+  const interactive=pricing.some(g=>g.slug===p.slug);
   const data={"@context":"https://schema.org","@graph":[
-    {"@type":"BlogPosting",image:picture ? base+picture : undefined,mainEntityOfPage:url,headline:p.title,description:p.summary,datePublished:published,author,publisher:author,articleSection:p.topic,inLanguage:"en"},
+    {"@type":"BlogPosting",image:picture ? base+picture : undefined,mainEntityOfPage:url,headline:p.title,description:p.summary,datePublished:published,author,publisher:author,articleBody:[p.summary,p.intro,p.result,...p.sections.flat()].join(" "),articleSection:p.topic,inLanguage:"en"},
     {"@type":"BreadcrumbList",itemListElement:[["FocusBill",base+"/"],["Blog",base+"/blog"],[p.title,url]].map(([name,item],i)=>({"@type":"ListItem",position:i+1,name,item}))}
   ]};
   return <main className="max-w-3xl mx-auto px-5 py-32 text-lg leading-relaxed">
@@ -40,12 +43,12 @@ export default function Post(props:Props){
         </table>
         <p className="mt-5 font-semibold text-emerald-300">{p.result}</p>
       </div>
-      <a className="inline-block text-emerald-300 underline" href="/billable-hours-calculator.html">Try your own numbers in the free calculator</a>
+      {interactive ? <Calculator key={p.slug} slug={p.slug}/> : <a className="inline-block text-emerald-300 underline" href="/billable-hours-calculator.html">Try your own numbers in the free calculator</a>}
       {p.sections.map(([question,answer])=><section className="pt-3" key={question}><h2 className="font-bold text-2xl mb-3">{question}</h2><p>{answer}</p></section>)}
     </article>
     <div className="my-12"><CTA/></div>
     <aside className="space-y-4 border-t border-white/20 pt-6"><h2 className="font-bold text-xl">Related guides</h2>
-      {posts.filter(x=>x!==p).slice(0,4).map(x=><a key={x.slug} className="block text-emerald-300" href={"/blog/"+x.slug}>{x.title}</a>)}
+      {posts.filter(x=>x!==p).sort((a,b)=>Number(b.topic===p.topic)-Number(a.topic===p.topic)).slice(0,4).map(x=><a key={x.slug} className="block text-emerald-300" href={"/blog/"+x.slug}>{x.title}</a>)}
       <a className="block text-emerald-300" href="/billable-hours">How to calculate billable hours</a>
     </aside>
   </main>
