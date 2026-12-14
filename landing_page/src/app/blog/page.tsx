@@ -1,0 +1,24 @@
+import Navbar from "@/components/Navbar";
+import {posts} from "./posts";
+
+const title = "Freelance billing blog | FocusBill";
+const description = "Work out an hourly rate, check your billable time and write a clear invoice with these freelance guides and sample calculations.";
+export const metadata = { title,description,alternates:{canonical:"/blog"},openGraph:{title,description,url:"/blog",type:"website"} };
+export default function Blog(){
+  const url = "https://www.focusbill.me/blog";
+  return <main className="max-w-5xl mx-auto px-6 py-32">
+    <Navbar/>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"Blog",name:title,url,description,blogPost:posts.map(p=>({"@type":"BlogPosting",headline:p.title,url:url+"/"+p.slug}))})}}/>
+    <a href="/" className="text-emerald-300">← FocusBill</a>
+    <h1 className="mt-10 text-4xl md:text-6xl font-bold tracking-tight">Freelance billing blog</h1>
+    <p className="text-xl text-blue-100 mt-5 max-w-2xl">{description}</p>
+    <div className="my-12 divide-y divide-white/20 border-y border-white/20">
+    {posts.map(p=><a key={p.slug} href={"/blog/"+p.slug} className="grid md:grid-cols-[180px_1fr] gap-4 py-9 group">
+      <span className="text-emerald-300 font-semibold">{p.topic}</span>
+      <div><h2 className="text-2xl md:text-3xl font-bold group-hover:text-emerald-300">{p.title}</h2>
+      <p className="mt-4 text-blue-100 leading-relaxed">{p.summary}</p><span className="block mt-5 text-emerald-300">See the example →</span></div>
+    </a>)}</div>
+    <a className="underline mr-8 inline-block" href="/billable-hours">Minutes to decimal hours chart</a>
+    <a className="underline inline-block" href="/billable-hours-calculator.html">Free billable hours calculator</a>
+  </main>
+}

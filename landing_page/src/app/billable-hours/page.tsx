@@ -10,7 +10,7 @@ export const metadata = {
 export default function Guide() {
     return <main className="max-w-3xl mx-auto px-6 py-32 space-y-6 text-lg leading-relaxed">
         <Navbar />
-        <Link href="/" className="text-emerald-300">FocusBill / Freelancer guides</Link>
+        <Link href="/blog" className="text-emerald-300">FocusBill / Freelancer guides</Link>
         <h1 className="text-4xl md:text-5xl font-bold">How to calculate billable hours</h1>
         <p>Subtract breaks and non-billable work, divide the remaining minutes by 60, then multiply by your hourly rate. At $75 an hour, 2 hours and 20 minutes is 140 ÷ 60 × $75 = <strong>$175</strong> before tax.</p>
         <a href="/billable-hours-calculator.html" className="inline-block bg-blue-700 rounded-xl px-5 py-3 font-semibold">Calculate your invoice total</a>

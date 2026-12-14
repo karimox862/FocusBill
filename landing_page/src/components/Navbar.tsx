@@ -8,6 +8,7 @@ const navLinks = [
     { label: "Features", href: "/#solution" },
     { label: "How It Works", href: "/#how-it-works" },
     { label: "Calculator", href: "/billable-hours-calculator.html" },
+    { label: "Blog", href: "/blog" },
 ];
 
 export default function Navbar() {

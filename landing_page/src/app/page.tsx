@@ -72,6 +72,7 @@ export default function Home() {
             <Answers />
             <footer className="flex flex-wrap items-center justify-between gap-6">
                 <CTA />
+                <Link className="underline" href="/blog">Freelance billing blog</Link>
                 <Link className="underline" href="/support">Support and backups</Link>
                 <Link className="underline" href="/privacy-policy">Privacy policy</Link>
             </footer>

@@ -1,0 +1,48 @@
+import {notFound} from "next/navigation";
+import Navbar from "@/components/Navbar";
+import CTA from "@/components/CTA";
+import {posts} from "../posts";
+
+type Props = {params:{slug:string}};
+export const dynamicParams = false;
+export const generateStaticParams = () => posts.map(({slug})=>({slug}));
+function find({params}:Props){return posts.find(p=>p.slug===params.slug) ?? notFound()}
+const base = "https://www.focusbill.me";
+const published = "2026-12-14";
+export function generateMetadata(props:Props){
+  const p=find(props), url="/blog/"+p.slug,title=p.title+" | FocusBill", description=p.summary;
+  return {title,description,alternates:{canonical:url},openGraph:{type:"article",publishedTime:published,url,title,description},twitter:{card:"summary",title,description}}
+}
+export default function Post(props:Props){
+  const p=find(props),url=base+"/blog/"+p.slug;
+  const author={"@type":"Organization",name:"FocusBill",url:base+"/"};
+  const data={"@context":"https://schema.org","@graph":[
+    {"@type":"BlogPosting",mainEntityOfPage:url,headline:p.title,description:p.summary,datePublished:published,author,publisher:author,articleSection:p.topic,inLanguage:"en"},
+    {"@type":"BreadcrumbList",itemListElement:[["FocusBill",base+"/"],["Blog",base+"/blog"],[p.title,url]].map(([name,item],i)=>({"@type":"ListItem",position:i+1,name,item}))}
+  ]};
+  return <main className="max-w-3xl mx-auto px-5 py-32 text-lg leading-relaxed">
+    <Navbar/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(data)}}/>
+    <nav className="text-emerald-300"><a href="/">FocusBill</a> / <a href="/blog">Blog</a> / {p.topic}</nav>
+    <article className="mt-8 space-y-6">
+      <h1 className="text-4xl md:text-5xl font-bold tracking-tight">{p.title}</h1>
+      <p className="text-sm text-blue-200">By FocusBill · <time dateTime={published}>14 December 2026</time></p>
+      <p className="text-xl border-l-4 border-emerald-300 pl-5">{p.summary}</p>
+      <p>{p.intro}</p>
+      <div className="bg-blue-950/70 border border-blue-300/20 rounded-2xl p-4 md:p-7">
+        <table className="w-full text-sm md:text-base text-left">
+          <caption className="font-semibold text-left pb-5">{p.caption}</caption>
+          <thead className="text-emerald-300"><tr>{p.columns.map(c=><th scope="col" key={c} className="p-1 last:text-right">{c}</th>)}</tr></thead>
+          <tbody>{p.rows.map(([label,a,b])=><tr className="border-b border-white/15" key={label}><th scope="row" className="font-normal py-4 px-1">{label}</th><td className="px-1">{a}</td><td className="text-right px-1">{b}</td></tr>)}</tbody>
+        </table>
+        <p className="mt-5 font-semibold text-emerald-300">{p.result}</p>
+      </div>
+      <a className="inline-block text-emerald-300 underline" href="/billable-hours-calculator.html">Try your own numbers in the free calculator</a>
+      {p.sections.map(([question,answer])=><section className="pt-3" key={question}><h2 className="font-bold text-2xl mb-3">{question}</h2><p>{answer}</p></section>)}
+    </article>
+    <div className="my-12"><CTA/></div>
+    <aside className="space-y-4 border-t border-white/20 pt-6"><h2 className="font-bold text-xl">Related guides</h2>
+      {posts.filter(x=>x!==p).map(x=><a key={x.slug} className="block text-emerald-300" href={"/blog/"+x.slug}>{x.title}</a>)}
+      <a className="block text-emerald-300" href="/billable-hours">How to calculate billable hours</a>
+    </aside>
+  </main>
+}
