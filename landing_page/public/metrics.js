@@ -45,7 +45,16 @@
     function tag() { window.dataLayer.push(arguments); }
     tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     tag('js',new Date());
-    const campaign = new URLSearchParams(location.search).get('utm_campaign') === 'billing_guides' && new URLSearchParams(location.search).get('utm_source') === 'pinterest' ? {campaign_source:'pinterest',campaign_medium:'organic_social',campaign_name:'billing_guides'} : {};
+    const params = new URLSearchParams(location.search);
+    const campaigns = new Map([
+      ['pinterest', ['organic_social','billing_guides']],
+      ['linkedin', ['organic_social','billing_guides']],
+      ['producthunt', ['referral','launch']]
+    ]);
+    const source = params.get('utm_source');
+    const match = campaigns.get(source);
+    const campaign = match && match[1] === params.get('utm_campaign')
+      ? {campaign_source:source,campaign_medium:match[0],campaign_name:match[1]} : {};
     tag('config',id,{...campaign,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:7776000,cookie_update:false,page_location:location.origin+location.pathname});
     const script = document.createElement('script');
     script.async = true;
