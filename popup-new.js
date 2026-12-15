@@ -71,7 +71,14 @@ function showToast(message, type = 'info', duration = 3000) {
 
 // ─── Data ─────────────────────────────────────────────
 function loadData() {
-  chrome.storage.local.get(['appData'], (result) => {
+  chrome.storage.local.get(['appData','guideDismissed'], (result) => {
+    guideDismissed = Boolean(result.guideDismissed);
+    document.getElementById('guide-hide').onclick = () => {
+      guideDismissed = true;
+      chrome.storage.local.set({guideDismissed:true});
+      renderGuide();
+    };
+    document.getElementById('client-select').addEventListener('change', renderGuide);
     if (result.appData) {
       const defaults = { ...appData.settings };
       appData = { ...appData, ...result.appData };
@@ -385,6 +392,7 @@ function updateTimerRing(currentTime) {
 
 // ─── Status Badge ──────────────────────────────────────
 function updateStatusBadge(state) {
+  renderGuide();
   const badge = document.getElementById('session-status-badge');
   if (!badge) return;
   badge.className = 'session-status';
@@ -428,6 +436,7 @@ function saveClient() {
   updateClientsDropdown();
   document.getElementById('client-select').value = client.id;
   closeClientModal();
+  renderGuide();
   showToast(`Client "${name}" added!`, 'success', 2500);
 }
 
@@ -486,7 +495,31 @@ function toggleBlocker() {
 }
 
 // ─── Today's Stats ────────────────────────────────────
+let guideDismissed = true;
+function renderGuide() {
+  const panel = document.getElementById('first-guide');
+  const action = document.getElementById('guide-action');
+  const client = document.getElementById('client-select');
+  const sessions = appData.timeLogs.filter(log => log.sessionType !== 'break' && log.duration > 0);
+  panel.hidden = guideDismissed || timerState.isRunning || sessions.length > 1;
+  if (panel.hidden) return;
+  if (sessions.length) {
+    action.textContent = 'First session saved · Review your time →';
+    action.onclick = () => chrome.tabs.create({url:chrome.runtime.getURL('dashboard.html#sessions')});
+  } else if (!appData.clients.length) {
+    action.textContent = '1 of 2 · Add your first client and rate →';
+    action.onclick = openClientModal;
+  } else if (!client.value) {
+    action.textContent = '1 of 2 · Choose your client →';
+    action.onclick = () => client.focus();
+  } else {
+    action.textContent = '2 of 2 · Name your task, then press Start Focus';
+    action.onclick = () => document.getElementById('task-input').focus();
+  }
+}
+
 function updateTodayStats() {
+  renderGuide();
   const today = new Date().toDateString();
   const sessions = appData.timeLogs.filter(l => l.sessionType !== 'break' && new Date(l.date).toDateString() === today);
   const totalMin = sessions.reduce((s, l) => s + l.duration, 0);

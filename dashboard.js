@@ -76,6 +76,10 @@ function loadData() {
     }
     savedSnapshot = structuredClone(appData);
     updateAllPages();
+    if (location.hash === '#sessions') {
+      switchPage('sessions');
+      history.replaceState(null, '', location.pathname);
+    }
   });
 }
 
@@ -241,7 +245,28 @@ function updateAllPages() {
 }
 
 // Overview Page
+function renderWeeklyReview(now) {
+  const start = new Date(now);
+  start.setHours(0, 0, 0, 0);
+  start.setDate(start.getDate() - 6);
+  const work = appData.timeLogs.filter(log => {
+    const date = new Date(log.date);
+    return date >= start && date <= now && log.sessionType !== 'break' && Number(log.duration) > 0;
+  });
+  const days = new Set(work.map(log => Billing.localDate(log.date))).size;
+  const minutes = work.reduce((sum, log) => sum + Number(log.duration), 0);
+  const count = appData.timeLogs.filter(log => Billing.eligible(appData, log)).length;
+  document.getElementById('weekly-summary').textContent = work.length
+    ? `${Math.floor(minutes / 60)}h ${Math.round(minutes % 60)}m tracked across ${days} active ${days === 1 ? 'day' : 'days'}`
+    : 'Start a client session in the extension to see your week here.';
+  const button = document.getElementById('review-time');
+  button.hidden = !appData.timeLogs.length;
+  button.textContent = count ? `Review unbilled work · ${count} eligible across all dates` : 'Review time logs';
+  button.onclick = () => switchPage('sessions');
+}
+
 function updateOverviewPage() {
+  renderWeeklyReview(new Date());
   // Calculate stats for this month
   const now = new Date();
   const thisMonth = now.getMonth();

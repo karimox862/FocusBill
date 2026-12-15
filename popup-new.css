@@ -753,3 +753,8 @@
   align-items: center;
   justify-content: center;
 }
+
+#first-guide:not([hidden]) {display:flex;align-items:center;background:#eaf2ff;padding:3px 10px}
+#first-guide button {background:transparent;color:#10327f;border:0;font:600 12px/1.45 sans-serif;cursor:pointer;padding:8px;text-align:left}
+#guide-action {flex:1}
+#first-guide #guide-hide {font-size:20px;line-height:1}
