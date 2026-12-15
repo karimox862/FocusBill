@@ -1,14 +1,62 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Free Billable Hours Calculator for Freelancers | FocusBill</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Billable Hours Calculator with Breaks | Free Invoice Total</title>
 <link rel="canonical" href="https://www.focusbill.me/billable-hours-calculator.html">
-<meta name="description" content="Convert hours and minutes to decimal hours and calculate an invoice total at your hourly rate. Free, no sign-up, works offline.">
+<meta name="description" content="Subtract breaks, convert minutes to decimal hours and calculate your invoice total in USD. Copy a ready-to-use invoice line for free without signing up.">
 <meta property="og:title" content="Free billable hours calculator for freelancers">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.focusbill.me/billable-hours-calculator.html">
 <meta property="og:image" content="https://www.focusbill.me/gallery/04-invoice.png">
 <script defer src="/metrics.js"></script>
-<style>*{box-sizing:border-box}body{margin:0;background:#f0f5ff;color:#071941;font:18px/1.55 system-ui}main{max-width:780px;margin:4vh auto;padding:24px}b{color:#094eb5}h1{font-size:clamp(34px,6vw,54px);line-height:1.05;letter-spacing:-.05em}section{padding:5%;background:#051b56;color:white;border-radius:24px;box-shadow:0 18px 40px #0b237a22}form{display:flex;gap:14px;flex-wrap:wrap}label{flex:1 1 130px}input{width:100%;padding:12px;margin-top:6px;font:inherit;border:none;border-radius:8px}output{display:block;color:#5af3cb;font-size:36px;font-weight:700;overflow-wrap:anywhere;margin-top:18px}a{display:inline-block;background:#174cd7;color:white;padding:14px 20px;text-decoration:none;border-radius:10px;font-weight:bold}small{display:block;margin-top:15px}h2{line-height:1.15;margin-top:36px}</style>
-<main><b>FocusBill</b><h1>Billable hours calculator</h1><p>Enter your time and hourly rate to see what to put on your invoice.</p>
-<section><form><label>Hours<input id="hrs" type="number" min="0" step="1" required value="2"></label><label>Minutes<input id="mins" type="number" min="0" step="1" required value="30"></label><label>USD per hour<input id="rate" type="number" min="0" step=".01" required value="60"></label></form><output aria-live="polite"></output><span id="formula"></span><small>Before taxes and discounts. Your numbers stay in this browser.</small></section>
+<style>*{box-sizing:border-box}body{margin:0;background:#f0f5ff;color:#071941;font:18px/1.55 system-ui}main{max-width:780px;margin:4vh auto;padding:24px}b{color:#094eb5}h1{font-size:clamp(34px,6vw,54px);line-height:1.05;letter-spacing:-.05em}section{padding:5%;background:#051b56;color:white;border-radius:24px;box-shadow:0 18px 40px #0b237a22}form{display:flex;gap:14px;flex-wrap:wrap}label{flex:1 1 130px}input{width:100%;padding:12px;margin-top:6px;font:inherit;border:none;border-radius:8px}output{display:block;color:#5af3cb;font-size:36px;font-weight:700;overflow-wrap:anywhere;margin-top:18px}a{display:inline-block;background:#174cd7;color:white;padding:14px 20px;text-decoration:none;border-radius:10px;font-weight:bold}small{display:block;margin-top:15px}h2{line-height:1.15;margin-top:36px}button.action{cursor:pointer;background:#69f4d5;color:#041637;border:0;padding:12px 18px;font:inherit;font-weight:bold;border-radius:10px;margin:14px 8px 0 0}
+button.action:disabled{opacity:.55}
+#formula{display:block;overflow-wrap:anywhere}
+main{padding-bottom:130px}
+a.inline{background:none;padding:0;color:#163ca7;text-decoration:underline}
+@media(max-width:510px){main{padding:10px 12px 150px}form{gap:10px}label{flex-basis:45%;font-size:16px}output{font-size:29px}}
+</style>
+<main><b>FocusBill</b><h1>Billable hours calculator</h1><p>Enter total time, subtract unpaid breaks and see what to invoice. Leave breaks at zero if you already excluded them.</p>
+<section><form><label>Hours<input id="hrs" type="number" min="0" step="1" required value="2"></label><label>Minutes<input id="mins" type="number" min="0" step="1" required value="30"></label><label>Break (min)<input id="breaks" type="number" min="0" step="1" required value="0"></label><label>USD per hour<input id="rate" type="number" min="0" step=".01" required value="60"></label></form><output aria-live="polite"></output><span id="formula"></span>
+<button class="action" id="copy">Copy invoice line</button><button class="action" id="reset">Reset</button>
+<div id="feedback" role="status"></div><small>Before taxes and discounts. Your numbers stay in this browser.</small></section>
+<p>Missed a few short tasks? <a class="inline" href="/freelancers">Estimate their value and see how FocusBill tracks them in Chrome.</a></p>
+<h2>How do I calculate billable hours with a break?</h2>
+<p>Subtract non-billable minutes from total minutes, then divide by 60 and multiply by your rate. For a 3-hour session with a 20-minute unpaid break, bill 160 minutes. At $75 an hour, that’s <strong>$200</strong>. Use the original minutes for the total to avoid rounding errors.</p>
 <h2>How do I bill for part of an hour?</h2><p>Divide the minutes by 60, then add the whole hours. For example, 2 hours and 30 minutes is 2.5 hours. At $60 an hour, that’s $150. If you entered 2.30 hours instead, you’d bill $138 and miss $12.</p>
-<a href="/blog">Freelance billing blog</a><h2>Want to track time as you work?</h2><p>Use FocusBill to track client hours and create invoices in Chrome.</p><a href="https://chromewebstore.google.com/detail/focusbill-time-tracking-i/glplibjdioejcpplfcighonmllnmhall">View FocusBill in the Chrome Web Store ↗</a><p><a href="/billable-hours">Minutes to hours conversion chart</a></p><small><a href="/">FocusBill home</a> <a href="/privacy-policy">Privacy</a></small></main>
-<script>const form=document.querySelector('form'),out=document.querySelector('output'),detail=document.querySelector('#formula');function update(){const [h,m,r]=Array.from(form.elements,x=>x.valueAsNumber),minutes=h*60+m,cents=Math.round(minutes*Math.round(r*100)/60);if(!form.checkValidity()||!Number.isSafeInteger(cents)){out.textContent='Check your entries';detail.textContent='Use whole hours and minutes and a non-negative rate.';return}out.textContent=(cents/100).toLocaleString('en-US',{style:'currency',currency:'USD'});detail.textContent=minutes+' minutes · '+Number((minutes/60).toFixed(4))+' hours at $'+r.toFixed(2)+'/hour'}form.oninput=update;form.onsubmit=e=>e.preventDefault();update()</script></html>
+<p><a class="inline" href="/blog/round-billable-time">When can I round to 15 minutes?</a> · <a class="inline" href="/blog/hourly-invoice-example">See an hourly invoice example</a></p><h2>Want to track time as you work?</h2><p>Use FocusBill to track client hours and create invoices in Chrome.</p><a href="https://chromewebstore.google.com/detail/focusbill-time-tracking-i/glplibjdioejcpplfcighonmllnmhall">View FocusBill in the Chrome Web Store ↗</a><p><a href="/billable-hours">Minutes to hours conversion chart</a></p><small><a href="/">FocusBill home</a> <a href="/privacy-policy">Privacy</a></small></main>
+<script>
+const form = document.querySelector('form');
+const out = document.querySelector('output');
+const detail = document.querySelector('#formula');
+const copy = document.querySelector('#copy');
+const feedback = document.querySelector('#feedback');
+function update() {
+  const [hours, minutes, breaks, rate] = Array.from(form.elements, input => input.valueAsNumber);
+  const total = hours * 60 + minutes;
+  const billable = total - breaks;
+  const unit = Math.round(rate * 100);
+  const amount = billable * unit;
+  feedback.textContent = '';
+  copy.disabled = true;
+  if (!form.checkValidity() || ![total,unit,amount].every(Number.isSafeInteger) || billable < 0) {
+    out.textContent = 'Check your entries';
+    detail.textContent = billable < 0 ? 'Breaks cannot exceed total time.' : 'Use non-negative whole hours and minutes and a rate with up to two decimals.';
+    return;
+  }
+  const usd = cents => (cents/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
+  out.textContent = usd(Math.round(amount/60));
+  detail.textContent = billable+' billable minutes · '+Number((billable/60).toFixed(4))+' hours at '+usd(unit)+'/hour';
+  copy.disabled = false;
+}
+copy.onclick = async () => {
+  const line = detail.textContent+' · '+out.textContent+' USD before tax';
+  try {
+    await navigator.clipboard.writeText(line);
+    feedback.textContent = 'Invoice line copied.';
+  } catch {
+    feedback.textContent = 'Select and copy this line — '+line;
+  }
+};
+document.querySelector('#reset').onclick = () => { form.reset(); update(); };
+form.oninput = update;
+form.onsubmit = e => e.preventDefault();
+update();
+</script></html>

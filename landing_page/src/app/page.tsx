@@ -38,6 +38,7 @@ export default function Home() {
                         FocusBill is a free Chrome time tracker for freelancers. Log short calls and revisions by client, then review your hours and create a PDF invoice. No account required for local tracking.
                     </p>
                     <CTA />
+                    <a className="block mt-5 text-emerald-300 underline" href="/freelancers">Try the missed income calculator and product tour</a>
                 </div>
                 <figure>
                     <Screenshot index={0} />
@@ -73,7 +74,7 @@ export default function Home() {
                 <h2 className="font-bold text-3xl mb-4">How much are those quick revisions worth?</h2>
                 <p className="max-w-2xl text-slate-200">Three five-minute edits each day add up to 75 minutes a week. At $60 an hour, that’s $75 if all five days of edits are billable under your agreement.</p>
                 <div className="flex flex-wrap gap-6 text-emerald-300 underline mt-5">
-                    <a href="/freelancers">Estimate missed billable income</a>
+                    <a href="/blog/track-time-multiple-clients">Track hours across clients</a>
                     <a href="/blog/freelance-scope-creep">Quote an extra revision</a>
                     <a href="/blog/hourly-invoice-example">See an itemized invoice</a>
                 </div>
