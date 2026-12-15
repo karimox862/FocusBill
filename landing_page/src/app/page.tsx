@@ -79,6 +79,12 @@ export default function Home() {
                     <a href="/blog/hourly-invoice-example">See an itemized invoice</a>
                 </div>
             </section>
+            <section className="mb-12">
+                <h2 className="text-3xl font-bold mb-5">Free tools for client work</h2>
+                <div className="grid gap-4 sm:grid-cols-3">
+                    {[[ "/invoice-generator","Create a PDF invoice","List services, deduct a deposit and download your invoice."],["/pomodoro-timer","Start a Pomodoro timer","Work for 25 minutes, then take a short break."],["/alternatives","Compare time trackers","See where FocusBill, Toggl, Clockify and other apps fit."]].map(([href,label,copy])=><a key={href} href={href} className="p-6 rounded-2xl bg-blue-950 hover:bg-blue-900"><strong className="text-emerald-300">{label} →</strong><p className="mt-3">{copy}</p></a>)}
+                </div>
+            </section>
             <Answers />
             <footer className="flex flex-wrap items-center justify-between gap-6">
                 <CTA />

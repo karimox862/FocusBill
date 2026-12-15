@@ -36,7 +36,7 @@
   }
   function openPanel() {
     panel.style.padding = '16px';
-    panel.innerHTML = 'Allow Google Analytics cookies to measure visits, calculator use and Chrome Store clicks? We keep your amounts private. <a style="color:#8effdb;text-decoration:underline" href="/privacy-policy">Privacy policy</a><br>';
+    panel.innerHTML = 'Allow Google Analytics cookies to measure visits, tool use and Chrome Store clicks? We keep your amounts private. <a style="color:#8effdb;text-decoration:underline" href="/privacy-policy">Privacy policy</a><br>';
     button('Decline',()=>change('no'));
     button('Allow',()=>change('yes'));
   }
@@ -69,6 +69,10 @@
       const link = e.target.closest('a');
       if (link?.hostname === 'chromewebstore.google.com') tag('event','chrome_store_click',{source_path:location.pathname});
     },true);
+    // Only record completed tool actions. Never forward invoice or session values.
+    for (const event of ['invoice_pdf_created','focus_round_started','focus_round_completed']) {
+      window.addEventListener(event,()=>tag('event',event,{source_path:location.pathname}));
+    }
     const measured = new WeakSet();
     document.addEventListener('change',e=>{
       const calculator = e.target.closest('[data-billing-calculator]');

@@ -15,6 +15,7 @@ export default function Blog(){
     <h1 className="mt-10 text-4xl md:text-6xl font-bold tracking-tight">Freelance billing blog</h1>
     <p className="text-xl text-blue-100 mt-5 max-w-2xl">{description}</p>
     <a className="inline-block text-emerald-300 underline mt-5" href="/freelancers">Calculate income lost to untracked work</a>
+    <div className="mt-4 text-emerald-300"><a href="/pomodoro-timer">Online Pomodoro timer</a> · <a href="/invoice-generator">PDF invoice generator</a> · <a href="/alternatives">Compare tools</a></div>
     <div className="my-12 divide-y divide-white/20 border-y border-white/20">
     {posts.map(p=><a key={p.slug} href={"/blog/"+p.slug} className="grid md:grid-cols-[180px_1fr] gap-4 py-9 group">
       <span className="text-emerald-300 font-semibold">{p.topic}{guides.some(g=>g.slug===p.slug) && <Image unoptimized className="mt-4 w-full" width={1000} height={500} src={"/guides/"+p.slug+".svg"} alt=""/>}</span>

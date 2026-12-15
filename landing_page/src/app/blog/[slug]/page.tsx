@@ -60,6 +60,7 @@ export default function Post(props:Props){
     <div className="my-12"><CTA/></div>
     <aside className="space-y-4 border-t border-white/20 pt-6"><h2 className="font-bold text-xl">Related guides</h2>
       {related(p.slug).map(x=><a key={x.slug} className="block text-emerald-300" href={"/blog/"+x.slug}>{x.title}</a>)}
+      <a className="block text-emerald-300" href="/invoice-generator">Create an itemized PDF invoice</a>
       <a className="block text-emerald-300" href="/freelancers">Estimate the cost of untracked client work</a>
       <a className="block text-emerald-300" href="/billable-hours">How to calculate billable hours</a>
     </aside>

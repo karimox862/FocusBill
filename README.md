@@ -1,6 +1,13 @@
-# FocusBill ? Focus. Track. Bill.
+# FocusBill — Focus. Track. Bill.
 
 FocusBill is a Chrome Manifest V3 extension for solo freelancers: focus on a task, track work by client and project, review billable time, and turn it into an invoice. The core workflow works locally and offline, without an account.
+
+## Free browser tools
+
+- [Pomodoro timer](https://www.focusbill.me/pomodoro-timer) for focus rounds and breaks.
+- [Billable hours calculator](https://www.focusbill.me/billable-hours-calculator.html) to convert minutes into an amount.
+- [PDF invoice generator](https://www.focusbill.me/invoice-generator) for hourly work, fixed fees and deposits.
+- [Compare FocusBill with other time trackers and focus apps](https://www.focusbill.me/alternatives).
 
 ## Latest version: 2.6.2
 
