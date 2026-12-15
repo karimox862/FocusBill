@@ -35,14 +35,14 @@ export default function Home() {
                         Track client hours. <span className="text-blue-300">Create invoices.</span>
                     </h1>
                     <p className="my-7 text-lg text-slate-300">
-                        Start a focus timer in Chrome, keep work organised by client and turn billable time into invoices.
+                        FocusBill is a free Chrome time tracker for freelancers. Log short calls and revisions by client, then review your hours and create a PDF invoice. No account required for local tracking.
                     </p>
                     <CTA />
                 </div>
                 <figure>
                     <Screenshot index={0} />
                     <figcaption className="mt-3 text-sm text-slate-300">
-                        Preview of version 2.6.0 with sample data. Check the store for the current release.
+                        FocusBill in desktop Chrome with sample client data.
                     </figcaption>
                 </figure>
             </section>
@@ -57,7 +57,7 @@ export default function Home() {
                 </a>
             </section>
             <section id="solution" className="scroll-mt-28 py-16">
-                <h2 className="text-3xl font-bold">Inside FocusBill 2.6.0</h2>
+                <h2 className="text-3xl font-bold">Review unbilled work and create a PDF invoice</h2>
                 <p className="my-5 text-slate-300">
                     Choose the work to bill, check the total and save a PDF. Open any preview for a closer look.
                 </p>
@@ -68,6 +68,15 @@ export default function Home() {
                     Check the release notes for your version before using sync across devices.
                     Export a backup before switching devices or removing the extension.
                 </p>
+            </section>
+            <section className="mb-14">
+                <h2 className="font-bold text-3xl mb-4">How much are those quick revisions worth?</h2>
+                <p className="max-w-2xl text-slate-200">Three five-minute edits each day add up to 75 minutes a week. At $60 an hour, that’s $75 if all five days of edits are billable under your agreement.</p>
+                <div className="flex flex-wrap gap-6 text-emerald-300 underline mt-5">
+                    <a href="/freelancers">Estimate missed billable income</a>
+                    <a href="/blog/freelance-scope-creep">Quote an extra revision</a>
+                    <a href="/blog/hourly-invoice-example">See an itemized invoice</a>
+                </div>
             </section>
             <Answers />
             <footer className="flex flex-wrap items-center justify-between gap-6">

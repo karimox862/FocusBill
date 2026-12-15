@@ -46,15 +46,20 @@
     tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     tag('js',new Date());
     const params = new URLSearchParams(location.search);
-    const campaigns = new Map([
-      ['pinterest', ['organic_social','billing_guides']],
-      ['linkedin', ['organic_social','billing_guides']],
-      ['producthunt', ['referral','launch']]
-    ]);
+    // Only forward recognized campaign labels. Never send arbitrary query values.
     const source = params.get('utm_source');
-    const match = campaigns.get(source);
-    const campaign = match && match[1] === params.get('utm_campaign')
-      ? {campaign_source:source,campaign_medium:match[0],campaign_name:match[1]} : {};
+    const name = params.get('utm_campaign');
+    const content = params.get('utm_content');
+    const campaign = {};
+    if ((source === 'pinterest' && ['freelance_pricing','billing_guides'].includes(name)) ||
+        (source === 'linkedin' && name === 'billing_guides')) {
+      Object.assign(campaign,{campaign_source:source,campaign_medium:'organic_social',campaign_name:name});
+      if (name === 'freelance_pricing' && /^reel_[1-5]$/.test(content)) campaign.campaign_content = content;
+    } else if (source === 'producthunt' || params.get('ref') === 'producthunt') {
+      Object.assign(campaign,{campaign_source:'producthunt',campaign_medium:'referral',campaign_name:'launch'});
+    } else if (source === 'chatgpt.com' || (source === 'chatgpt' && !params.has('utm_medium'))) {
+      Object.assign(campaign,{campaign_source:'chatgpt.com',campaign_medium:'referral'});
+    }
     tag('config',id,{...campaign,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:7776000,cookie_update:false,page_location:location.origin+location.pathname});
     const script = document.createElement('script');
     script.async = true;
@@ -64,7 +69,14 @@
       const link = e.target.closest('a');
       if (link?.hostname === 'chromewebstore.google.com') tag('event','chrome_store_click',{source_path:location.pathname});
     },true);
+    const measured = new WeakSet();
     document.addEventListener('change',e=>{
+      const calculator = e.target.closest('[data-billing-calculator]');
+      if (calculator && !measured.has(calculator) && calculator.dataset.valid === 'true' &&
+          e.target.matches('input:valid')) {
+        measured.add(calculator);
+        tag('event','calculator_use',{source_path:location.pathname});
+      }
       if (location.pathname === '/freelancers' && e.target.matches('#estimate input:valid')) tag('event','calculator_use',{source_path:location.pathname});
       if (e.target.matches('form input:valid') && location.pathname === '/billable-hours-calculator.html') tag('event','calculator_use');
     },true);

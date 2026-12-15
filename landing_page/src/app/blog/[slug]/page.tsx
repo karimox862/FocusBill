@@ -13,9 +13,20 @@ export const generateStaticParams = () => posts.map(({slug})=>({slug}));
 function find({params}:Props){return posts.find(p=>p.slug===params.slug) ?? notFound()}
 const base = "https://www.focusbill.me";
 const published = "2026-12-14";
+const groups = [
+  ["hourly-invoice-example","deposit-invoice-example","overdue-invoice-email","monthly-retainer-hours"],
+  ["round-billable-time","track-time-multiple-clients","billable-utilization-rate","hourly-invoice-example"],
+  ["freelance-hourly-rate","freelance-day-rate","fixed-price-vs-hourly","project-profit-margin"],
+  ["freelance-scope-creep","freelance-rush-fee","monthly-retainer-hours","fixed-price-vs-hourly"]
+];
+function related(slug:string) {
+  const links = new Set(groups.filter(group=>group.includes(slug)).flat());
+  return posts.filter(post=>post.slug!==slug && links.has(post.slug));
+}
 export function generateMetadata(props:Props){
   const p=find(props), url="/blog/"+p.slug,title=p.title+" | FocusBill", description=p.summary;
-  return {title,description,alternates:{canonical:url},openGraph:{type:"article",publishedTime:published,url,title,description},twitter:{card:"summary",title,description}}
+  const image = p.topic==="Invoicing" ? "/gallery/04-invoice.png" : "/gallery/02-clients.png";
+  return {title,description,alternates:{canonical:url},openGraph:{type:"article",images:[image],publishedTime:published,url,title,description},twitter:{card:"summary_large_image",images:[image],title,description}}
 }
 export default function Post(props:Props){
   const p=find(props),url=base+"/blog/"+p.slug;
@@ -48,7 +59,8 @@ export default function Post(props:Props){
     </article>
     <div className="my-12"><CTA/></div>
     <aside className="space-y-4 border-t border-white/20 pt-6"><h2 className="font-bold text-xl">Related guides</h2>
-      {posts.filter(x=>x!==p).sort((a,b)=>Number(b.topic===p.topic)-Number(a.topic===p.topic)).slice(0,4).map(x=><a key={x.slug} className="block text-emerald-300" href={"/blog/"+x.slug}>{x.title}</a>)}
+      {related(p.slug).map(x=><a key={x.slug} className="block text-emerald-300" href={"/blog/"+x.slug}>{x.title}</a>)}
+      <a className="block text-emerald-300" href="/freelancers">Estimate the cost of untracked client work</a>
       <a className="block text-emerald-300" href="/billable-hours">How to calculate billable hours</a>
     </aside>
   </main>

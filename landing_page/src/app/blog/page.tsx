@@ -3,9 +3,9 @@ import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import {posts} from "./posts";
 
-const title = "Freelance billing blog | FocusBill";
+const title = "Freelance pricing calculators and invoice examples | FocusBill";
 const description = "Try free freelance calculators for day rates, rush fees, project margins, billable hours and scope changes. Get invoice examples and client email templates.";
-export const metadata = { title,description,alternates:{canonical:"/blog"},openGraph:{title,description,url:"/blog",type:"website"} };
+export const metadata = { title,description,alternates:{canonical:"/blog"},openGraph:{title,description,url:"/blog",type:"website",images:["/gallery/04-invoice.png"]} };
 export default function Blog(){
   const url = "https://www.focusbill.me/blog";
   return <main className="max-w-5xl mx-auto px-6 py-32">
@@ -14,6 +14,7 @@ export default function Blog(){
     <a href="/" className="text-emerald-300">← FocusBill</a>
     <h1 className="mt-10 text-4xl md:text-6xl font-bold tracking-tight">Freelance billing blog</h1>
     <p className="text-xl text-blue-100 mt-5 max-w-2xl">{description}</p>
+    <a className="inline-block text-emerald-300 underline mt-5" href="/freelancers">Calculate income lost to untracked work</a>
     <div className="my-12 divide-y divide-white/20 border-y border-white/20">
     {posts.map(p=><a key={p.slug} href={"/blog/"+p.slug} className="grid md:grid-cols-[180px_1fr] gap-4 py-9 group">
       <span className="text-emerald-300 font-semibold">{p.topic}{guides.some(g=>g.slug===p.slug) && <Image unoptimized className="mt-4 w-full" width={1000} height={500} src={"/guides/"+p.slug+".svg"} alt=""/>}</span>

@@ -5,6 +5,7 @@ import CTA from "@/components/CTA";
 export const metadata = {
     title: "How to calculate billable hours | Minutes to decimal hours chart",
     description: "Convert hours and minutes to an invoice total with a decimal hours chart, a worked example at $75/hour and a free calculator.",
+    openGraph: {title:"How to calculate billable hours",url:"/billable-hours",images:["/gallery/04-invoice.png"]},
     alternates: { canonical: "/billable-hours" },
 };
 export default function Guide() {

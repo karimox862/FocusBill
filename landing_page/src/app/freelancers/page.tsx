@@ -5,6 +5,7 @@ import './style.css'
 export const metadata={
  title:'Lost Income Calculator for Freelancers | FocusBill',
  description:'Estimate the value of missed billable minutes. See how to track freelance hours, review unbilled work and create invoices in Chrome.',
+ openGraph:{type:'website',url:'/freelancers',title:'How much billable work goes untracked?',description:'Estimate missed income using your rate, minutes and workdays.',images:['/gallery/03-review.png']},
  alternates:{canonical:'/freelancers'}
 }
 const rows=[
@@ -34,6 +35,11 @@ export default function Page(){
  <section id="tour"><small>INSIDE FOCUSBILL</small><h2>From first minute to final invoice</h2><Tour/></section>
  <section><h2>What changes when you track as you work?</h2>
  <table><thead><tr><th>Task</th><th>Manual tracking</th><th>FocusBill</th></tr></thead><tbody>{rows.map(([task,a,b])=><tr key={task}><th>{task}</th><td>{a}</td><td>{b}</td></tr>)}</tbody></table></section>
+ <section aria-label="Missed income example">
+ <h2>What are 20 missed minutes a day worth?</h2>
+ <p>At $50 an hour over 22 workdays, 440 unrecorded minutes equal 7 hours and 20 minutes. Multiply 440 by $50 and divide by 60 to get <strong>$366.67</strong> before tax. Count only time you can bill under your contract.</p>
+ <p>Check <a href="/blog/round-billable-time">when to round your time</a> or <a href="/blog/track-time-multiple-clients">how to separate client hours</a>.</p>
+ </section>
  <section id="faq"><h2>Frequently asked questions</h2>
  {questions.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}
  <p>Calculator amounts stay in your browser. With your consent, analytics records calculator use and store clicks. <a href="/privacy-policy">Privacy policy</a></p>

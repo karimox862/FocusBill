@@ -14,7 +14,7 @@ export default function Calculator({slug}:{slug:string}){
  const defaults=()=>tool.fields.map(([,value])=>String(value));
  const [values,setValues]=useState(defaults);
  const valid=values.every(v=>v.trim()!==""&&Number.isFinite(+v)&&+v>=0&&+v<=100000000);
- return <section className="rounded-2xl border border-emerald-300/40 bg-slate-900 p-6 space-y-5">
+ return <section data-billing-calculator="" data-valid={valid} className="rounded-2xl border border-emerald-300/40 bg-slate-900 p-6 space-y-5">
   <h2 className="font-bold text-2xl">{tool.title}</h2>
   <p className="text-base text-blue-100">Change the example below. Your numbers stay in this browser.</p>
   <div className="grid sm:grid-cols-2 gap-4">{tool.fields.map(([name],i)=><label className="text-base" key={name}>{name}
