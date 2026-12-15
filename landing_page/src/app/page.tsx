@@ -85,6 +85,7 @@ export default function Home() {
                     {[[ "/invoice-generator","Create a PDF invoice","List services, deduct a deposit and download your invoice."],["/pomodoro-timer","Start a Pomodoro timer","Work for 25 minutes, then take a short break."],["/alternatives","Compare time trackers","See where FocusBill, Toggl, Clockify and other apps fit."]].map(([href,label,copy])=><a key={href} href={href} className="p-6 rounded-2xl bg-blue-950 hover:bg-blue-900"><strong className="text-emerald-300">{label} →</strong><p className="mt-3">{copy}</p></a>)}
                 </div>
             </section>
+    <nav aria-label="Billing by profession" className="flex flex-wrap justify-center gap-6 p-6 text-emerald-300 underline"><a href="/for/designers">Graphic design invoice template</a><a href="/for/developers">Developer time tracking</a><a href="/for/consultants">Consulting invoice template</a></nav>
             <Answers />
             <footer className="flex flex-wrap items-center justify-between gap-6">
                 <CTA />

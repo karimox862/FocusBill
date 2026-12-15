@@ -22,6 +22,7 @@ export default function Blog(){
       <div><h2 className="text-2xl md:text-3xl font-bold group-hover:text-emerald-300">{p.title}</h2>
       <p className="mt-4 text-blue-100 leading-relaxed">{p.summary}</p><span className="block mt-5 text-emerald-300">See the example →</span></div>
     </a>)}</div>
+    <nav aria-label="Billing by profession" className="flex flex-wrap justify-center gap-6 p-6 text-emerald-300 underline"><a href="/for/designers">Graphic design invoice template</a><a href="/for/developers">Developer time tracking</a><a href="/for/consultants">Consulting invoice template</a></nav>
     <a className="underline mr-8 inline-block" href="/billable-hours">Minutes to decimal hours chart</a>
     <a className="underline inline-block" href="/billable-hours-calculator.html">Free billable hours calculator</a>
   </main>
