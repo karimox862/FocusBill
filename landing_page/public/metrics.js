@@ -1,5 +1,21 @@
 (() => {
   const id = 'G-FRJ14N0RSD', key = 'fb-analytics-v1';
+  // Per-browser opt-out for internal testing. Never infer internal users from geography.
+  const testing = 'fb-exclude-internal-v1';
+  try {
+    if (location.hash === '#fb-test-on') localStorage.setItem(testing,'1');
+    if (location.hash === '#fb-test-off') localStorage.removeItem(testing);
+    if (localStorage.getItem(testing) === '1') {
+      window['ga-disable-'+id] = true;
+      const badge = document.createElement('button');
+      badge.textContent = 'Test browser · Analytics off';
+      badge.style.cssText = 'position:fixed;bottom:12px;left:12px;z-index:9999;background:#061638;color:#8effdb;padding:10px;border-radius:10px';
+      badge.title = 'Resume your previous analytics preference';
+      badge.onclick = () => {localStorage.removeItem(testing); location.replace(location.pathname + location.search);};
+      document.body.append(badge);
+      return;
+    }
+  } catch { return; }
   let choice;
   try { choice = localStorage.getItem(key); } catch { return; }
   const panel = document.createElement('aside');
@@ -51,7 +67,9 @@
     const name = params.get('utm_campaign');
     const content = params.get('utm_content');
     const campaign = {};
-    if ((source === 'pinterest' && ['freelance_pricing','billing_guides'].includes(name)) ||
+    const social = ["one_quick_change","dec26_gpt-63-astra-freelance-billing","dec26_year-end-unbilled-work","dec26_invoice-partial-payment","dec26_bill-ai-code-review","dec26_freelance-rate-increase-letter","dec26_retainer-invoice-overage","dec26_freelance-income-plan-2027"];
+    if ((['linkedin','pinterest'].includes(source) && social.includes(name)) ||
+        (source === 'pinterest' && ['freelance_pricing','billing_guides'].includes(name)) ||
         (source === 'linkedin' && name === 'billing_guides')) {
       Object.assign(campaign,{campaign_source:source,campaign_medium:'organic_social',campaign_name:name});
       if (name === 'freelance_pricing' && /^reel_[1-5]$/.test(content)) campaign.campaign_content = content;
@@ -67,7 +85,7 @@
     document.head.append(script);
     document.addEventListener('click', e=>{
       const link = e.target.closest('a');
-      if (link?.hostname === 'chromewebstore.google.com') tag('event','chrome_store_click',{source_path:location.pathname});
+      if (link?.hostname === 'chromewebstore.google.com' && link.pathname.split('/').includes('glplibjdioejcpplfcighonmllnmhall')) tag('event','chrome_store_click',{source_path:location.pathname});
     },true);
     // Only record completed tool actions. Never forward invoice or session values.
     for (const event of ['invoice_pdf_created','focus_round_started','focus_round_completed']) {
