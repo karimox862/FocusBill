@@ -1,3 +1,5 @@
+[**View all seven graphics and download the PNGs**](graphics/README.md)
+
 # FocusBill · December 2026
 
 Scheduled publication starts at 15:00 UTC on each date. Article links go live on release.
