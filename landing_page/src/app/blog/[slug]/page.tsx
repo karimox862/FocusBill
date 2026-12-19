@@ -12,8 +12,11 @@ export const dynamicParams = false;
 export const generateStaticParams = () => posts.map(({slug})=>({slug}));
 function find({params}:Props){return posts.find(p=>p.slug===params.slug) ?? notFound()}
 const base = "https://www.focusbill.me";
-const published = "2026-12-14";
+const releases: Record<string,string[]> = {
+  "gpt-63-astra-freelance-billing": ["2026-12-19","OpenAI’s GPT-6.3 Astra announcement","https://openai.com/index/introducing-gpt-6-3-astra/"],
+};
 const groups = [
+  ["gpt-63-astra-freelance-billing","fixed-price-vs-hourly"],
   ["hourly-invoice-example","deposit-invoice-example","overdue-invoice-email","monthly-retainer-hours"],
   ["round-billable-time","track-time-multiple-clients","billable-utilization-rate","hourly-invoice-example"],
   ["freelance-hourly-rate","freelance-day-rate","fixed-price-vs-hourly","project-profit-margin"],
@@ -25,14 +28,16 @@ function related(slug:string) {
 }
 export function generateMetadata(props:Props){
   const p=find(props), url="/blog/"+p.slug,title=p.title+" | FocusBill", description=p.summary;
-  const image = p.topic==="Invoicing" ? "/gallery/04-invoice.png" : "/gallery/02-clients.png";
+  const published=releases[p.slug]?.[0] ?? "2026-12-14";
+  const image = releases[p.slug] ? "/guides/"+p.slug+".svg" : p.topic==="Invoicing" ? "/gallery/04-invoice.png" : "/gallery/02-clients.png";
   return {title,description,alternates:{canonical:url},openGraph:{type:"article",images:[image],publishedTime:published,url,title,description},twitter:{card:"summary_large_image",images:[image],title,description}}
 }
 export default function Post(props:Props){
   const p=find(props),url=base+"/blog/"+p.slug;
   const author={"@type":"Organization",name:"FocusBill",url:base+"/"};
   const picture=guides.some(g=>g.slug===p.slug) ? "/guides/"+p.slug+".svg" : undefined;
-  const interactive=pricing.some(g=>g.slug===p.slug);
+  const release=releases[p.slug], published=release?.[0] ?? "2026-12-14";
+  const interactive=!!release || pricing.some(g=>g.slug===p.slug);
   const data={"@context":"https://schema.org","@graph":[
     {"@type":"BlogPosting",image:picture ? base+picture : undefined,mainEntityOfPage:url,headline:p.title,description:p.summary,datePublished:published,author,publisher:author,articleBody:[p.summary,p.intro,p.result,...p.sections.flat()].join(" "),articleSection:p.topic,inLanguage:"en"},
     {"@type":"BreadcrumbList",itemListElement:[["FocusBill",base+"/"],["Blog",base+"/blog"],[p.title,url]].map(([name,item],i)=>({"@type":"ListItem",position:i+1,name,item}))}
@@ -42,7 +47,7 @@ export default function Post(props:Props){
     <nav className="text-emerald-300"><a href="/">FocusBill</a> / <a href="/blog">Blog</a> / {p.topic}</nav>
     <article className="mt-8 space-y-6">
       <h1 className="text-4xl md:text-5xl font-bold tracking-tight">{p.title}</h1>
-      <p className="text-sm text-blue-200">By FocusBill · <time dateTime={published}>14 December 2026</time></p>
+      <p className="text-sm text-blue-200">By FocusBill · <time dateTime={published}>{published.slice(-2)} December 2026</time></p>
       <p className="text-xl border-l-4 border-emerald-300 pl-5">{p.summary}</p>
       <p>{p.intro}</p>
       {picture && <Image unoptimized src={picture} width={1000} height={500} alt={p.caption+" — "+p.result} />}
@@ -56,6 +61,7 @@ export default function Post(props:Props){
       </div>
       {interactive ? <Calculator key={p.slug} slug={p.slug}/> : <a className="inline-block text-emerald-300 underline" href="/billable-hours-calculator.html">Try your own numbers in the free calculator</a>}
       {p.sections.map(([question,answer])=><section className="pt-3" key={question}><h2 className="font-bold text-2xl mb-3">{question}</h2><p>{answer}</p></section>)}
+    {release && <p><a className="underline text-emerald-300" href={release[2]}>{release[1]}</a></p>}
     </article>
     <div className="my-12"><CTA/></div>
     <aside className="space-y-4 border-t border-white/20 pt-6"><h2 className="font-bold text-xl">Related guides</h2>

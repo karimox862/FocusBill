@@ -3,6 +3,7 @@ import {useState} from "react";
 const usd=(n:number)=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
 type Tool={title:string, fields:[string,number][], compute:(...values:number[])=>string};
 const tools:Record<string,Tool>={
+ "gpt-63-astra-freelance-billing":{title:"Compare hourly and fixed fees",fields:[["Actual minutes",45],["Hourly rate ($)",80],["Fixed quote ($)",160]],compute:(m,r,f)=>usd(m*r/60)+" hourly · "+usd(f)+" fixed"},
  "freelance-day-rate":{title:"Day rate calculator",fields:[["Hourly target ($)",80],["Hours per day",6],["Direct costs ($)",40]],compute:(r,h,d)=>h>24||!h?"Enter more than 0 and up to 24 hours.":usd(r*h+d)+" per day · "+usd(r*h)+" for labour"},
  "freelance-rush-fee":{title:"Rush fee calculator",fields:[["Urgent work ($)",600],["Premium (%)",25]],compute:(f,p)=>{const extra=Math.round(f*p)/100;return usd(f+extra)+" total · "+usd(extra)+" rush fee"}},
  "project-profit-margin":{title:"Project profit margin calculator",fields:[["Revenue ($)",2000],["Hours worked",20],["Labour cost per hour ($)",60],["Other costs ($)",300]],compute:(f,h,r,c)=>{const net=f-h*r-c;return f?usd(net)+" profit · "+(100*net/f).toFixed(1)+"% margin":"Enter positive revenue to calculate a margin."}},

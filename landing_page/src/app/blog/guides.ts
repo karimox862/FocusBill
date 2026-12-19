@@ -1,5 +1,59 @@
 import {pricing} from "./pricing";
-export const guides = [...pricing,
+export const guides = [
+{
+  "slug": "gpt-63-astra-freelance-billing",
+  "topic": "AI and pricing",
+  "title": "GPT-6.3 Astra cut the work to 45 minutes. What can you bill?",
+  "summary": "Bill $60 for 45 minutes at $80 an hour. If the client agreed to $160 for the finished work, that price can still stand. Check the agreement before invoicing.",
+  "intro": "OpenAI’s GPT-6.3 Astra announcement raises a practical question for freelancers. Suppose a café asks you to update a menu in two languages. You estimate two hours. With permission to use AI, you draft the changes quickly, check every price and deliver in 45 minutes. The owner asks why the bill still says $160. What can you show them?",
+  "caption": "One menu update under two different agreements",
+  "columns": [
+    "Client agreement",
+    "Calculation",
+    "Fee"
+  ],
+  "rows": [
+    [
+      "Hourly estimate",
+      "2 h × $80",
+      "$160"
+    ],
+    [
+      "Actual hourly work",
+      "0.75 h × $80",
+      "$60"
+    ],
+    [
+      "Fixed deliverable",
+      "1 menu",
+      "$160"
+    ]
+  ],
+  "result": "The $100 difference comes from the contract. This example is hypothetical, not an Astra speed test.",
+  "sections": [
+    [
+      "What counts in the 45 minutes?",
+      "Allow 10 minutes to read the brief and prepare the files, 15 to edit the draft and 20 to verify prices, accents and line breaks. These are active tasks within the agreed scope. If you leave the desk while a model runs, separate that wait from your work unless your agreement covers it."
+    ],
+    [
+      "Did the client approve a price or a ceiling?",
+      "“Up to two hours at $80” sets a ceiling. “$160 for a bilingual menu, including one proof” sets a price for a result. Search your accepted proposal for the actual wording. If the thread only says “sounds fine,” confirm what the client understood before sending the invoice."
+    ],
+    [
+      "What should the hourly invoice say?",
+      "“Bilingual menu update, including price verification and print proof, 0.75 hours at $80, $60.” In FocusBill, pick the client and project before you begin. Compare the saved time with the proof you delivered. Keep the original estimate in your notes so it cannot be mistaken for time worked."
+    ],
+    [
+      "What if the client prefers a predictable price?",
+      "Offer a choice for the next update. “I can bill the time at $80 per hour, capped at two hours, or quote $160 for both versions with one proof and same-day delivery. Which works better for you?” Agree before starting. A quick turnaround may be valuable even when the hands-on work is short."
+    ],
+    [
+      "Can I send the menu to an AI service?",
+      "Check the contract, confidentiality terms and approved tools first. A public menu and a confidential launch price list deserve different treatment. If permission is missing, use a manual workflow. FocusBill records the client work independently of the writing tool."
+    ]
+  ]
+},
+...pricing,
   {
     slug:"overdue-invoice-email", topic:"Getting paid", title:"How do you follow up on an overdue invoice?",
     summary:"Send a short reminder with the invoice number, remaining balance, original due date and a copy of the invoice. Ask for a specific payment date.",
