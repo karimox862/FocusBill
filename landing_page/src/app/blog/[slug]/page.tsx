@@ -13,9 +13,11 @@ export const generateStaticParams = () => posts.map(({slug})=>({slug}));
 function find({params}:Props){return posts.find(p=>p.slug===params.slug) ?? notFound()}
 const base = "https://www.focusbill.me";
 const releases: Record<string,string[]> = {
+  "year-end-unbilled-work": ["2026-12-21","QuickBooks year-end checklist","https://quickbooks.intuit.com/learn-support/en-global/help-article/year-end-processes/quickbooks-online-year-end-guide-checklist/L12AH6Ukb_ROW_en"],
   "gpt-63-astra-freelance-billing": ["2026-12-19","OpenAI’s GPT-6.3 Astra announcement","https://openai.com/index/introducing-gpt-6-3-astra/"],
 };
 const groups = [
+  ["year-end-unbilled-work","freelance-scope-creep"],
   ["gpt-63-astra-freelance-billing","fixed-price-vs-hourly"],
   ["hourly-invoice-example","deposit-invoice-example","overdue-invoice-email","monthly-retainer-hours"],
   ["round-billable-time","track-time-multiple-clients","billable-utilization-rate","hourly-invoice-example"],

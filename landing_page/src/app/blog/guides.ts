@@ -1,6 +1,60 @@
 import {pricing} from "./pricing";
 export const guides = [
 {
+  "slug": "year-end-unbilled-work",
+  "topic": "Year-end billing",
+  "title": "Find unbilled December work before clients close for the holidays",
+  "summary": "Match each delivered revision to a time entry and an invoice line. Check the scope before adding a charge, then ask the client when their final payment run closes.",
+  "intro": "A designer opens her sent folder and finds three files labelled “final.” One was a correction she owed the client. One was included in the original price. The third was a new format the client approved by email. Only one belongs on a new invoice. A search for missing minutes alone would have overstated the bill.",
+  "caption": "December revision check at $80 per hour",
+  "columns": [
+    "Delivered item",
+    "Evidence",
+    "Extra fee"
+  ],
+  "rows": [
+    [
+      "Typo correction",
+      "Own error",
+      "$0"
+    ],
+    [
+      "Second proof",
+      "Included",
+      "$0"
+    ],
+    [
+      "Extra poster size",
+      "Approved 30 min",
+      "$40"
+    ]
+  ],
+  "result": "The right adjustment is $40. Keep the other two entries for project costing.",
+  "sections": [
+    [
+      "Where should I look first?",
+      "Open your sent mail, file history and calendar for the period since your last invoice. Search for “also”, “one more size” and “quick call”. Write down a delivery date and file name for each request. File timestamps help locate work but rarely prove how long it took."
+    ],
+    [
+      "How do I prevent a duplicate charge?",
+      "In FocusBill, review the project’s time logs beside the most recent invoice. A line called “December artwork” might already include the poster. Check its supporting detail before adding another line. If two sessions overlap, reconcile them against your notes."
+    ],
+    [
+      "What belongs in the worksheet?",
+      "Copy this row for every candidate. “Date / request / approval link / delivered file / actual minutes / invoice reference / decision.” For the poster, enter “17 Dec / A3 export / email 16 Dec / poster-A3.pdf / 30 / none / invoice $40.” Leave uncertain amounts pending."
+    ],
+    [
+      "What if I missed the timer?",
+      "Use a contemporaneous record such as a documented call duration if the agreement allows it. When a reliable duration is unavailable, explain the gap and ask for approval of a fixed amount. Never turn the interval between two emails into a timesheet."
+    ],
+    [
+      "What do I send before the office closes?",
+      "“Hi Jo, I have one approved A3 adaptation to invoice for $40. Is there a purchase order or submission cutoff for your final December payment run? I can send the file and approval together.” If the cutoff has passed, confirm the next run and keep the agreed invoice terms."
+    ]
+  ]
+},
+
+{
   "slug": "gpt-63-astra-freelance-billing",
   "topic": "AI and pricing",
   "title": "GPT-6.3 Astra cut the work to 45 minutes. What can you bill?",
