@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://www.focusbill.me/sitemap.xml
+Sitemap: https://www.focusbill.me/pulse/sitemap.xml

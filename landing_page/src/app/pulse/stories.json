@@ -1,0 +1,32 @@
+[
+ {
+  "slug":"winter-solstice-2026-seattle-daylight",
+  "title":"Winter solstice 2026: Why Seattle’s mornings still get darker",
+  "category":"Science",
+  "date":"2026-12-21",
+  "alt":"A low winter sun over layered blue ridges and an evergreen forest",
+  "summary":"Seattle gains three minutes of daylight in the week after the winter solstice. Sunrise still gets two minutes later. Here’s where the extra light goes.",
+  "sections":[
+   ["When is the shortest day of 2026?","The December solstice falls on Monday, December 21 at 20:50 UTC, or 12:50 p.m. in Seattle and 3:50 p.m. in New York. In the Northern Hemisphere, it marks the shortest stretch of daylight of the year. The moment is the same worldwide, but the hours of light depend on where you live.","For Seattle, the US Naval Observatory puts sunrise at 7:55 a.m. and sunset at 4:20 p.m. That leaves about eight hours and 25 minutes between them. Someone starting work at nine and finishing at five gets less than two hours of that light outside the workday."],
+   ["How can sunrise get later on a longer day?","Think of daylight as a meeting on a calendar. Move the whole meeting a few minutes later, then stretch it slightly. Both ends can move later even as the meeting gets longer. The same thing happens as the time the sun crosses the local meridian shifts against the clock.","In Seattle, that crossing moves from 12:08 p.m. on December 21 to 12:11 p.m. on December 28. By then the sun rises at 7:57 a.m. and sets at 4:25 p.m. Five minutes gained at the end, less two lost at the start, leaves three extra minutes. The times are rounded to the nearest minute."],
+   ["What changes for a 4 p.m. walk?","A 20-minute walk starting at four finishes at sunset on December 21. A week later it finishes five minutes before sunset. Move the start to 3:40 and the same walk ends with 20 minutes to spare even on the shortest day.","If you share a calendar across time zones, schedule the walk in Seattle local time and keep a backup slot around lunch. For a photographer or a field crew, subtract setup and pack-up from the daylight window too."],
+   ["Does it go dark at sunset?","There is still twilight. On December 21, evening civil twilight ends around 4:56 p.m. in central Seattle. Clouds, buildings and hills can reduce usable light earlier. Treat the astronomical times as a planning reference and check local conditions before heading out."]
+  ],
+  "sources":[["US Naval Observatory, 2026 seasons in UTC","https://aa.usno.navy.mil/api/seasons?year=2026"],["Seattle sun times, December 21","https://aa.usno.navy.mil/api/rstt/oneday?date=2026-12-21&coords=47.61,-122.33&tz=-8"],["Seattle sun times, December 28","https://aa.usno.navy.mil/api/rstt/oneday?date=2026-12-28&coords=47.61,-122.33&tz=-8"]]
+ },
+ {
+  "slug":"seattle-weather-seatac-flight-check",
+  "title":"Seattle weather and Sea-Tac flights: Three checks before you leave",
+  "category":"Travel",
+  "date":"2026-12-21",
+  "alt":"A plane descending over the Seattle skyline and Puget Sound in rain",
+  "summary":"A Seattle weather alert can affect your drive even when your flight is on time. Check the airport, the route and your airline before changing plans.",
+  "sections":[
+   ["Is my flight out of Seattle delayed?","Look up the flight number and departure date on SEA Airport’s flight status board. Match the destination and departure time, especially if the same route runs several times a day. Then open your reservation with the operating airline for instructions specific to your ticket.","A weather headline alone cannot tell you whether your flight will leave. This guide links to live sources so you can check your trip at the time you travel. It does not report a current closure or cancellation."],
+   ["Which forecast should I use?","Open the National Weather Service Seattle office and check the forecast for SeaTac as well as your starting point. Read the affected area and start and end times on any alert. Compare them with the hours you expect to be on the road, including the return drive for anyone dropping you off.","Then check the Washington State Department of Transportation real-time map along your route. Look for closures and incidents, and check the timestamp on a nearby camera. A clear image from one interchange tells you very little about a bridge ten miles away."],
+   ["How early should I leave if the drive gets longer?","Start with the time you need to reach the terminal, based on your airline’s instructions, checked bags and any accessibility arrangements. Work backwards from that time. Keep parking and the shuttle separate from the driving estimate.","Suppose you need to be inside by 2 p.m. The drive takes 55 minutes, parking and the shuttle take 20, and you want a 25-minute cushion. That’s 100 minutes in total, so leave at 12:20 p.m. If the drive rises to 85 minutes, move departure up to 11:50 a.m. These are example times. Follow local safety instructions if travel becomes unsafe."],
+   ["What if the board shows a delay?","Check the airline’s bag drop and check-in deadlines before you move your departure from home. A later estimated takeoff can change again. If the airport board and reservation disagree, ask the operating carrier what time to arrive and keep the reply.","For a client meeting after landing, send a decision time instead of guessing a new arrival. Try “I’m checking the airline update at noon Pacific. If the connection looks tight then, I’ll send a video link for our 4 p.m. meeting.”"]
+  ],
+  "sources":[["SEA Airport flight status","https://www.portseattle.org/sea-tac/flight-status"],["National Weather Service, Seattle and Tacoma","https://www.weather.gov/sew/"],["WSDOT real-time travel map","https://wsdot.com/travel/real-time/map/"]]
+ }
+]
