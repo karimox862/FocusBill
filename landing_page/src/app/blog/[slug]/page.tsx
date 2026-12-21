@@ -13,10 +13,32 @@ export const generateStaticParams = () => posts.map(({slug})=>({slug}));
 function find({params}:Props){return posts.find(p=>p.slug===params.slug) ?? notFound()}
 const base = "https://www.focusbill.me";
 const releases: Record<string,string[]> = {
+  "christmas-timesheet-reminder": ["2026-12-21","Review your December time entries","/blog/year-end-unbilled-work"],
+  "time-clock-calculator-lunch-break": ["2026-12-21","Microsoft Support — Add or subtract time in Excel","https://support.microsoft.com/en-us/office/add-or-subtract-time-16aa6697-6d6e-49c1-8e2c-3398a7cad6ad"],
+  "biweekly-timesheet-calculator": ["2026-12-21","Microsoft Support — SUMIFS function","https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"],
+  "time-subtraction-calculator": ["2026-12-21","Microsoft Support — Add or subtract time in Excel","https://support.microsoft.com/en-us/office/add-or-subtract-time-16aa6697-6d6e-49c1-8e2c-3398a7cad6ad"],
+  "uk-invoice-generator-checklist": ["2026-12-21","GOV.UK — What invoices must include","https://www.gov.uk/invoicing-and-taking-payment-from-customers/invoices-what-they-must-include"],
+  "freelance-contract-template": ["2026-12-21","NYC Department of Consumer and Worker Protection — Freelance worker rights","https://www.nyc.gov/site/dca/workers/workersrights/freelancer-workers.page"],
+  "freelance-writer-per-word-rate": ["2026-12-21","Compare hourly and fixed pricing","/blog/fixed-price-vs-hourly"],
+  "freelance-makeup-artist-quote": ["2026-12-21","Create an itemised invoice","/invoice-generator"],
+  "what-does-freelance-mean": ["2026-12-21","IRS — Independent contractor defined","https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-defined"],
+  "graphic-design-file-handoff": ["2026-12-21","Explore the designer calculator","/for/designers"],
+
   "year-end-unbilled-work": ["2026-12-21","QuickBooks year-end checklist","https://quickbooks.intuit.com/learn-support/en-global/help-article/year-end-processes/quickbooks-online-year-end-guide-checklist/L12AH6Ukb_ROW_en"],
   "gpt-63-astra-freelance-billing": ["2026-12-19","OpenAI’s GPT-6.3 Astra announcement","https://openai.com/index/introducing-gpt-6-3-astra/"],
 };
 const groups = [
+  ["christmas-timesheet-reminder","year-end-unbilled-work","time-clock-calculator-lunch-break"],
+  ["time-clock-calculator-lunch-break","round-billable-time","christmas-timesheet-reminder"],
+  ["biweekly-timesheet-calculator","track-time-multiple-clients","time-subtraction-calculator"],
+  ["time-subtraction-calculator","round-billable-time","biweekly-timesheet-calculator"],
+  ["uk-invoice-generator-checklist","hourly-invoice-example","freelance-contract-template"],
+  ["freelance-contract-template","freelance-scope-creep","uk-invoice-generator-checklist"],
+  ["freelance-writer-per-word-rate","freelance-hourly-rate","freelance-makeup-artist-quote"],
+  ["freelance-makeup-artist-quote","deposit-invoice-example","freelance-writer-per-word-rate"],
+  ["what-does-freelance-mean","fixed-price-vs-hourly","graphic-design-file-handoff"],
+  ["graphic-design-file-handoff","freelance-scope-creep","what-does-freelance-mean"],
+
   ["year-end-unbilled-work","freelance-scope-creep"],
   ["gpt-63-astra-freelance-billing","fixed-price-vs-hourly"],
   ["hourly-invoice-example","deposit-invoice-example","overdue-invoice-email","monthly-retainer-hours"],

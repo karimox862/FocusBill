@@ -3,6 +3,17 @@ import {useState} from "react";
 const usd=(n:number)=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
 type Tool={title:string, fields:[string,number][], compute:(...values:number[])=>string};
 const tools:Record<string,Tool>={
+ "christmas-timesheet-reminder":{title:"Plan a review window",fields:[["Logs to review",6],["Minutes per log",10]],compute:(a,b)=>a*b+" minutes to reserve"},
+ "time-clock-calculator-lunch-break":{title:"Subtract breaks and admin",fields:[["Elapsed minutes",510],["Break minutes",45],["Other unpaid minutes",15],["Hourly rate ($)",64]],compute:(a,b,c,d)=>b+c>a?"Check deductions":((a-b-c)/60).toFixed(3)+" hours · "+usd((a-b-c)*d/60)},
+ "biweekly-timesheet-calculator":{title:"Calculate two weeks at one rate",fields:[["Week one hours",12.5],["Week two hours",15.75],["Hours already billed",2],["Hourly rate ($)",72]],compute:(a,b,c,d)=>c>a+b?"Check billed hours":usd((a+b-c)*d)+" to invoice"},
+ "time-subtraction-calculator":{title:"Subtract an overnight break",fields:[["Minutes to midnight",80],["Minutes after midnight",75],["Break minutes",20],["Hourly rate ($)",96]],compute:(a,b,c,d)=>c>a+b?"Check break length":(a+b-c)+" minutes · "+usd((a+b-c)*d/60)},
+ "uk-invoice-generator-checklist":{title:"Check a service subtotal before VAT",fields:[["Hours",4],["Hourly rate (£)",55],["Fixed extras (£)",40]],compute:(a,b,c)=>"£"+(a*b+c).toFixed(2)+" before VAT"},
+ "freelance-contract-template":{title:"Check the revised budget",fields:[["Approved hours",10],["Hours used",8],["New estimate (hours)",3],["Hourly rate ($)",85]],compute:(a,b,c,d)=>usd(Math.max(0,b+c-a)*d)+" extra approval needed"},
+ "freelance-writer-per-word-rate":{title:"Compare a writing assignment",fields:[["Paid words",1200],["Dollars per word",0.25],["Total hours",8]],compute:(a,b,c)=>c?usd(a*b)+" · "+usd(a*b/c)+" per hour":"Enter working hours"},
+ "freelance-makeup-artist-quote":{title:"Check the event balance",fields:[["Trial ($)",90],["Event services total ($)",330],["Travel ($)",60],["Already paid ($)",120]],compute:(a,b,c,d)=>d>a+b+c?"Check excess payment":usd(a+b+c-d)+" remaining"},
+ "what-does-freelance-mean":{title:"Estimate earnings before costs",fields:[["Paid hours",8],["Hourly rate ($)",40],["Unpaid hours",2]],compute:(a,b,c)=>a+c?usd(a*b)+" gross · "+usd(a*b/(a+c))+" per working hour":"Enter working hours"},
+ "graphic-design-file-handoff":{title:"Price two adaptations",fields:[["Vertical layout minutes",40],["Banner minutes",20],["Hourly rate ($)",90]],compute:(a,b,c)=>usd((a+b)*c/60)+" for both layouts"},
+
  "year-end-unbilled-work":{title:"Check an approved revision",fields:[["Extra minutes approved and worked",30],["Minutes already invoiced",0],["Hourly rate ($)",80]],compute:(m,b,r)=>b>m?"Check previously invoiced minutes":usd((m-b)*r/60)+" remaining"},
  "gpt-63-astra-freelance-billing":{title:"Compare hourly and fixed fees",fields:[["Actual minutes",45],["Hourly rate ($)",80],["Fixed quote ($)",160]],compute:(m,r,f)=>usd(m*r/60)+" hourly · "+usd(f)+" fixed"},
  "freelance-day-rate":{title:"Day rate calculator",fields:[["Hourly target ($)",80],["Hours per day",6],["Direct costs ($)",40]],compute:(r,h,d)=>h>24||!h?"Enter more than 0 and up to 24 hours.":usd(r*h+d)+" per day · "+usd(r*h)+" for labour"},

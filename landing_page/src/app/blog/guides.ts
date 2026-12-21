@@ -1,5 +1,7 @@
 import {pricing} from "./pricing";
+import {trendGuides} from "./trendGuides";
 export const guides = [
+...trendGuides,
 {
   "slug": "year-end-unbilled-work",
   "topic": "Year-end billing",
