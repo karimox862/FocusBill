@@ -1,5 +1,75 @@
 [
  {
+  "slug": "social-security-forecast-2032-2034",
+  "title": "Social Security forecasts explained. Why 2032, 2033 and 2034 all appear",
+  "category": "Business",
+  "date": "2026-12-22",
+  "alt": "Three labeled forecast cards compare retirement and survivors reserves in 2032 with combined estimates in 2033 and 2034",
+  "summary": "Penn Wharton projects August 2033 for combined reserves. The trustees give two other dates. Check the fund and the forecast before comparing headlines.",
+  "sections": [
+   [
+    "Does Social Security run out of money in 2033?",
+    "August 2033 is Penn Wharton’s December estimate for when two Social Security funds would exhaust their combined reserves. Payroll tax income can still come in after reserves reach zero. The date alone cannot tell you the size of an individual check.",
+    "Think of a household with $600 in savings, $900 coming in each month and $1,000 in monthly bills. The $100 gap uses up the savings in six months. In month seven the household still has $900 coming in. This simple example illustrates the difference between reserves and income, without predicting anyone’s benefits."
+   ],
+   [
+    "Which forecast should I compare with August 2033?",
+    "For a comparison across forecasters, use the combined figure in the 2026 trustees report. It puts reserve depletion in the third quarter of 2034. That calculation treats retirement and survivors insurance and disability insurance as one pool. The trustees explain that actually combining the funds would require a change in law.",
+    "The fourth quarter of 2032 refers to retirement and survivors insurance alone under the trustees’ intermediate assumptions. At depletion, they project continuing income sufficient for 78% of scheduled benefits for that fund. The combined projection gives 83% at its own depletion date. Neither percentage is an instruction to reduce your personal estimate by a fixed amount."
+   ],
+   [
+    "Where does the 18-month change come from?",
+    "Compare Penn Wharton with itself. Its June estimate for combined reserves was February 2035. Step back 12 months to February 2034 and another six to August 2033. That is the 18-month revision. Comparing August 2033 with the trustees’ third quarter of 2034 answers a different question.",
+    "Penn Wharton cites slower wage growth and lower net immigration among the reasons for lower projected payroll tax revenue. When you save a forecast, write down the publisher, release month and funds included alongside the date. That gives you a way to check the next headline against the right starting point."
+   ]
+  ],
+  "sources": [
+   [
+    "Penn Wharton Budget Model, Social Security Outlook, December 10, 2026",
+    "https://budgetmodel.wharton.upenn.edu/p/2026-12-10-social-security-outlook-december-2026"
+   ],
+   [
+    "Social Security Administration, 2026 trustees summary, June 2026",
+    "https://www.ssa.gov/oact/TRSUM/"
+   ]
+  ]
+ },
+ {
+  "slug": "xbox-outage-sign-in-checks",
+  "title": "Is Xbox down? Three checks before you reset anything",
+  "category": "Technology",
+  "date": "2026-12-22",
+  "alt": "A controller connected to three diagnostic lights for Xbox service, home network and game",
+  "summary": "Check Xbox Status first, then separate a sign-in problem from a home connection or a single game. Here is what each test can tell you.",
+  "sections": [
+   [
+    "Where can I check if Xbox is down right now?",
+    "Open the Xbox Status page linked below. Look for the specific action that failed, such as signing in, joining multiplayer or opening the store. Expand any matching alert and read the update time. A headline from this morning cannot tell you whether the same service is still affected tonight.",
+    "If the alert describes your exact problem, save the error code and wait for an update before changing settings. A factory reset cannot repair a remote service. If there is no matching alert, you still need another clue before blaming your console."
+   ],
+   [
+    "Is the problem on my home network?",
+    "On a phone connected to the same Wi-Fi, turn off mobile data briefly and load two unrelated websites. Restore mobile data after the test. If neither site loads on Wi-Fi but both load on mobile data, check your internet provider’s service notices. A phone that quietly switches to cellular can make a broken home connection look fine.",
+    "Now use the console network test in Xbox network settings. A successful test tells you the console could connect at that moment. It does not tell you that a particular game can authenticate your account."
+   ],
+   [
+    "What if I can sign in but one game still fails?",
+    "Suppose you sign in at 7:10, join a match in another game at 7:13 and get the same error in the first title at 7:15. You have narrowed the problem to a much smaller question. Check that publisher’s service notices and the game’s update requirements before reinstalling anything.",
+    "Send support a short record with your time zone, platform, exact error and the test that worked. For example, “7:15 pm Eastern, Xbox Series S. Sign-in and a second multiplayer game work. This title fails when I join a lobby.” Add the code privately and leave out passwords and verification codes."
+   ]
+  ],
+  "sources": [
+   [
+    "Xbox Support, live service status (checked December 22, 2026)",
+    "https://support.xbox.com/en-US/xbox-live-status"
+   ],
+   [
+    "Xbox Support, network connection troubleshooting",
+    "https://support.xbox.com/en-US/help/hardware-network/connect-network/xbox-one-network-connection"
+   ]
+  ]
+ },
+ {
   "slug":"winter-solstice-2026-seattle-daylight",
   "title":"Winter solstice 2026: Why Seattle’s mornings still get darker",
   "category":"Science",
