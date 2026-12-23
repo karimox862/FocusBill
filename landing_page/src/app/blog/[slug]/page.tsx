@@ -13,6 +13,7 @@ export const generateStaticParams = () => posts.map(({slug})=>({slug}));
 function find({params}:Props){return posts.find(p=>p.slug===params.slug) ?? notFound()}
 const base = "https://www.focusbill.me";
 const releases: Record<string,string[]> = {
+  "invoice-partial-payment": ["2026-12-23","Stripe’s guide to partial payments","https://docs.stripe.com/invoicing/partial-payments"],
   "christmas-timesheet-reminder": ["2026-12-21","Review your December time entries","/blog/year-end-unbilled-work"],
   "time-clock-calculator-lunch-break": ["2026-12-21","Microsoft Support — Add or subtract time in Excel","https://support.microsoft.com/en-us/office/add-or-subtract-time-16aa6697-6d6e-49c1-8e2c-3398a7cad6ad"],
   "biweekly-timesheet-calculator": ["2026-12-21","Microsoft Support — SUMIFS function","https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b"],
@@ -28,6 +29,7 @@ const releases: Record<string,string[]> = {
   "gpt-63-astra-freelance-billing": ["2026-12-19","OpenAI’s GPT-6.3 Astra announcement","https://openai.com/index/introducing-gpt-6-3-astra/"],
 };
 const groups = [
+  ["invoice-partial-payment","deposit-invoice-example"],
   ["christmas-timesheet-reminder","year-end-unbilled-work","time-clock-calculator-lunch-break"],
   ["time-clock-calculator-lunch-break","round-billable-time","christmas-timesheet-reminder"],
   ["biweekly-timesheet-calculator","track-time-multiple-clients","time-subtraction-calculator"],

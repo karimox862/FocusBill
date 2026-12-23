@@ -1,6 +1,60 @@
 import {pricing} from "./pricing";
 import {trendGuides} from "./trendGuides";
 export const guides = [
+{
+  "slug": "invoice-partial-payment",
+  "topic": "Getting paid",
+  "title": "How to show a partial payment on an invoice without billing twice",
+  "summary": "Keep the original invoice number, show the amount received and its date, then state the remaining balance. A $450 payment against $1,200 leaves $750 due.",
+  "intro": "Imagine your client forwards a bank receipt and asks for “a new invoice for the rest.” Before creating a second sale, ask whether accounts payable needs an updated balance, a payment receipt or a separate milestone invoice. Those documents solve different problems.",
+  "caption": "Example account statement for invoice FB-214",
+  "columns": [
+    "Date",
+    "Entry",
+    "Balance"
+  ],
+  "rows": [
+    [
+      "4 Dec",
+      "Invoice $1,200",
+      "$1,200"
+    ],
+    [
+      "18 Dec",
+      "Paid $450",
+      "$750"
+    ],
+    [
+      "23 Dec",
+      "Payment request",
+      "$750"
+    ]
+  ],
+  "result": "The reminder changes nothing in the ledger. Only the payment reduces the balance.",
+  "sections": [
+    [
+      "What should the client receive?",
+      "Send a statement tied to FB-214. Include the business and customer names, currency, original total, cleared receipts, credits, outstanding amount and agreed due date. If your invoicing system locks issued records, preserve the original and attach a separate statement. Follow local rules for formal adjustments."
+    ],
+    [
+      "Can I copy a payment acknowledgment?",
+      "“Hi Sam, thank you for the $450 received on 18 December against FB-214. The remaining balance is $750, due on 4 January under our agreement. Please use FB-214 as the payment reference. I’ve attached the updated statement.” Replace the date with the actual terms."
+    ],
+    [
+      "What if the transfer covers two invoices?",
+      "Ask for a breakdown. If the client allocates $300 to FB-214 and $150 elsewhere, FB-214 still has $900 outstanding. Record both allocations against the same bank reference so the full $450 can be traced without counting it twice."
+    ],
+    [
+      "Is a deposit the same thing?",
+      "A deposit agreed before delivery may have its own document and tax treatment. Here the full invoice already exists. Check whether the original total already reflects a deposit before subtracting anything. An installment schedule can also specify several due dates."
+    ],
+    [
+      "How do I close the record?",
+      "Use FocusBill’s invoice list to find the original work and reference. Keep a record of each cleared receipt in your bookkeeping system. Mark the invoice paid only once the full balance is settled. If a payment is reversed, reconcile the bank record before chasing the client."
+    ]
+  ]
+},
+
 ...trendGuides,
 {
   "slug": "year-end-unbilled-work",

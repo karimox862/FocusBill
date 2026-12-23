@@ -3,6 +3,7 @@ import {useState} from "react";
 const usd=(n:number)=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
 type Tool={title:string, fields:[string,number][], compute:(...values:number[])=>string};
 const tools:Record<string,Tool>={
+ "invoice-partial-payment":{title:"Calculate the balance",fields:[["Invoice total ($)",1200],["Payments allocated ($)",450],["Credits ($)",0]],compute:(t,p,c)=>t<p+c?"Check overpayment or credit":usd(t-p-c)+" due"},
  "christmas-timesheet-reminder":{title:"Plan a review window",fields:[["Logs to review",6],["Minutes per log",10]],compute:(a,b)=>a*b+" minutes to reserve"},
  "time-clock-calculator-lunch-break":{title:"Subtract breaks and admin",fields:[["Elapsed minutes",510],["Break minutes",45],["Other unpaid minutes",15],["Hourly rate ($)",64]],compute:(a,b,c,d)=>b+c>a?"Check deductions":((a-b-c)/60).toFixed(3)+" hours · "+usd((a-b-c)*d/60)},
  "biweekly-timesheet-calculator":{title:"Calculate two weeks at one rate",fields:[["Week one hours",12.5],["Week two hours",15.75],["Hours already billed",2],["Hourly rate ($)",72]],compute:(a,b,c,d)=>c>a+b?"Check billed hours":usd((a+b-c)*d)+" to invoice"},
