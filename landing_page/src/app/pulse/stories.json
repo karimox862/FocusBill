@@ -1,5 +1,42 @@
 [
  {
+  "slug": "yen-to-usd-invoice-fees",
+  "title": "Yen to USD: Which payment quote leaves you more after fees?",
+  "category": "Business",
+  "date": "2026-12-23",
+  "alt": "Two example payouts for a 161,670 yen invoice. A five-dollar fee leaves $995, while a zero-fee quote at 162 yen per dollar leaves $997.96.",
+  "summary": "Divide the yen amount by the number of yen per dollar, then subtract dollar fees. A ¥161,670 invoice shows when a better rate loses to a lower fee.",
+  "sections": [
+   [
+    "How do I convert a yen invoice to dollars?",
+    "If the quote says how many yen buy one US dollar, divide the yen you will convert by that number. Then subtract any fees deducted in dollars. For example, ¥161,670 divided by 161.67 yen per dollar gives $1,000 before fees.",
+    "The Federal Reserve’s December 21, 2026 H.10 release lists 161.67 yen per US dollar for December 18. We use that historical figure to make the math easy to check. For a transfer today, use the actual quote from your provider. If it shows dollars per yen instead, multiply the yen amount by that rate."
+   ],
+   [
+    "Can a worse rate still give me more money?",
+    "Imagine a designer collecting ¥161,670 for a packaging project. Two services offer the following hypothetical terms for the same transfer, with no other deductions.",
+    "Quote A converts at 161.67 yen per dollar and deducts $5. The designer receives $1,000 minus $5, or $995. Quote B converts at 162 yen per dollar with no separate fee. The designer receives ¥161,670 divided by 162, or $997.96 rounded to cents.",
+    "Quote B pays $2.96 more. The rate alone favors A because each dollar costs fewer yen there. But that advantage is worth only about $2.04 on this invoice. The $5 fee more than uses it up."
+   ],
+   [
+    "Would the same quote win on a larger invoice?",
+    "Try three times the work at the same rates and the same flat fee. On ¥485,010, A leaves $2,995 and B leaves $2,993.89. Now A wins by $1.11. A flat charge stays the same while the difference from the exchange rate grows with the invoice.",
+    "The two payouts meet at ¥396,826.36 before rounding to whole yen. You can reproduce that crossover by dividing the $5 fee difference by the difference in dollars received per yen, or 5 ÷ (1 ÷ 161.67 − 1 ÷ 162). Recalculate if either quote changes."
+   ],
+   [
+    "What should I check before accepting a transfer?",
+    "Ask both services for the final dollar amount reaching the same account for the same yen total. Compare quotes at the same time and note when they expire. If a fee comes out in yen, subtract it before dividing. If the displayed payout already includes the fee, do not subtract it again.",
+    "Keep the client’s invoice amount, yen received, conversion rate, fees and final dollar deposit together. If the client paid the full agreed yen amount, a smaller dollar deposit alone does not establish that the client underpaid. Check the payment record and the fee agreement first."
+   ]
+  ],
+  "sources": [
+   [
+    "Federal Reserve H.10, December 21, 2026, Japan row for December 18",
+    "https://www.federalreserve.gov/releases/h10/20261221/"
+   ]
+  ]
+ },
+ {
   "slug": "december-full-moon-2026-us-times",
   "title": "December 2026 Cold Moon: Is it December 23 or 24 in the US?",
   "date": "2026-12-23",
