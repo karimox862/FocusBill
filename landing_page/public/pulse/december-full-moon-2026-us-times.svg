@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#101d46"/><stop offset=".6" stop-color="#5763a4"/><stop offset="1" stop-color="#f4b092"/></linearGradient><pattern id="lights" width="34" height="39" patternUnits="userSpaceOnUse"><rect width="34" height="39" fill="#152447"/><rect x="9" y="7" width="11" height="17" fill="#ffd798" opacity=".54"/></pattern></defs>
+<rect width="1200" height="675" fill="url(#sky)"/>
+<circle cx="962" cy="246" r="208" fill="#fff" opacity=".06"/><circle cx="962" cy="246" r="177" fill="#fff1cf"/>
+<g fill="#e2d3b8" opacity=".55"><circle cx="893" cy="176" r="52"/><circle cx="948" cy="148" r="29"/><circle cx="1040" cy="220" r="43"/><circle cx="1003" cy="263" r="22"/><circle cx="863" cy="302" r="34"/></g>
+<path fill="#273668" d="M0 530H170V411H256V510H550V427H708V363H782V455H830V332H865V294H880V332H915V432H1060V306H1150V341H1200V675H0Z"/>
+<path fill="url(#lights)" d="M0 490H124V540H458V475H770V526H944V426H985V380H1000V426H1048V530H1103V395H1200V675H0Z"/>
+<g font-family="DejaVu Sans" font-weight="bold" fill="white"><text x="64" y="92" font-size="26" fill="#b8fff0">PULSE   /   23 DEC 2026</text><text x="60" y="194" font-size="73">The Cold Moon</text>
+<rect x="60" y="255" width="702" height="308" rx="26" fill="#101d40"/>
+<g font-size="24" fill="#a8f1e2"><text x="95" y="320">LOCAL TIME</text><text x="358" y="320">MOONRISE</text><text x="552" y="320">FULL PHASE</text></g>
+<path stroke="#526585" d="M92 350H730M92 446H730"/>
+<g font-size="32"><text x="95" y="413">New York</text><text x="358" y="413">3:58 pm</text><text x="552" y="413">8:28 pm</text><text x="95" y="508">Los Angeles</text><text x="358" y="508">4:29 pm</text><text x="552" y="508">5:28 pm</text></g></g></svg>

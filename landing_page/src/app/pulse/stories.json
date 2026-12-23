@@ -1,5 +1,49 @@
 [
  {
+  "slug": "december-full-moon-2026-us-times",
+  "title": "December 2026 Cold Moon: Is it December 23 or 24 in the US?",
+  "date": "2026-12-23",
+  "category": "Science",
+  "alt": "A pale Moon above city rooftops with December 23 moonrise and full phase times for New York and Los Angeles",
+  "summary": "The December full Moon falls on Wednesday evening in the US. For a skyline photo, check moonrise first. In New York the two times are 4 hours and 30 minutes apart.",
+  "sections": [
+   [
+    "When is the full Moon in the United States?",
+    "The Moon reaches its full phase on Wednesday, December 23, 2026 at 8:28 p.m. Eastern, 7:28 p.m. Central, 6:28 p.m. Mountain and 5:28 p.m. Pacific in the contiguous US. For a photo of the Moon rising behind buildings, plan around the earlier local moonrise.",
+    "The US Naval Observatory lists December 24 at 01:28 Universal Time. Subtract five hours for New York and you cross midnight into the previous evening. A calendar set to London and a phone set to New York can show different dates for the same moment."
+   ],
+   [
+    "How early should I get there for a skyline photo?",
+    "In New York City the Moon rises at about 3:58 p.m. and the Sun sets at 4:33 p.m. That gives you 35 minutes between those events. If you need 15 minutes to set up, aim to arrive by 3:43 p.m. Waiting for 8:28 p.m. puts you four and a half hours past moonrise.",
+    "In Los Angeles the Moon rises at about 4:29 p.m. and sunset follows at 4:49 p.m. The same 15-minute setup puts your arrival at 4:14 p.m. Here the full phase follows moonrise by just 59 minutes. Both schedules use local time and assume a clear horizon."
+   ],
+   [
+    "Why can’t I just shift the New York schedule by three hours?",
+    "The full phase happens at one instant worldwide. Moonrise depends on where you stand. Shifting New York’s 3:58 p.m. by three hours would put a Los Angeles photographer on site at 12:58 p.m., three hours and 31 minutes before the local rise.",
+    "For another city, open the Observatory’s one-day calculator below. Enter December 23, your location and local time zone. Read the Rise entry under Moon, then compare it with Set under Sun. Buildings or hills can hide the Moon after the listed rise, so check the sightline from your chosen spot.",
+    "If you are booking a photographer, put the meeting time, city and intended shot in the invitation. For example, “Meet at 4:14 p.m. Pacific in Los Angeles for the 4:29 p.m. moonrise.” That tells everyone which event the shoot depends on."
+   ]
+  ],
+  "sources": [
+   [
+    "US Naval Observatory, 2026 lunar phases",
+    "https://aa.usno.navy.mil/api/moon/phases/year?year=2026"
+   ],
+   [
+    "New York City, December 23, 2026",
+    "https://aa.usno.navy.mil/api/rstt/oneday?date=2026-12-23&coords=40.71,-74.01&tz=-5"
+   ],
+   [
+    "Los Angeles, December 23, 2026",
+    "https://aa.usno.navy.mil/api/rstt/oneday?date=2026-12-23&coords=34.05,-118.24&tz=-8"
+   ],
+   [
+    "US Naval Observatory, local Sun and Moon calculator",
+    "https://aa.usno.navy.mil/data/RS_OneDay"
+   ]
+  ]
+ },
+ {
   "slug": "social-security-forecast-2032-2034",
   "title": "Social Security forecasts explained. Why 2032, 2033 and 2034 all appear",
   "category": "Business",
