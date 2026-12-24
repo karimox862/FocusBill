@@ -16,3 +16,4 @@
  .sitebar .brand{font-size:18px;gap:6px}
 }
 @media print{.sitebar,.sitefoot{display:none}}
+.sitebar .brand img{display:block;height:auto}@media(max-width:720px){.sitebar .brand img{width:128px}}
