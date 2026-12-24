@@ -1,3 +1,4 @@
+import Navbar from "@/components/Navbar"
 import Script from "next/script";
 import type { Metadata } from "next";
 import "./globals.css";
@@ -11,5 +12,6 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-    return <html lang="en"><body className="antialiased">{children}<Script src="/metrics.js" strategy="afterInteractive" /></body></html>;
+    return <html lang="en"><head><link rel="stylesheet" href="/sitebar.css"/></head><body className="antialiased"><Navbar/>{children}
+    <footer className="sitefoot"><a href="/">FocusBill home</a><a href="/#how-it-works">How it works</a><a href="/#solution">Features</a><a href="/tools">Tools</a><a href="/pulse">Pulse</a><a href="/blog">Blog</a><a href="/pulse/feed.xml">RSS</a><a href="/support">Support</a><a href="/privacy-policy">Privacy</a></footer><Script src="/metrics.js" strategy="afterInteractive" /></body></html>;
 }

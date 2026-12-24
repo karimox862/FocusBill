@@ -1,4 +1,4 @@
-import Navbar from "@/components/Navbar";
+
 import Link from "next/link";
 
 export const metadata = {
@@ -8,9 +8,9 @@ export const metadata = {
 };
 
 export default function PrivacyPolicy() {
-    return <main className="max-w-3xl mx-auto px-6 py-32 text-lg leading-relaxed space-y-6">
-        <Navbar />
-        <Link href="/" className="text-emerald-300">← FocusBill</Link>
+    return <main className="max-w-3xl mx-auto px-6 py-12 text-lg leading-relaxed space-y-6">
+
+        <Link href="/" className="text-[#001391]">← FocusBill</Link>
         <h1 className="text-5xl font-bold">Privacy policy</h1>
         <p>Updated 14 December 2026. This policy covers the FocusBill Chrome extension and www.focusbill.me.</p>
         <h2 className="font-bold text-2xl">Using FocusBill on your device</h2>

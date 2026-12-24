@@ -5,8 +5,8 @@
 @tailwind utilities;
 
 :root {
-    --background: #00091F;
-    --foreground: #F0FFFB;
+    --background: #ffffff;
+    --foreground: #0a0d24;
     --accent: #001A6E;
     --accent-bright: #2B59E0;
     --accent-light: #7BA4FF;
@@ -35,7 +35,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-    background: #00091F;
+    background: #ffffff;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -296,3 +296,28 @@ body {
 .count-up {
     font-variant-numeric: tabular-nums;
 }
+body {color-scheme:light}
+.sitefoot{display:flex;flex-wrap:wrap;gap:18px 26px;width:min(1160px,90%);margin:auto;padding:30px 0 90px;border-top:1px solid #dde1ed;color:#47516b;font-size:14px}
+.sitefoot a:first-child{font-weight:700;color:#001391;margin-right:auto}
+.sitefoot a:hover,.discover a:hover{text-decoration:underline;text-underline-offset:4px}
+.home-title{font-size:clamp(40px,5.1vw,66px);line-height:1.05;font-weight:750;letter-spacing:-.056em}
+.home-tag{display:inline-flex;align-items:center;gap:9px;font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:650;margin-bottom:20px;color:#52596d;border:1px solid #dde1ed;border-radius:99px;padding:7px 14px}
+.home-tag:before{content:"";width:8px;height:8px;border-radius:50%;background:#00bc93}
+.discover{display:grid;grid-template-columns:1fr 1.15fr 1.15fr;margin-bottom:52px;padding:34px 0;border-block:1px solid #dde1ed}
+.discover>div+div{padding-left:32px;border-left:1px solid #dde1ed}
+.discover>div:not(:last-child){padding-right:32px}
+.discover h2{font-size:26px;letter-spacing:-.05em;font-weight:700;margin-bottom:16px}
+.discover a{display:block;color:#001391;padding:4px 0}
+.discover .feature-link{color:#0a0d24;font-size:21px;letter-spacing:-.035em;font-weight:650;line-height:1.25}
+.discover p{color:#52596d;line-height:1.6;margin-top:12px}
+.btn-primary{background:#001391;color:white}
+.btn-primary:hover{background:#152cb9}
+.btn-primary:before{display:none}
+main :is(h1,h2,h3){letter-spacing:-.04em}
+main{overflow-wrap:break-word}
+@media(max-width:850px){
+ .discover{display:block;padding:0}
+ .discover>div,.discover>div+div,.discover>div:not(:last-child){padding:22px 0;border-left:none}
+ .discover>div+div{border-top:1px solid #dde1ed}
+}
+@media print{.sitefoot{display:none}}

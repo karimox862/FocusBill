@@ -1,8 +1,8 @@
-.fbtools{max-width:1040px;margin:auto;padding:0 5% 145px;box-sizing:content-box;--mint:#62f2d3;color:#f4f8ff}
+.fbtools{max-width:1040px;margin:auto;padding:0 5% 145px;box-sizing:content-box;--mint:#001391;color:#0a0d24}
 .fbtools nav,.fbtools footer,.fbtools .actions{display:flex;align-items:center;flex-wrap:wrap;gap:18px}
-.fbtools nav,.fbtools footer{padding:24px 0;border-bottom:1px solid #ffffff30;font-size:14px}
+.fbtools nav,.fbtools footer{padding:24px 0;border-bottom:1px solid #dde1ed;font-size:14px}
 .fbtools a{color:var(--mint);text-decoration:underline;text-underline-offset:4px}
-.fbtools nav a{text-decoration:none;color:white}
+.fbtools nav a{text-decoration:none;color:#001391}
 .fbtools .logotype{font-weight:900;font-size:23px;letter-spacing:-1px;margin-right:auto}
 .fbtools span,.fbtools small{color:var(--mint)}
 .fbtools small{font-weight:700;letter-spacing:.14em;font-size:12px}
@@ -11,12 +11,12 @@
 .fbtools h1{font-size:clamp(36px,5vw,60px);margin:14px 0}
 .fbtools h2{font-size:clamp(24px,3vw,32px);margin:25px 0 14px}
 .fbtools h3{font-size:20px;margin:23px 0 8px}
-.fbtools p{color:#c5d4ec;font-size:17px;line-height:1.65;max-width:760px;margin-bottom:14px}
+.fbtools p{color:#47516b;font-size:17px;line-height:1.65;max-width:760px;margin-bottom:14px}
 .fbtools section{margin:38px 0}
-.fbtools aside,.fbtools .panel{padding:clamp(16px,4vw,36px);border-radius:22px;background:linear-gradient(115deg,#092461,#112f83);margin:24px 0}
+.fbtools aside,.fbtools .panel{padding:clamp(16px,4vw,36px);border-radius:22px;background:linear-gradient(115deg,#eef3ff,#f1fbfa);margin:24px 0}
 .fbtools aside h2,.fbtools .panel h2{margin-top:0}
-.fbtools button,.fbtools .primary{padding:12px 18px;border-radius:10px;font-size:15px;font-weight:700;background:#244490;color:white;text-decoration:none;display:inline-block}
-.fbtools .primary,.fbtools button[aria-pressed=true]{background:var(--mint);color:#051946;margin-right:8px}
+.fbtools button,.fbtools .primary{padding:12px 18px;border-radius:10px;font-size:15px;font-weight:700;background:#001391;color:white;text-decoration:none;display:inline-block}
+.fbtools .primary,.fbtools button[aria-pressed=true]{background:var(--mint);color:white;margin-right:8px}
 .fbtools button:hover,.fbtools a:hover{filter:brightness(1.15);text-decoration:underline}
 .fbtools .sheet{background:#f4f8ff;padding:clamp(14px,3vw,34px);border-radius:20px;color:#152852}
 .fbtools .sheet p,.fbtools .sheet span{color:#344970;font-size:14px}
@@ -25,20 +25,23 @@
 .fbtools .line{grid-template-columns:3fr 1fr 1fr auto;align-items:end}
 .fbtools label{display:block;font-weight:600;font-size:14px}
 .fbtools :is(input,textarea,select){background:white;color:#071940;border:1px solid #c9d6ed;font-size:16px;font-weight:400;border-radius:8px;padding:10px;width:100%;margin-top:6px}
-.fbtools .sheet .primary{background:#1345ca;color:white}
+.fbtools .sheet .primary{background:#001391;color:white}
 .fbtools .sheet button:not(.primary){background:#e0eaff;color:#113483}
 .fbtools .totals{border-block:1px solid #cfdbed;padding:16px 0;margin:16px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .fbtools .totals strong{font-size:22px}
 .fbtools .clock{text-align:center}
 .fbtools .clock .actions{justify-content:center;margin:15px 0;gap:8px}
 .fbtools .dial{margin:28px auto;border-radius:50%;width:min(300px,72vw);aspect-ratio:1;padding:10px}
-.fbtools .dial div{background:#071942;border-radius:50%;height:100%;display:grid;place-content:center}
+.fbtools .dial div{background:#fff;border-radius:50%;height:100%;display:grid;place-content:center}
 .fbtools .dial strong{font-size:clamp(46px,8vw,76px);font-variant-numeric:tabular-nums;letter-spacing:-.06em}
-.fbtools td,.fbtools th{padding:16px 8px;text-align:left;border-bottom:1px solid #fff3;vertical-align:top}
+.fbtools td,.fbtools th{padding:16px 8px;text-align:left;border-bottom:1px solid #dde1ed;vertical-align:top}
 .fbtools table{width:100%;table-layout:fixed;overflow-wrap:anywhere}
-.fbtools .card{display:block;border:1px solid #ffffff30;padding:20px;border-radius:14px;margin:12px 0}
-.fbtools .card:hover{background:#0b2156}
+.fbtools .card{display:block;border:1px solid #dde1ed;padding:20px;border-radius:14px;margin:12px 0}
+.fbtools .card:hover{background:#f1f5ff}
 .fbtools .card p{margin:10px 0 0}
 .fbtools .paper{display:none}
 @media(max-width:650px){.fbtools .line{grid-template-columns:1fr 1fr auto;gap:7px}.fbtools .line label:first-child{grid-column:1/-1}.fbtools .pair{gap:8px}.fbtools input[type=date]{min-width:0;font-size:14px;padding:7px 1px}.fbtools :is(td,th){font-size:13px;padding:12px 5px}.fbtools nav{gap:10px;font-size:13px}.fbtools .logotype{font-size:19px}.fbtools .actions{gap:8px}}
 @media print{body:has(.paper){background:white}body:has(.paper)>:not(.fbtools),.fbtools:has(.paper)>:not(.paper){display:none!important}.fbtools .paper{display:block;color:black;white-space:pre-wrap;overflow-wrap:anywhere}.fbtools .paper h2{font-size:28px}.fbtools .paper tr{break-inside:avoid}.fbtools .paper td,.fbtools .paper th{border-bottom:1px solid #aaa}.fbtools{padding:0}}
+.fbtools button[aria-pressed=false]{background:#fff;color:#001391;box-shadow:inset 0 0 0 1px #cad3ee}
+.fbtools .card{text-decoration:none}
+.fbtools .card:hover h2{text-decoration:underline}

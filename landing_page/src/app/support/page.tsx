@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
+
 
 export const metadata = {
     title: "FocusBill support | Time tracking, invoices and sync",
@@ -8,9 +8,9 @@ export const metadata = {
 };
 
 export default function Support() {
-    return <main className="max-w-3xl mx-auto px-6 py-32 space-y-6 text-lg leading-relaxed">
-        <Navbar />
-        <Link className="text-emerald-300" href="/">← FocusBill</Link>
+    return <main className="max-w-3xl mx-auto px-6 py-12 space-y-6 text-lg leading-relaxed">
+
+        <Link className="text-[#001391]" href="/">← FocusBill</Link>
         <h1 className="text-5xl font-bold">FocusBill support</h1>
         <p>For help, email <a className="underline" href="mailto:aslkarim6@gmail.com">aslkarim6@gmail.com</a> with your Chrome version, extension version and the steps you took. Leave out passwords, client details and invoices.</p>
         <h2 className="text-2xl font-bold">How do I save a backup?</h2>

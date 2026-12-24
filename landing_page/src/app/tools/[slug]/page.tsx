@@ -24,5 +24,5 @@ export default function Page({params:{slug}}:Props){
  <h2>{t.question}</h2><p>{t.answer}</p><p>{t.limit}</p>
  {slug==='overtime-calculator'&&<p>See the <a href="https://www.dol.gov/agencies/whd/overtime">US Department of Labor overtime guidance</a> for federal coverage and <a href="https://www.law.cornell.edu/cfr/text/29/778.104">29 CFR § 778.104</a> for the rule on averaging weeks.</p>}
  <a href={t.link}>{t.action} →</a></div>
- <h2 className="!mt-16">Related calculators</h2><div className="tiles">{keys.filter(k=>k!==slug).map(k=><a key={k} href={'/tools/'+k}><small>{catalog[k].topic}</small>{catalog[k].name} ↗</a>)}</div></>
+ <h2 className="!mt-16">Related calculators</h2><div className="tiles">{keys.filter(k=>k!==slug).map(k=><a key={k} href={'/tools/'+k}><small>{catalog[k].topic}</small>{catalog[k].name} →</a>)}</div></>
 }

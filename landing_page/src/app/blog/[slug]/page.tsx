@@ -3,7 +3,7 @@ import {pricing} from "../pricing";
 import {guides} from "../guides";
 import Image from "next/image";
 import {notFound} from "next/navigation";
-import Navbar from "@/components/Navbar";
+
 import CTA from "@/components/CTA";
 import {posts} from "../posts";
 
@@ -68,34 +68,34 @@ export default function Post(props:Props){
     {"@type":"BlogPosting",image:picture ? base+picture : undefined,mainEntityOfPage:url,headline:p.title,description:p.summary,datePublished:published,author,publisher:author,articleBody:[p.summary,p.intro,p.result,...p.sections.flat()].join(" "),articleSection:p.topic,inLanguage:"en"},
     {"@type":"BreadcrumbList",itemListElement:[["FocusBill",base+"/"],["Blog",base+"/blog"],[p.title,url]].map(([name,item],i)=>({"@type":"ListItem",position:i+1,name,item}))}
   ]};
-  return <main className="max-w-3xl mx-auto px-5 py-32 text-lg leading-relaxed">
-    <Navbar/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(data)}}/>
-    <nav className="text-emerald-300"><a href="/">FocusBill</a> / <a href="/blog">Blog</a> / {p.topic}</nav>
+  return <main className="max-w-3xl mx-auto px-5 py-12 text-lg leading-relaxed">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(data)}}/>
+    <nav className="text-[#001391]"><a href="/">FocusBill</a> / <a href="/blog">Blog</a> / {p.topic}</nav>
     <article className="mt-8 space-y-6">
       <h1 className="text-4xl md:text-5xl font-bold tracking-tight">{p.title}</h1>
-      <p className="text-sm text-blue-200">By FocusBill · <time dateTime={published}>{published.slice(-2)} December 2026</time></p>
+      <p className="text-sm text-slate-600">By FocusBill · <time dateTime={published}>{published.slice(-2)} December 2026</time></p>
       <p className="text-xl border-l-4 border-emerald-300 pl-5">{p.summary}</p>
       {p.slug==="time-clock-calculator-lunch-break" && <Calculator slug={p.slug}/>}
       <p>{p.intro}</p>
       {picture && <Image unoptimized src={picture} width={1000} height={500} alt={p.caption+" — "+p.result} />}
-      <div className="bg-blue-950/70 border border-blue-300/20 rounded-2xl p-4 md:p-7">
+      <div className="bg-slate-50 border border-blue-300/20 rounded-2xl p-4 md:p-7">
         <table className="w-full text-sm md:text-base text-left">
           <caption className="font-semibold text-left pb-5">{p.caption}</caption>
-          <thead className="text-emerald-300"><tr>{p.columns.map(c=><th scope="col" key={c} className="p-1 last:text-right">{c}</th>)}</tr></thead>
-          <tbody>{p.rows.map(([label,a,b])=><tr className="border-b border-white/15" key={label}><th scope="row" className="font-normal py-4 px-1">{label}</th><td className="px-1">{a}</td><td className="text-right px-1">{b}</td></tr>)}</tbody>
+          <thead className="text-[#001391]"><tr>{p.columns.map(c=><th scope="col" key={c} className="p-1 last:text-right">{c}</th>)}</tr></thead>
+          <tbody>{p.rows.map(([label,a,b])=><tr className="border-b border-slate-200" key={label}><th scope="row" className="font-normal py-4 px-1">{label}</th><td className="px-1">{a}</td><td className="text-right px-1">{b}</td></tr>)}</tbody>
         </table>
-        <p className="mt-5 font-semibold text-emerald-300">{p.result}</p>
+        <p className="mt-5 font-semibold text-[#001391]">{p.result}</p>
       </div>
-      {p.slug==="time-clock-calculator-lunch-break" ? null : interactive ? <Calculator key={p.slug} slug={p.slug}/> : <a className="inline-block text-emerald-300 underline" href="/billable-hours-calculator.html">Try your own numbers in the free calculator</a>}
+      {p.slug==="time-clock-calculator-lunch-break" ? null : interactive ? <Calculator key={p.slug} slug={p.slug}/> : <a className="inline-block text-[#001391] underline" href="/billable-hours-calculator.html">Try your own numbers in the free calculator</a>}
       {p.sections.map(([question,answer])=><section className="pt-3" key={question}><h2 className="font-bold text-2xl mb-3">{question}</h2><p>{answer}</p></section>)}
-    {release && <p><a className="underline text-emerald-300" href={release[2]}>{release[1]}</a></p>}
+    {release && <p><a className="underline text-[#001391]" href={release[2]}>{release[1]}</a></p>}
     </article>
     <div className="my-12"><CTA/></div>
-    <aside className="space-y-4 border-t border-white/20 pt-6"><h2 className="font-bold text-xl">Related guides</h2>
-      {related(p.slug).map(x=><a key={x.slug} className="block text-emerald-300" href={"/blog/"+x.slug}>{x.title}</a>)}
-      <a className="block text-emerald-300" href="/invoice-generator">Create an itemized PDF invoice</a>
-      <a className="block text-emerald-300" href="/freelancers">Estimate the cost of untracked client work</a>
-      <a className="block text-emerald-300" href="/billable-hours">How to calculate billable hours</a>
+    <aside className="space-y-4 border-t border-slate-200 pt-6"><h2 className="font-bold text-xl">Related guides</h2>
+      {related(p.slug).map(x=><a key={x.slug} className="block text-[#001391]" href={"/blog/"+x.slug}>{x.title}</a>)}
+      <a className="block text-[#001391]" href="/invoice-generator">Create an itemized PDF invoice</a>
+      <a className="block text-[#001391]" href="/freelancers">Estimate the cost of untracked client work</a>
+      <a className="block text-[#001391]" href="/billable-hours">How to calculate billable hours</a>
     </aside>
   </main>
 }

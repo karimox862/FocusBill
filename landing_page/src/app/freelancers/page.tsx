@@ -24,7 +24,7 @@ function Install(){
 }
 export default function Page(){
  return <main className="freelance">
- <header><nav><a href="/" className="word">Focus<span>Bill</span></a><a href="#tour">Product tour</a><a href="#faq">FAQ</a><Install/></nav></header>
+ <header><nav><a href="#tour">Product tour</a><a href="#faq">FAQ</a></nav></header>
  <section className="hero">
  <div><small>TIME TRACKING FOR FREELANCERS</small>
  <h1>Get those<br/><span>billable hours</span><br/>back.</h1>
