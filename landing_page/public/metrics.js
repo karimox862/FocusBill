@@ -20,12 +20,12 @@
   try { choice = localStorage.getItem(key); } catch { return; }
   const panel = document.createElement('aside');
   panel.setAttribute('aria-label', 'Website analytics');
-  panel.style.cssText = 'position:fixed;bottom:12px;left:12px;z-index:9999;max-width:min(390px,94vw);box-sizing:border-box;background:#081938;color:white;border:1px solid #446084;border-radius:16px;font:15px/1.45 system-ui;box-shadow:0 6px 28px #0003';
+  panel.style.cssText = 'position:fixed;bottom:12px;left:12px;z-index:9999;max-width:min(390px,94vw);box-sizing:border-box;background:white;color:#0a0d24;border:1px solid #dde1ed;border-radius:16px;font:15px/1.45 system-ui;box-shadow:0 6px 28px #0003';
   document.body.append(panel);
   function button(label, action, small=false) {
     const b = document.createElement('button');
     b.type = 'button';
-    b.style.cssText = 'cursor:pointer;border:0;border-radius:12px;background:#112c51;color:#8effdb;width:auto;margin:3px;font:bold '+(small?12:15)+'px system-ui;padding:'+(small?'6px':'12px 18px');
+    b.style.cssText = 'cursor:pointer;border:0;border-radius:12px;background:#eef3ff;color:#001391;width:auto;margin:3px;font:bold '+(small?12:15)+'px system-ui;padding:'+(small?'6px':'12px 18px');
     b.textContent = label;
     b.onclick = action;
     panel.append(b);
@@ -52,7 +52,7 @@
   }
   function openPanel() {
     panel.style.padding = '16px';
-    panel.innerHTML = 'Allow Google Analytics cookies to measure visits, tool use and Chrome Store clicks? We keep your amounts private. <a style="color:#8effdb;text-decoration:underline" href="/privacy-policy">Privacy policy</a><br>';
+    panel.innerHTML = 'Allow Google Analytics cookies to measure visits, tool use and Chrome Store clicks? We keep your amounts private. <a style="color:#001391;text-decoration:underline" href="/privacy-policy">Privacy policy</a><br>';
     button('Decline',()=>change('no'));
     button('Allow',()=>change('yes'));
   }

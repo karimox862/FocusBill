@@ -27,8 +27,8 @@ export default function Answers() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}} />
         <h2 className="text-3xl font-bold">Freelance time tracking questions</h2>
         {questions.map(([q,a])=><div key={q} className="my-6">
-            <h3 className="font-semibold text-xl mb-2">{q}</h3><p className="text-slate-300">{a}</p>
+            <h3 className="font-semibold text-xl mb-2">{q}</h3><p className="text-slate-600">{a}</p>
         </div>)}
-        <Link className="underline text-emerald-300" href="/billable-hours">See the billable hours conversion chart and invoice examples</Link>
+        <Link className="underline text-[#001391]" href="/billable-hours">See the billable hours conversion chart and invoice examples</Link>
     </section>;
 }

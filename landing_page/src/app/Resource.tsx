@@ -13,7 +13,7 @@ export default function Resource({path,title,intro,children,questions=[],tool=fa
  ]}
  return <main className="fbtools">
  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
- <nav><a className="logotype" href="/">Focus<span>Bill</span></a><a href="/invoice-generator">Invoice</a><a href="/pomodoro-timer">Timer</a><a href="/alternatives">Compare</a></nav>
+ <nav aria-label="More resources"><a href="/invoice-generator">Invoice</a><a href="/pomodoro-timer">Timer</a><a href="/alternatives">Compare</a></nav>
  <header><small>{tool?'FREE FREELANCE TOOLS':'FREELANCER’S GUIDE'}</small><h1>{title}</h1><p>{intro}</p></header>
  {children}
  <aside><h2>Track client work in Chrome</h2><p>Pick a client, block distracting sites during a session and review unbilled time before creating a PDF invoice. Local tracking works without an account.</p>

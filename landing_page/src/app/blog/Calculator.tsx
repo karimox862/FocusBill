@@ -31,13 +31,13 @@ function Fields({slug}:{slug:string}){
  const defaults=()=>tool.fields.map(([,value])=>String(value));
  const [values,setValues]=useState(defaults);
  const valid=values.every(v=>v.trim()!==""&&Number.isFinite(+v)&&+v>=0&&+v<=100000000);
- return <section data-billing-calculator="" data-valid={valid} className="rounded-2xl border border-emerald-300/40 bg-slate-900 p-6 space-y-5">
+ return <section data-billing-calculator="" data-valid={valid} className="rounded-2xl border border-emerald-300/40 bg-slate-50 p-6 space-y-5">
   <h2 className="font-bold text-2xl">{tool.title}</h2>
-  <p className="text-base text-blue-100">Change the example below. Your numbers stay in this browser.</p>
+  <p className="text-base text-slate-600">Change the example below. Your numbers stay in this browser.</p>
   <div className="grid sm:grid-cols-2 gap-4">{tool.fields.map(([name],i)=><label className="text-base" key={name}>{name}
-    <input type="number" min="0" step="any" inputMode="decimal" value={values[i]} className="mt-2 block w-full rounded-lg bg-white text-slate-900 px-3 py-2" onChange={e=>setValues(values.map((v,j)=>i===j?e.target.value:v))}/>
+    <input type="number" min="0" step="any" inputMode="decimal" value={values[i]} className="mt-2 block w-full rounded-lg border border-slate-300 bg-white text-slate-900 px-3 py-2" onChange={e=>setValues(values.map((v,j)=>i===j?e.target.value:v))}/>
   </label>)}</div>
-  <output className="block font-semibold text-emerald-300 break-words" aria-live="polite">{valid?tool.compute(...values.map(Number)):"Fill in every field with a non-negative number up to 100 million."}</output>
+  <output className="block font-semibold text-[#001391] break-words" aria-live="polite">{valid?tool.compute(...values.map(Number)):"Fill in every field with a non-negative number up to 100 million."}</output>
   <button className="text-sm underline" onClick={()=>setValues(defaults())}>Reset example</button>
  </section>
 }

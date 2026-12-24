@@ -1,46 +1,45 @@
-.freelance{background:radial-gradient(ellipse 70% 800px at 82% 290px,#153698,transparent),#030e29;color:white;--mint:#59f2ce}
+.freelance{background:white;color:#0a0d24;--mint:#001391}
 .freelance :is(nav,section){width:min(1120px,90%);margin:auto}
 .freelance nav,.between,.freelance .install{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .freelance nav{height:86px;gap:32px;font-size:15px}
-.freelance section{padding:72px 0;border-top:1px solid #ffffff24}
+.freelance section{padding:72px 0;border-top:1px solid #dde1ed}
 .freelance .word{margin-right:auto;font-weight:900;font-size:26px;letter-spacing:-1px}
 .freelance :is(span,small,td:last-child,th:last-child,figcaption a,p a){color:var(--mint)}
 .freelance small{font-weight:700;letter-spacing:.14em;font-size:12px}
 .freelance .hero{display:grid;grid-template-columns:1.12fr 1fr;gap:6%;align-items:center}
 .freelance h1{font-size:clamp(46px,5.7vw,80px);line-height:1.02;letter-spacing:-.063em;font-weight:800;margin:24px 0}
-.freelance p{max-width:490px;color:#c2cee4;line-height:1.65;font-size:18px;margin:20px 0 32px}
-.freelance .install{background:var(--mint);color:#031536;width:fit-content;padding:17px 26px;border-radius:12px;font-weight:750}
-.freelance .install:hover{background:white}
+.freelance p{max-width:490px;color:#47516b;line-height:1.65;font-size:18px;margin:20px 0 32px}
+.freelance .install{background:var(--mint);color:white;width:fit-content;padding:17px 26px;border-radius:12px;font-weight:750}
+.freelance .install:hover{background:#152cb9}
 .freelance nav .install{padding:10px 16px}
-.freelance aside{margin-top:14px;color:#adbfda;font-size:13px}
+.freelance aside{margin-top:14px;color:#47516b;font-size:13px}
 .freelance h2{font-weight:750;letter-spacing:-.04em;font-size:clamp(30px,4vw,46px);line-height:1.15;margin:14px 0 36px}
-#estimate{background:#fff;border-radius:26px;padding:clamp(18px,3vw,36px);color:#0a1840;box-shadow:0 26px 76px #0004}
+#estimate{background:#fff;border-radius:26px;padding:clamp(18px,3vw,36px);color:#0a1840;box-shadow:0 26px 76px #11207214}
 #estimate h2{font-size:clamp(20px,2vw,25px);margin:0}
 #estimate button{color:#1643b6;font-weight:600;font-size:14px}
 #estimate label{font-size:15px;font-weight:600;margin:18px 0 6px}
 #estimate input[type=number]{background:#f3f6ff;border:1px solid #cedaf3;border-radius:8px;text-align:right;padding:6px;width:100px;font-size:16px}
 #estimate input[type=range]{width:100%;cursor:pointer;accent-color:#204ee0}
-#estimate output{display:block;background:#061e5b;padding:20px 24px;margin-top:14px;border-radius:16px;color:#e6edff;font-size:14px}
+#estimate output{display:block;background:#eef3ff;padding:20px 24px;margin-top:14px;border-radius:16px;color:#142143;font-size:14px}
 #estimate strong{display:block;font-size:clamp(26px,4vw,49px);letter-spacing:-.05em;color:var(--mint);overflow-wrap:anywhere}
 #estimate aside{color:#52627c;text-align:center}
 .freelance .slides{display:grid;grid-template-columns:1fr 2.55fr;gap:24px}
-.freelance .slides button{display:block;width:100%;text-align:left;border-bottom:1px solid #ffffff25;padding:20px 10px;font-weight:600}
+.freelance .slides button{display:block;width:100%;text-align:left;border-bottom:1px solid #dde1ed;padding:20px 10px;font-weight:600}
 .freelance .slides button[aria-pressed=true]{color:var(--mint);border-color:currentColor}
-.freelance .slides img{border-radius:15px;border:1px solid #ffffff30}
+.freelance .slides img{border-radius:15px;border:1px solid #dde1ed}
 @media(prefers-reduced-motion:no-preference){.freelance .slides img{animation:fbShow .55s ease-out}}
 @keyframes fbShow{from{opacity:.35;transform:translateY(10px) scale(.98)}}
-.freelance figcaption{margin-top:14px;color:#c2cee4}
+.freelance figcaption{margin-top:14px;color:#47516b}
 .freelance table{width:100%;text-align:left}
-.freelance :is(th,td,details){padding:21px 12px;border-bottom:1px solid #ffffff30}
-.freelance td{width:38%;color:#c2cee4}
+.freelance :is(th,td,details){padding:21px 12px;border-bottom:1px solid #dde1ed}
+.freelance td{width:38%;color:#47516b}
 .freelance td:last-child{background:#53f9ce0a}
 .freelance summary{cursor:pointer;font-weight:600}
 .freelance #faq{max-width:820px;padding-bottom:150px}
 .freelance #faq p{max-width:100%;font-size:16px}
 @media(max-width:800px){
 .freelance .hero,.freelance .slides{grid-template-columns:1fr;gap:30px}
-.freelance nav{gap:4px;height:70px}
-.freelance nav a[href^="#"]{display:none}
+.freelance nav{gap:24px;height:48px}
 .freelance section{padding:40px 0}
 .freelance .word{font-size:21px}
 .freelance nav .install{font-size:13px;padding:9px}

@@ -6,7 +6,7 @@ const minutes = (time:string) => {
   const [h,m] = time.split(":").map(Number);
   return 60*h+m;
 };
-const input = "block mt-1 w-full min-w-0 rounded-lg bg-white text-slate-900 p-3";
+const input = "block mt-1 w-full min-w-0 rounded-lg border border-slate-300 bg-white text-slate-900 p-3";
 
 export default function Shift(){
   const [s,set] = useState(example);
@@ -26,7 +26,7 @@ export default function Shift(){
       location.assign("/invoice-generator#shift");
     } catch {warn("Browser storage is unavailable. Enter the result manually in the invoice generator.")}
   }
-  return <section data-billing-calculator="" data-valid={!issue} className="rounded-2xl bg-slate-900 text-white p-6 space-y-5">
+  return <section data-billing-calculator="" data-valid={!issue} className="rounded-2xl bg-slate-50 p-6 space-y-5">
     <h2 className="font-bold text-2xl">Calculate your billable shift</h2>
     <div className="grid sm:grid-cols-2 gap-4">
       {(["start","end","lunch","admin","rate"] as const).map((key,i)=>
@@ -35,14 +35,14 @@ export default function Shift(){
           value={s[key]} onChange={e=>set({...s,[key]:e.target.value})}/></label>)}
       <label className="flex items-center gap-2 text-base"><input type="checkbox" checked={s.next} onChange={e=>set({...s,next:e.target.checked})}/>Clock out next day</label>
     </div>
-    <output aria-live="polite" className="block bg-slate-800 rounded-xl p-4">
+    <output aria-live="polite" className="block bg-blue-50 rounded-xl p-4">
       {issue || <><span className="block text-sm">{elapsed} − {s.lunch} − {s.admin} = {billable} billable minutes</span>
-      <strong className="block text-emerald-300 text-3xl my-2">${(total/100).toFixed(2)}</strong>
+      <strong className="block text-[#001391] text-3xl my-2">${(total/100).toFixed(2)}</strong>
       {Math.floor(billable/60)}h {billable%60}m · {(billable/60).toFixed(4)} decimal hours</>}
     </output>
     <p className="text-sm">We calculate from exact minutes before tax. Times use the same clock without daylight saving adjustments.</p>
     <div className="flex flex-wrap gap-4">
-      <button className="bg-emerald-300 text-slate-950 font-bold px-4 py-3 rounded-lg disabled:opacity-50" disabled={!!issue||total<=0} onClick={invoice}>Create PDF invoice</button>
+      <button className="bg-[#001391] text-white font-bold px-4 py-3 rounded-lg disabled:opacity-50" disabled={!!issue||total<=0} onClick={invoice}>Create PDF invoice</button>
       <button className="underline" onClick={()=>{set(example);warn("")}}>Reset example</button>
     </div>
     {error && <p role="alert">{error}</p>}
