@@ -75,6 +75,7 @@ export default function Post(props:Props){
       <h1 className="text-4xl md:text-5xl font-bold tracking-tight">{p.title}</h1>
       <p className="text-sm text-blue-200">By FocusBill · <time dateTime={published}>{published.slice(-2)} December 2026</time></p>
       <p className="text-xl border-l-4 border-emerald-300 pl-5">{p.summary}</p>
+      {p.slug==="time-clock-calculator-lunch-break" && <Calculator slug={p.slug}/>}
       <p>{p.intro}</p>
       {picture && <Image unoptimized src={picture} width={1000} height={500} alt={p.caption+" — "+p.result} />}
       <div className="bg-blue-950/70 border border-blue-300/20 rounded-2xl p-4 md:p-7">
@@ -85,7 +86,7 @@ export default function Post(props:Props){
         </table>
         <p className="mt-5 font-semibold text-emerald-300">{p.result}</p>
       </div>
-      {interactive ? <Calculator key={p.slug} slug={p.slug}/> : <a className="inline-block text-emerald-300 underline" href="/billable-hours-calculator.html">Try your own numbers in the free calculator</a>}
+      {p.slug==="time-clock-calculator-lunch-break" ? null : interactive ? <Calculator key={p.slug} slug={p.slug}/> : <a className="inline-block text-emerald-300 underline" href="/billable-hours-calculator.html">Try your own numbers in the free calculator</a>}
       {p.sections.map(([question,answer])=><section className="pt-3" key={question}><h2 className="font-bold text-2xl mb-3">{question}</h2><p>{answer}</p></section>)}
     {release && <p><a className="underline text-emerald-300" href={release[2]}>{release[1]}</a></p>}
     </article>
