@@ -88,7 +88,10 @@
       if (link?.hostname === 'chromewebstore.google.com' && link.pathname.split('/').includes('glplibjdioejcpplfcighonmllnmhall')) tag('event','chrome_store_click',{source_path:location.pathname});
     },true);
     // Only record completed tool actions. Never forward invoice or session values.
-    for (const event of ['invoice_pdf_created','focus_round_started','focus_round_completed']) {
+    // Hydration may finish before this script loads. Only count with prior consent.
+    if (choice === 'yes' && performance.getEntriesByName('invoice_hours_imported','mark').length)
+      tag('event','invoice_hours_imported',{source_path:location.pathname});
+    for (const event of ['invoice_hours_imported','invoice_pdf_created','focus_round_started','focus_round_completed']) {
       window.addEventListener(event,()=>tag('event',event,{source_path:location.pathname}));
     }
     const measured = new WeakSet();

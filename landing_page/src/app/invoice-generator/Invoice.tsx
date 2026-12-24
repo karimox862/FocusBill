@@ -11,6 +11,25 @@ export default function Invoice(){
  const [info,update]=useState({from:'',client:'',number:'INV-001',issued:'',due:'',currency:'USD',tax:'0',deposit:'0',notes:''})
  const [message,say]=useState(''),[busy,wait]=useState(false)
  useEffect(()=>update(x=>({...x,issued:date(0),due:date(14)})),[])
+ useEffect(()=>{
+   if(location.hash!=='#shift') return
+   try {
+     const [minutes,cents]=JSON.parse(sessionStorage.getItem('fb:shift')||'[]')
+     sessionStorage.removeItem('fb:shift')
+     if(!Number.isSafeInteger(minutes)||minutes<1||minutes>600000||
+        !Number.isSafeInteger(cents)||cents<1||cents>10000000) throw Error()
+     const total=Math.round(minutes*cents/60)
+     if(total<1 || (minutes%3!==0 && total>10000000)) throw Error()
+     // Invoice quantities have two decimal places. Keep exact-minute totals for repeating fractions.
+     const exact=minutes%3===0
+     set([{description:'Client work ('+minutes+' min at USD '+(cents/100).toFixed(2)+'/hr)',
+       qty:exact?(minutes/60).toFixed(2):'1',rate:((exact?cents:total)/100).toFixed(2)}])
+     performance.mark('invoice_hours_imported')
+     window.dispatchEvent(new Event('invoice_hours_imported'))
+     say(exact?'Hours imported. Review the service and rate.':'Imported as one service to preserve exact-minute billing.')
+   } catch {say('No valid shift found. Enter your service manually.')}
+   history.replaceState(history.state,'',location.pathname+location.search)
+ },[])
  const bind=(key:keyof typeof info)=>({value:info[key],onChange:(e:React.ChangeEvent<HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement>)=>update({...info,[key]:e.target.value})})
  const money=(c:number)=>info.currency+' '+(c/100).toFixed(2)
  const cents=(s:string)=>Math.round(Number(s)*100)

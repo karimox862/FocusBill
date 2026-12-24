@@ -1,11 +1,11 @@
 "use client";
+import Shift from "./Shift";
 import {useState} from "react";
 const usd=(n:number)=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
 type Tool={title:string, fields:[string,number][], compute:(...values:number[])=>string};
 const tools:Record<string,Tool>={
  "invoice-partial-payment":{title:"Calculate the balance",fields:[["Invoice total ($)",1200],["Payments allocated ($)",450],["Credits ($)",0]],compute:(t,p,c)=>t<p+c?"Check overpayment or credit":usd(t-p-c)+" due"},
  "christmas-timesheet-reminder":{title:"Plan a review window",fields:[["Logs to review",6],["Minutes per log",10]],compute:(a,b)=>a*b+" minutes to reserve"},
- "time-clock-calculator-lunch-break":{title:"Subtract breaks and admin",fields:[["Elapsed minutes",510],["Break minutes",45],["Other unpaid minutes",15],["Hourly rate ($)",64]],compute:(a,b,c,d)=>b+c>a?"Check deductions":((a-b-c)/60).toFixed(3)+" hours · "+usd((a-b-c)*d/60)},
  "biweekly-timesheet-calculator":{title:"Calculate two weeks at one rate",fields:[["Week one hours",12.5],["Week two hours",15.75],["Hours already billed",2],["Hourly rate ($)",72]],compute:(a,b,c,d)=>c>a+b?"Check billed hours":usd((a+b-c)*d)+" to invoice"},
  "time-subtraction-calculator":{title:"Subtract an overnight break",fields:[["Minutes to midnight",80],["Minutes after midnight",75],["Break minutes",20],["Hourly rate ($)",96]],compute:(a,b,c,d)=>c>a+b?"Check break length":(a+b-c)+" minutes · "+usd((a+b-c)*d/60)},
  "uk-invoice-generator-checklist":{title:"Check a service subtotal before VAT",fields:[["Hours",4],["Hourly rate (£)",55],["Fixed extras (£)",40]],compute:(a,b,c)=>"£"+(a*b+c).toFixed(2)+" before VAT"},
@@ -24,6 +24,9 @@ const tools:Record<string,Tool>={
  "freelance-scope-creep":{title:"Extra work calculator",fields:[["Extra work (hours)",3],["Testing and handover (hours)",1],["Hourly rate ($)",75],["Original fee ($)",1200]],compute:(h,t,r,f)=>usd((h+t)*r)+" extra · "+usd(f+(h+t)*r)+" revised fee"}
 };
 export default function Calculator({slug}:{slug:string}){
+ return slug==="time-clock-calculator-lunch-break"?<Shift/>:<Fields slug={slug}/>;
+}
+function Fields({slug}:{slug:string}){
  const tool=tools[slug];
  const defaults=()=>tool.fields.map(([,value])=>String(value));
  const [values,setValues]=useState(defaults);
