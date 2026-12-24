@@ -1,101 +1,33 @@
-import Explore from "./Explore"
-import Answers from "@/components/Answers";
-import Image from "next/image";
-import Link from "next/link";
+import Answers from "@/components/Answers"
+import {storeUrl} from "@/components/CTA"
+import {Demo,Tour} from "./HomeDemo"
+import {keys,catalog} from "./tools/catalog"
+import "./home.css"
 
-import CTA from "@/components/CTA";
+const title="FocusBill | Freelance Time Tracker & PDF Invoices for Chrome"
+const description="Track billable hours by client, block distracting sites and create PDF invoices in Chrome. Try the interactive demo and free calculators without signing in."
+const image={url:"/gallery/01-timer.png",width:1280,height:800,alt:"FocusBill client timer in Chrome"}
+export const metadata={title,description,alternates:{canonical:"/"},openGraph:{title,description,url:"/",siteName:"FocusBill",type:"website",images:[image]},twitter:{card:"summary_large_image",title,description,images:[image.url]}}
 
-export const metadata = { alternates: { canonical: "/" }, openGraph: {type:"website",url:"https://www.focusbill.me/",siteName:"FocusBill",title:"FocusBill – Freelance Time Tracker and Invoices for Chrome",description:"Track client work in Chrome and turn your billable time into invoices.",images:[{url:"/gallery/01-timer.png",width:1280,height:800,alt:"FocusBill client timer in Chrome"}]}, twitter:{card:"summary_large_image"} };
+export default function Home(){
+ return <main className="fbhome" id="home"><section className="hero" id="how-it-works"><div>
+<div className="tag">Time tracking for freelancers</div>
+<h1>Track your time.<br/><span>Bill every minute.<svg aria-hidden="true" viewBox="0 0 200 17" fill="none"><path d="M3 14Q90 -1 197 7" stroke="#06c59a" strokeWidth="5" strokeLinecap="round"/></svg></span></h1>
+<p>Track client work in Chrome and turn your hours into a PDF invoice.</p>
+<div className="actions"><a className="cta" href={storeUrl}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.8"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4.3"/><path d="M12 7.7H21M8.3 14.2L3.7 6.6M15.7 14.2L11.5 22"/></svg>Add to Chrome</a><a className="tour" href="#product"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="12" cy="12" r="10"/><path d="M10 8L16 12L10 16Z" fill="currentColor"/></svg>See how it works</a></div>
+<div className="note">Free to use · No account needed for local tracking</div></div>
 
-const gallery = [
-    ["01-timer", "Choose a client and start a focus timer in Chrome"],
-    ["02-clients", "Compare tracked hours and earnings by client"],
-    ["03-review", "Review three unbilled tasks worth $150"],
-    ["04-invoice", "Check the invoice breakdown before saving a PDF"],
-    ["05-block", "Block selected sites during a focus session"],
-];
-
-function Screenshot({ index }: { index: number }) {
-    const [file, alt] = gallery[index];
-    const src = "/gallery/" + file + ".png";
-    return (
-        <a href={src} className="block rounded-2xl overflow-hidden border border-slate-200">
-            <Image src={src} alt={alt} width={1280} height={800} unoptimized priority={index === 0} />
-        </a>
-    );
-}
-
-export default function Home() {
-    return (
-        <main className="mx-auto w-[90%] max-w-[1160px] pb-12">
-
-            <section className="grid lg:grid-cols-2 gap-10 items-center py-12 md:py-16">
-                <div>
-                    <p className="home-tag">FocusBill for freelancers</p>
-                    <h1 className="home-title">
-                        Track client hours. <span className="text-[#001391]">Create invoices.</span>
-                    </h1>
-                    <p className="my-7 text-lg text-slate-600">
-                        FocusBill is a free Chrome time tracker for freelancers. Log short calls and revisions by client, then review your hours and create a PDF invoice. No account required for local tracking.
-                    </p>
-                    <CTA />
-                    <a className="block mt-5 text-[#001391] underline" href="/freelancers">Try the missed income calculator and product tour</a>
-                </div>
-                <figure>
-                    <Screenshot index={0} />
-                    <figcaption className="mt-3 text-sm text-slate-600">
-                        FocusBill in desktop Chrome with sample client data.
-                    </figcaption>
-                </figure>
-            </section>
-            <Explore/>
-            <section id="how-it-works" className="scroll-mt-28 rounded-3xl bg-slate-50 p-8 md:p-12">
-                <h2 className="text-3xl font-bold">How three design tasks add up to $150</h2>
-                <p className="my-5 text-lg text-slate-600 max-w-3xl">
-                    You spend 75 minutes on a logo, 45 on colours and 30 on type samples.
-                    That’s 150 minutes, or 2.5 hours. At $60 an hour, your invoice comes to $150.
-                </p>
-                <a className="underline text-[#001391]" href="/billable-hours-calculator.html">
-                    Try your own rate in the free billable hours calculator
-                </a>
-            </section>
-            <a className="block my-6 underline text-[#001391]" href="/tools">Free calculators for overtime, pay raises, decimal hours, business days and profit margins →</a>
-            <section id="solution" className="scroll-mt-28 py-16">
-                <h2 className="text-3xl font-bold">Review unbilled work and create a PDF invoice</h2>
-                <p className="my-5 text-slate-600">
-                    Choose the work to bill, check the total and save a PDF. Open any preview for a closer look.
-                </p>
-                <div className="grid gap-6 md:grid-cols-2">
-                    {gallery.slice(1).map(([file], i) => <Screenshot key={file} index={i + 1} />)}
-                </div>
-                <p className="mt-6 text-slate-600">
-                    Check the release notes for your version before using sync across devices.
-                    Export a backup before switching devices or removing the extension.
-                </p>
-            </section>
-            <section className="mb-14">
-                <h2 className="font-bold text-3xl mb-4">How much are those quick revisions worth?</h2>
-                <p className="max-w-2xl text-slate-600">Three five-minute edits each day add up to 75 minutes a week. At $60 an hour, that’s $75 if all five days of edits are billable under your agreement.</p>
-                <div className="flex flex-wrap gap-6 text-[#001391] underline mt-5">
-                    <a href="/blog/track-time-multiple-clients">Track hours across clients</a>
-                    <a href="/blog/freelance-scope-creep">Quote an extra revision</a>
-                    <a href="/blog/hourly-invoice-example">See an itemized invoice</a>
-                </div>
-            </section>
-            <section className="mb-12">
-                <h2 className="text-3xl font-bold mb-5">Free tools for client work</h2>
-                <div className="grid gap-4 sm:grid-cols-3">
-                    {[[ "/invoice-generator","Create a PDF invoice","List services, deduct a deposit and download your invoice."],["/pomodoro-timer","Start a Pomodoro timer","Work for 25 minutes, then take a short break."],["/alternatives","Compare time trackers","See where FocusBill, Toggl, Clockify and other apps fit."]].map(([href,label,copy])=><a key={href} href={href} className="p-6 rounded-2xl bg-slate-50 hover:bg-blue-50"><strong className="text-[#001391]">{label} →</strong><p className="mt-3">{copy}</p></a>)}
-                </div>
-            </section>
-    <nav aria-label="Billing by profession" className="flex flex-wrap justify-center gap-6 p-6 text-[#001391] underline"><a href="/for/designers">Graphic design invoice template</a><a href="/for/developers">Developer time tracking</a><a href="/for/consultants">Consulting invoice template</a></nav>
-            <Answers />
-            <div className="flex flex-wrap items-center justify-between gap-6">
-                <CTA />
-                <Link className="underline" href="/blog">Freelance billing blog</Link>
-                <Link className="underline" href="/support">Support and backups</Link>
-                <Link className="underline" href="/privacy-policy">Privacy policy</Link>
-            </div>
-        </main>
-    );
+ <Demo/></section>
+ <Tour/>
+ <section id="tools"><div className="flex"><h2>Free tools</h2><a href="/tools">All calculators →</a></div>
+ <div className="links">
+ <a href="/billable-hours-calculator.html">Billable hours <span>→</span></a>
+ {keys.map(k=><a key={k} href={'/tools/'+k}>{catalog[k].name.replace(' calculator','')}<span>→</span></a>)}
+ <a href="/invoice-generator">PDF invoice generator <span>→</span></a>
+ <a href="/pomodoro-timer">Pomodoro timer <span>→</span></a>
+ <a href="/freelancers">Missed income <span>→</span></a>
+ </div></section>
+ <section className="read"><div><h3>Pulse</h3><a href="/pulse">Explore trending stories →</a></div><div><h3>Blog</h3><a href="/blog">Read the freelance billing guides →</a></div></section>
+ <Answers/>
+ </main>
 }

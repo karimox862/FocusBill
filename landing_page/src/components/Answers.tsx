@@ -1,4 +1,4 @@
-import Link from "next/link";
+
 import { storeUrl } from "./CTA";
 
 const questions = [
@@ -23,12 +23,18 @@ const schema = {
 };
 
 export default function Answers() {
-    return <section className="pb-16 max-w-3xl">
+    return <section className="questions">
         <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}} />
-        <h2 className="text-3xl font-bold">Freelance time tracking questions</h2>
-        {questions.map(([q,a])=><div key={q} className="my-6">
-            <h3 className="font-semibold text-xl mb-2">{q}</h3><p className="text-slate-600">{a}</p>
-        </div>)}
-        <Link className="underline text-[#001391]" href="/billable-hours">See the billable hours conversion chart and invoice examples</Link>
-    </section>;
+        <h2>Common questions</h2>
+        {questions.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+        <details><summary>More freelancer resources</summary>
+        <div className="links">
+        <a href="/billable-hours">Billable hours chart</a>
+        <a href="/blog/track-time-multiple-clients">Tracking multiple clients</a>
+        <a href="/blog/freelance-scope-creep">Pricing extra revisions</a>
+        <a href="/blog/hourly-invoice-example">Hourly invoice example</a>
+        <a href="/for/designers">For designers</a><a href="/for/developers">For developers</a>
+        <a href="/for/consultants">For consultants</a><a href="/alternatives">Compare trackers</a>
+        </div></details>
+    </section>
 }
