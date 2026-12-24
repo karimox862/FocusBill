@@ -1,0 +1,38 @@
+.toolkit main{max-width:1030px;padding-top:44px}
+.toolkit h1{font-size:clamp(36px,5vw,64px);line-height:1.05;letter-spacing:-.055em;font-weight:750;margin:18px 0}
+.toolkit .intro,.toolkit .reading p{font-size:18px;line-height:1.65;color:#47516b;max-width:740px}
+.toolkit .bench{display:grid;grid-template-columns:1.18fr 1fr;border:1px solid #dde1ed;border-radius:22px;overflow:hidden;margin:32px 0 48px;box-shadow:0 12px 38px #1224700c}
+.toolkit .entry,.toolkit .receipt{min-width:0;padding:clamp(18px,3vw,36px);display:flex;flex-direction:column;gap:22px}
+.toolkit .inputs,.toolkit .switch,.toolkit .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.toolkit label{font-size:14px;font-weight:600;min-width:0}
+.toolkit :is(input,select){display:block;width:100%;min-width:0;background:white;font-size:17px;border:1px solid #cbd1e0;border-radius:10px;padding:11px;margin-top:6px;font-weight:500}
+.toolkit .switch{background:#f2f4fb;border-radius:12px;padding:4px;gap:4px}
+.toolkit .switch button{font-size:14px;padding:10px 2px;font-weight:600}
+.toolkit [aria-pressed=true]{color:var(--royal);background:white;border-radius:9px;box-shadow:0 1px 5px #14265920}
+.toolkit .receipt{background:linear-gradient(145deg,#eef3ff,#f1fbfa);font-variant-numeric:tabular-nums}
+.toolkit .amount{font-weight:750;color:var(--royal);font-size:clamp(32px,4vw,48px);letter-spacing:-.055em;margin:6px 0 18px;overflow-wrap:anywhere}
+.toolkit .row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #182b6620;overflow-wrap:anywhere}
+.toolkit .copy{margin-top:auto;background:var(--royal);border-radius:10px;color:white;padding:13px;font-weight:600}
+.toolkit .reading{max-width:740px;margin:auto}
+.toolkit .reading h2{font-size:28px;margin-top:34px}
+.toolkit .reading p{margin:14px 0}
+.toolkit .reading a{color:var(--royal);text-decoration:underline}
+.toolkit .tiles{margin:26px 0}
+.toolkit .tiles a{padding:22px;border:1px solid #dde1ed;border-radius:16px;font-size:20px;font-weight:650}
+.toolkit .tiles a:hover{border-color:var(--royal);color:var(--royal)}
+.toolkit .tiles small{display:block;margin-bottom:8px}
+.toolkit td,.toolkit th{text-align:left;padding:9px;border-bottom:1px solid #dde1ed}
+@media(max-width:760px){.toolkit .bench,.toolkit .tiles{grid-template-columns:1fr}.toolkit .inputs{gap:12px}.toolkit .word{font-size:17px}.toolkit .row{font-size:14px}}
+@media(max-width:450px){.toolkit .inputs:has(input[type=date]){grid-template-columns:1fr}}
+@media(max-width:480px){
+ .toolkit main{padding-top:24px}
+ .toolkit h1{margin:12px 0}
+ .toolkit .intro{font-size:16px;line-height:1.45}
+ .toolkit .bench{margin:18px 0 36px}
+ .toolkit .entry,.toolkit .receipt{gap:12px;padding:15px}
+ .toolkit .entry p{font-size:13px;line-height:1.4}
+ .toolkit :is(input,select){padding:9px 6px;font-size:16px}
+ .toolkit .inputs:has(input[type=date]){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .toolkit label{font-size:13px}
+}
+@media(max-width:375px){.toolkit .inputs:has(input[type=date]){grid-template-columns:1fr}}
