@@ -1,5 +1,40 @@
 [
  {
+  "slug": "flight-delay-refund-arrival-time",
+  "title": "Flight delay refunds: Does the three-hour clock start at takeoff?",
+  "category": "Travel",
+  "date": "2026-12-24",
+  "alt": "A domestic flight originally due at 5:10 pm reaches the three-hour late arrival threshold at 8:10 pm. An 8:05 pm arrival falls five minutes short.",
+  "summary": "Compare the original and revised scheduled arrivals at your destination. A domestic flight due at 5:10 pm hits the US three-hour threshold at 8:10 pm. Your decision to travel matters too.",
+  "sections": [
+   [
+    "Which two times should I compare?",
+    "For the US Department of Transportation’s late arrival test, use the original scheduled arrival at your final destination and the new scheduled arrival there. The clock does not start at takeoff. A change of at least three hours counts on domestic itineraries. For international itineraries to or from the US, the threshold is six hours.",
+    "If you have a connection, open the original confirmation and the new itinerary side by side. Check the last airport, local arrival date and time on each. A long wait at the first gate alone does not tell you the difference."
+   ],
+   [
+    "What happens at exactly three hours?",
+    "Suppose your domestic trip originally ended at 5:10 pm. The airline now shows 8:05 pm. That is 175 minutes later, five minutes short of the late arrival test. At 8:10 pm the difference is 180 minutes, which meets it. The rule includes exactly three hours.",
+    "Check the date on late flights. A change from 11:40 pm to 2:50 am the next day adds 20 minutes before midnight and 170 after it. That is 190 minutes, even though the new clock time looks earlier."
+   ],
+   [
+    "Should I accept a replacement flight or a credit?",
+    "Decide whether you still want to travel before you accept an offer. If the airline cancels your flight, you do not need to wait three hours. You can choose a refund regardless of the cause if you decline travel and alternative compensation. A qualifying significant change also gives you a refund option if you decline the changed trip and alternatives.",
+    "If you take the delayed flight or fly on the replacement, DOT rules do not entitle you to a ticket refund for that disruption. If you want the money back, explicitly decline rebooking and vouchers, then save the confirmation. A change below three hours may still qualify for another reason, such as a different destination airport."
+   ],
+   [
+    "Who should I contact if I booked through a travel site?",
+    "Check the ticket charge on your card statement. The company listed there is the merchant of record responsible for the airfare refund. Keep both itineraries and the record of what you declined. A useful message is “My original arrival was 5:10 pm and the revised arrival was 8:10 pm. I declined the changed trip and credit. Please confirm the refund to my original payment method.”"
+   ]
+  ],
+  "sources": [
+   [
+    "US Department of Transportation, Refunds, updated November 7, 2025",
+    "https://www.transportation.gov/individuals/aviation-consumer-protection/refunds"
+   ]
+  ]
+ },
+ {
   "slug": "power-outage-fridge-freezer-clock",
   "title": "Power outage: How long is food safe in the fridge and freezer?",
   "category": "Everyday life",
