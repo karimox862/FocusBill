@@ -9,6 +9,14 @@ FocusBill is a Chrome Manifest V3 extension for solo freelancers: focus on a tas
 - [PDF invoice generator](https://www.focusbill.me/invoice-generator) for hourly work, fixed fees and deposits.
 - [Compare FocusBill with other time trackers and focus apps](https://www.focusbill.me/alternatives).
 
+### Planning a client project
+
+- Before quoting, enter costs and a target margin in the [profit margin calculator](https://www.focusbill.me/tools/profit-margin-calculator). A $600 project at a 25% margin needs an $800 quote.
+- Set the delivery date with the [business days calculator](https://www.focusbill.me/tools/business-days-calculator). Enter the dates your client is closed.
+- For timesheets, use the [time to decimal calculator](https://www.focusbill.me/tools/time-to-decimal-calculator). For example, 7 hours 45 minutes is 7.75 hours.
+
+The [full calculator collection](https://www.focusbill.me/tools) also includes [overtime](https://www.focusbill.me/tools/overtime-calculator) and [pay raise](https://www.focusbill.me/tools/pay-raise-calculator) estimates.
+
 ## Latest version: 2.6.2
 
 The repository contains version **2.6.2**. This does not mean that version has been published to the Chrome Web Store.
