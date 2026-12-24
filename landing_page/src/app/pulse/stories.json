@@ -1,5 +1,44 @@
 [
  {
+  "slug": "power-outage-fridge-freezer-clock",
+  "title": "Power outage: How long is food safe in the fridge and freezer?",
+  "category": "Everyday life",
+  "date": "2026-12-24",
+  "alt": "With doors closed, a 6 am Thursday outage puts the fridge at four hours by 10 am Thursday, a half-full freezer at 24 hours Friday morning and a full freezer at 48 hours Saturday morning.",
+  "summary": "Keep the doors closed. Count up to 4 hours for the fridge, 24 for a half-full freezer and 48 for a full one. Here’s how to plan around a restoration estimate.",
+  "sections": [
+   [
+    "When should I start counting?",
+    "Start when the power went out. The time you spotted the outage or received a utility alert could be later. Keep the doors shut and write down the earliest likely start time. The CDC’s estimates assume closed doors. If you cannot establish that perishable food stayed safe, discard it.",
+    "If the power failed at 6 am Thursday, the fridge reaches four hours at 10 am Thursday. A half-full freezer reaches 24 hours at 6 am Friday. A full one reaches 48 hours at 6 am Saturday. Those are estimates, so check the food when power returns."
+   ],
+   [
+    "What if the utility says power will return at noon?",
+    "In that example, noon leaves a two-hour gap after the fridge reaches four hours. Use the first few hours to find ice and a cooler. If the outage continues, transfer refrigerated perishables to the cooler by 10 am and use a thermometer to keep them at 40°F or below. Avoid opening the fridge repeatedly while you get ready.",
+    "After four hours without power and no other cold source, discard refrigerated perishables such as meat, milk, eggs, cut fruit and leftovers. A cold reading after the fridge has cooled down again cannot tell you how warm the food got earlier."
+   ],
+   [
+    "Do I need to empty the whole fridge?",
+    "The federal food chart distinguishes between foods even on the same shelf. For example, if refrigerated food spent more than two hours above 40°F, the chart says to discard milk and yogurt but keep butter and hard cheddar. That temperature rule does not give you two extra hours after the four-hour outage window.",
+    "For a holiday breakfast, check the ingredients separately. Butter that you can keep does not make a quiche safe. Use the refrigerated section of the chart below for prepared dishes."
+   ],
+   [
+    "What if frozen food has started to thaw?",
+    "Check individual packages. CDC guidance allows refreezing or cooking thawed food that still contains ice crystals or is at 40°F or below. Check the frozen food chart for exceptions, especially ice cream and frozen yogurt. Never taste food to test it. When in doubt, throw it out."
+   ]
+  ],
+  "sources": [
+   [
+    "CDC, Keep Food Safe After a Disaster or Emergency, November 24, 2025",
+    "https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html"
+   ],
+   [
+    "FoodSafety.gov, refrigerated and frozen food charts, August 8, 2024",
+    "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage"
+   ]
+  ]
+ },
+ {
   "slug": "yen-to-usd-invoice-fees",
   "title": "Yen to USD: Which payment quote leaves you more after fees?",
   "category": "Business",
