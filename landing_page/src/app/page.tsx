@@ -57,6 +57,7 @@ export default function Home() {
                     Try your own rate in the free billable hours calculator
                 </a>
             </section>
+            <a className="block my-6 underline text-emerald-300" href="/tools">Free calculators for overtime, pay raises, decimal hours, business days and profit margins →</a>
             <section id="solution" className="scroll-mt-28 py-16">
                 <h2 className="text-3xl font-bold">Review unbilled work and create a PDF invoice</h2>
                 <p className="my-5 text-slate-300">
