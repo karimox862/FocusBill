@@ -2,6 +2,60 @@ import {pricing} from "./pricing";
 import {trendGuides} from "./trendGuides";
 export const guides = [
 {
+  "slug": "bill-ai-code-review",
+  "topic": "AI and development",
+  "title": "Can a freelancer bill for reviewing AI-generated code?",
+  "summary": "Yes, when the agreement covers review and testing. Record the active work, describe the risk you checked and show what passed. Ask before exceeding the approved budget.",
+  "intro": "A client asks for a coupon field in a checkout. A coding assistant produces a patch in minutes. The discount looks correct on screen, but what happens if a shopper refreshes after payment? A developer who only reads the generated summary could miss a second application of the coupon. Here is how to make review time visible.",
+  "caption": "Illustrative checkout review at $96 per hour",
+  "columns": [
+    "Check",
+    "Minutes",
+    "Fee"
+  ],
+  "rows": [
+    [
+      "Read permissions and diff",
+      "10",
+      "$16"
+    ],
+    [
+      "Run discount cases",
+      "15",
+      "$24"
+    ],
+    [
+      "Document results",
+      "5",
+      "$8"
+    ]
+  ],
+  "result": "30 minutes of approved review costs $48. An unattended build is excluded.",
+  "sections": [
+    [
+      "Which checks belong in the brief?",
+      "Agree on acceptance criteria before the first edit. In this example the code must reject an expired coupon, apply a valid one exactly once and preserve the correct total after refresh. Ask how the client wants refunds and combined promotions handled. Each new rule may add work."
+    ],
+    [
+      "What proof should I keep?",
+      "Use a short test record with the input, expected result, actual result and build reference. For a $100 basket with a 10% coupon, the first total and refreshed total should both be $90 before tax. A second drop to $81 shows the discount ran twice. Record the failure and rerun after the fix."
+    ],
+    [
+      "Can I bill for fixing an AI mistake?",
+      "Check the warranty and rework clauses. If the agreed price already includes a tested checkout, correcting a defect may be your responsibility. Additional compatibility tests requested after sign-off may be a separate task. Get approval before treating them that way."
+    ],
+    [
+      "How should I request approval?",
+      "“The patch is ready. I recommend up to 30 minutes at $96/hour to test expired codes, duplicate discounts and refresh behavior. The maximum is $48. May I proceed?” If approved, start a FocusBill session under the client’s project and label it with the test set."
+    ],
+    [
+      "What does the client need to see?",
+      "Send one sentence with the result and a link to the approved test record. Keep secrets and customer data out of the invoice. Use a sandbox with sample orders and follow the client’s AI policy. A model’s summary alone cannot demonstrate that the payment flow works."
+    ]
+  ]
+},
+
+{
   "slug": "invoice-partial-payment",
   "topic": "Getting paid",
   "title": "How to show a partial payment on an invoice without billing twice",
