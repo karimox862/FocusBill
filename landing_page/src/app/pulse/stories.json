@@ -1,5 +1,45 @@
 [
  {
+  "slug": "nba-effective-field-goal-percentage",
+  "title": "NBA box scores: How can a team shoot 45% and outscore one shooting 50%?",
+  "category": "Sports",
+  "date": "2026-12-25",
+  "alt": "On 20 attempts each, ten two-point baskets earn 20 points. Five twos and four threes earn 22 points on only nine makes.",
+  "summary": "A three counts as one made shot but earns an extra point. Effective field goal percentage gives that point credit. Try this 20-shot example with any NBA box score.",
+  "sections": [
+   [
+    "How can nine baskets beat ten?",
+    "Imagine two teams taking 20 shots each. The first makes ten two-pointers for 20 points. The second makes five twos and four threes for 22 points. It misses one more shot and still earns two more points from the floor.",
+    "If you’re comparing the Spurs and Knicks, you can run the same check on their box score. These are invented numbers to show the calculation, not a score from the game."
+   ],
+   [
+    "Where do I find the three numbers I need?",
+    "Look for FG and 3PT on the same team row. If FG reads 9/20 and 3PT reads 4/8, you need 9 total makes, 20 total attempts and 4 made threes. The four threes are already part of the nine baskets. Adding the makes from both columns would double count them.",
+    "For a quick points check, double all nine makes to get 18. Add one extra point for each of the four threes. That gives you 22. Leave free throws out of this calculation."
+   ],
+   [
+    "How do I calculate eFG%?",
+    "The NBA defines effective field goal percentage as made field goals plus half the made threes, divided by all field goal attempts. Multiply by 100 to display it as a percentage. The extra half represents the extra point on a three, measured in units of two-point baskets.",
+    "For the second team, (9 + 0.5 × 4) ÷ 20 = 55%. The first team made no threes, so its effective percentage stays at 50%. The second team earned as many points as a team making 11 twos in 20 tries."
+   ],
+   [
+    "Does the higher percentage tell me who won?",
+    "No. It measures scoring per shot from the floor. Change just one thing in the example: give the first team three made free throws and the second team none. The first team now leads 23 to 22. Neither team’s eFG% changes.",
+    "When the teams take different numbers of shots, check the attempts too. A team shooting 50% effective on 24 attempts earns 24 points from the floor, enough to beat 55% on 20 attempts by two."
+   ]
+  ],
+  "sources": [
+   [
+    "NBA Stats glossary, Effective Field Goal Percentage, checked December 25, 2026",
+    "https://www.nba.com/stats/help/glossary"
+   ],
+   [
+    "NBA Official Rule No. 5, Section I, scoring, checked December 25, 2026",
+    "https://official.nba.com/rule-no-5-scoring-and-timing/"
+   ]
+  ]
+ },
+ {
   "slug": "standard-deduction-2027-tax-year",
   "title": "2027 standard deduction: Which amount goes on the return you file in 2027?",
   "category": "Business",
