@@ -1,5 +1,43 @@
 [
  {
+  "slug": "standard-deduction-2027-tax-year",
+  "title": "2027 standard deduction: Which amount goes on the return you file in 2027?",
+  "category": "Business",
+  "date": "2026-12-25",
+  "alt": "For a single filer, the basic federal standard deduction is $16,100 for tax year 2026, typically filed in 2027, and $16,600 for tax year 2027, typically filed in 2028.",
+  "summary": "A single filer preparing a 2026 federal return in 2027 generally uses $16,100. The new $16,600 amount belongs to tax year 2027. Here’s what that $500 change can save.",
+  "sections": [
+   [
+    "Which year should I look up?",
+    "Read the tax year at the top of the return. If it says 2026, use the 2026 figures even if you open your tax software in January 2027. The IRS says its new 2027 figures generally apply to returns filed in 2028.",
+    "If you freelance, you might have both years open at once. Label one worksheet “2026 return” and the other “2027 forecast.” A single filer using the basic standard deduction would enter $16,100 in the first and $16,600 in the second."
+   ],
+   [
+    "How much does the basic federal standard deduction change?",
+    "Single or married filing separately: $16,100 for 2026 and $16,600 for 2027. The increase is $500.",
+    "Married filing jointly: $32,200 for 2026 and $33,200 for 2027. The increase is $1,000 per joint return.",
+    "Head of household: $24,150 for 2026 and $24,925 for 2027. The increase is $775.",
+    "These are the basic amounts. Check your eligibility and any special rules before applying them, particularly if someone can claim you as a dependent, you are 65 or older, you are blind or you plan to itemize."
+   ],
+   [
+    "Does a $500 increase mean a $500 refund?",
+    "No. A deduction reduces the income subject to tax. Imagine a single filer with $50,000 before the standard deduction. Subtracting $16,100 leaves $33,900. Subtracting $16,600 leaves $33,400.",
+    "To isolate the effect of the deduction, hold the 2027 rates fixed. Both balances are inside the single filer’s 12% bracket, above $12,800 and below $52,025. The $500 difference saves $60 in federal income tax in this example. That is $5 per month if you spread it across a year.",
+    "This comparison changes only one number. It cannot predict your refund. For example, if your tax falls by $60 but you paid $100 less during the year, your refund would shrink by $40 with everything else unchanged."
+   ]
+  ],
+  "sources": [
+   [
+    "IRS, tax year 2027 adjustments, November 5, 2026",
+    "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts"
+   ],
+   [
+    "IRS, tax year 2026 adjustments, October 9, 2025",
+    "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"
+   ]
+  ]
+ },
+ {
   "slug": "flight-delay-refund-arrival-time",
   "title": "Flight delay refunds: Does the three-hour clock start at takeoff?",
   "category": "Travel",
