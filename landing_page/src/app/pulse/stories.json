@@ -1,5 +1,41 @@
 [
  {
+  "slug": "after-christmas-sales-stacked-discounts",
+  "title": "After Christmas sales: Is 30% off plus an extra 20% better than 40% off?",
+  "category": "Money",
+  "date": "2026-12-26",
+  "alt": "On a $120 item, 30% off then 20% off plus $8 shipping totals $75.20. A single 40% discount with free shipping totals $72 before tax.",
+  "summary": "Two successive discounts of 30% and 20% save 44%. On a $120 purchase, that beats 40% off by just $4.80. Shipping can reverse the result.",
+  "sections": [
+   [
+    "How much is 30% off plus another 20%?",
+    "You save 44% if the second discount applies to the reduced price. Start with a $120 desk chair. The first discount takes off $36, leaving $84. The second takes 20% of $84, or $16.80. You pay $67.20 before fees and tax.",
+    "Adding the two percentages would suggest a $60 price. The $7.20 gap comes from applying the second discount to $36 that you already stopped paying. Check that both offers actually appear in the cart before using this calculation."
+   ],
+   [
+    "When does the smaller discount win?",
+    "Suppose another store sells the same chair for 40% off the same $120 price with free shipping. That comes to $72. The first store can charge up to $4.80 for shipping before it loses its price advantage, assuming all other costs match.",
+    "At $8 shipping, the first store’s total is $75.20. The second store is now $3.20 cheaper before tax. Compare the final amounts after entering your delivery address, since taxes and fees can differ."
+   ],
+   [
+    "Should I add an item to get free shipping?",
+    "Imagine the first store offers free shipping at $75 after discounts. You are $7.80 short. A qualifying $9 notebook brings the cart to $76.20. If you only need the chair, paying $8 for shipping costs $1 less than adding the notebook.",
+    "If you planned to buy the notebook anyway, compare the cost of getting both items. Against the second store’s $72 chair, the $76.20 bundle effectively prices the notebook at $4.20. Would you buy it separately for that much?"
+   ],
+   [
+    "How can I compare two real carts quickly?",
+    "Write down the model number and size, then copy each store’s price after coupons, shipping, other fees and tax. Add only charges that are not already in the total. For two successive percentage discounts, multiply the starting price by the two fractions you keep paying. Here that is $120 × 0.70 × 0.80.",
+    "The FTC also recommends checking who pays return shipping and whether a restocking fee applies. Keep those costs in a separate column. If you might return the chair, a $15 return label could matter more than a $3.20 difference today."
+   ]
+  ],
+  "sources": [
+   [
+    "Federal Trade Commission, Online Shopping, May 2023, comparison shopping and returns",
+    "https://consumer.ftc.gov/articles/online-shopping"
+   ]
+  ]
+ },
+ {
   "slug": "nba-effective-field-goal-percentage",
   "title": "NBA box scores: How can a team shoot 45% and outscore one shooting 50%?",
   "category": "Sports",
