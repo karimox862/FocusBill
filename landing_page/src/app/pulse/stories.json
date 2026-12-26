@@ -1,5 +1,49 @@
 [
  {
+  "slug": "xbox-game-pass-leaving-dlc",
+  "title": "Xbox Game Pass: Can you still use paid DLC when a game leaves?",
+  "category": "Technology",
+  "date": "2026-12-26",
+  "alt": "Example purchase comparison. A $12 expansion plus a $24 base game costs $36. A $30 bundle including both saves $6 if you own neither.",
+  "summary": "If Game Pass is your only access to the base game, buying an expansion alone won’t keep it playable. Check what you own before paying for a bundle.",
+  "sections": [
+   [
+    "Does buying an expansion keep the game playable?",
+    "No. If the base game leaves the Game Pass library and your subscription was your only way to play it, Xbox says you must buy the game separately to keep using its paid add-ons. Downloadable content, often called DLC, can appear on your receipt even when the base game isn’t there.",
+    "Think of a racing game and a pack of extra tracks. Buying the tracks gives you something to use inside the game. It doesn’t buy the game itself. Before spending more, check whether you already own a compatible copy."
+   ],
+   [
+    "How can I tell what I paid for?",
+    "Check the Leaving soon section of the Xbox catalog for your platform. Then look up the exact title in your purchase history. Read the list of included products on the store page. A receipt for a season pass or an upgrade alone doesn’t establish that you bought the base game.",
+    "If you see two editions, write down the base game, the expansion you want and the platform for each. Compare only offers that cover the same items on the device you use. Check multiplayer requirements separately."
+   ],
+   [
+    "Should I buy the bundle or just the base game?",
+    "Imagine a $24 base game, a $12 expansion and a $30 bundle containing both. These are sample prices. If you own neither and want both, separate purchases cost $36. The bundle saves $6.",
+    "Already bought the expansion? Buying the compatible base game alone costs $24 today. The bundle costs $30 today. Your earlier $12 is part of your spending either way, so the base game saves $6 now. If the bundle includes other extras, decide whether you would pay $6 for those extras on their own."
+   ],
+   [
+    "Would renewing Game Pass solve it?",
+    "Check what changed first. Xbox distinguishes a subscription ending from a title leaving the library. Reactivating an eligible subscription can restore subscription access if the title is still included. Renewing alone won’t bring back a game that has left your catalog.",
+    "Use the current catalog for your region, plan and platform before acting on a removal headline. If you only wanted to try the expansion through Game Pass, check the base game’s price before deciding how much that trial is worth to you."
+   ]
+  ],
+  "sources": [
+   [
+    "Xbox subscription terms, add-on purchase notice, updated November 11, 2026",
+    "https://www.xbox.com/en-US/legal/subscription-terms"
+   ],
+   [
+    "Xbox Game Pass catalog, Leaving soon, checked December 26, 2026",
+    "https://www.xbox.com/en-US/xbox-game-pass/games"
+   ],
+   [
+    "Xbox Game Pass, availability by plan, platform and region, checked December 26, 2026",
+    "https://www.xbox.com/en-US/xbox-game-pass"
+   ]
+  ]
+ },
+ {
   "slug": "after-christmas-sales-stacked-discounts",
   "title": "After Christmas sales: Is 30% off plus an extra 20% better than 40% off?",
   "category": "Money",
