@@ -1,5 +1,86 @@
 [
  {
+  "slug": "credit-score-settlement-verification",
+  "title": "How to check a $100 million credit score settlement notice before you click",
+  "category": "Money",
+  "date": "2026-12-27",
+  "alt": "Example only. At a 40 percent refund rate, an $80 eligible loss pays $32 and a $200 eligible loss pays $80.",
+  "summary": "A headline amount alone cannot tell you whether you qualify or what you would receive. Find the named case independently and check its payment rules before following a claim link.",
+  "sections": [
+   [
+    "What can the $100 million figure tell me?",
+    "By itself, very little. A message that names only a dollar amount and “credit score settlement” gives you no way to match a purchase, service period or eligibility rule to your records. This guide does not confirm a particular settlement or deadline.",
+    "Write down the company, the agency or court, and the case name from the notice. Leave the message closed while you look for the original record."
+   ],
+   [
+    "Where do I check a notice that names the FTC?",
+    "Start at ftc.gov/refunds. Find the case there and compare the service, dates, refund administrator and instructions with the message. Use the contact on the official page for questions. Check whether you actually need to file a claim.",
+    "The FTC list covers its own programs. A private lawsuit may be outside it. For a court notice, use the named court’s own website to locate the case or clerk. If you cannot match the record, leave the link alone."
+   ],
+   [
+    "Why might two people get different amounts?",
+    "The FTC explains that some refunds cover the same percentage of each person’s loss. Imagine a program with $400 available for $1,000 in eligible losses. That covers 40 cents per dollar. An $80 loss returns $32, while a $200 loss returns $80.",
+    "These are invented numbers to illustrate the method. For your own estimate you would need the distribution rules and eligible loss amount. Dividing a headline by the number of people who saw it gives no useful estimate."
+   ],
+   [
+    "What if the sender asks for a processing fee?",
+    "Stop. The FTC says it does not require upfront payment to issue a refund. Do not send bank details in reply. Keep a copy of the message and report suspected impersonation at ReportFraud.ftc.gov."
+   ]
+  ],
+  "sources": [
+   [
+    "FTC refund program directory, checked December 27, 2026",
+    "https://www.ftc.gov/enforcement/refunds"
+   ],
+   [
+    "FTC refund program FAQ, payment calculations and verification, checked December 27, 2026",
+    "https://www.ftc.gov/enforcement/cases-proceedings/refunds/refund-programs-frequently-asked-questions"
+   ],
+   [
+    "FTC, Refund and Recovery Scams, December 2023",
+    "https://consumer.ftc.gov/articles/refund-and-recovery-scams"
+   ]
+  ]
+ },
+ {
+  "slug": "gift-card-scam-receipt-report",
+  "title": "Gave a scammer a gift card code? What to report before you lose the receipt",
+  "category": "Everyday life",
+  "date": "2026-12-27",
+  "alt": "Example report matching two $50 cards and one $25 card to a $125 receipt. Only one $50 code was shared.",
+  "summary": "Contact the gift card company immediately, even if you have only part of the paperwork. Ask for your money back. Keep the card and receipt, and identify exactly which codes you shared.",
+  "sections": [
+   [
+    "What should I say first?",
+    "Use the contact details on the card or the issuer list in the Federal Trade Commission guide below. Stop talking to the person who asked for the code. If someone posing as a manager asks you to buy team gifts, check with the manager through a contact you already use.",
+    "Try this when you reach the issuer: “I gave someone the code at about 3:10 p.m. today. Can you check whether any balance remains, stop further use and tell me how to request a refund?” Write down the case number. Recovery is uncertain."
+   ],
+   [
+    "How do I match several cards to one receipt?",
+    "Imagine buying two $50 cards and a $25 card in one transaction. You sent a photo of one $50 code. The store receipt shows $125, but the known exposure is $50. The amount already spent is a separate question for the issuer.",
+    "Label the cards A, B and C. Beside each, write the value, whether the code was visible in a message and any matching receipt reference. If the image shows more than one code, flag each one. Mark any uncertain match as unknown."
+   ],
+   [
+    "Where should I keep the evidence?",
+    "Keep the original receipt and the cards together. Save the messages privately. Do not post an unedited photo in a public help forum. If these were business purchases, put the issuer case reference in your expense notes and keep the codes out of shared accounting files."
+   ],
+   [
+    "What comes after the issuer call?",
+    "In the US, report the incident at ReportFraud.ftc.gov. Record any refund separately once it arrives. A person who asks you to buy another card to release a refund is giving you another reason to stop."
+   ]
+  ],
+  "sources": [
+   [
+    "FTC, Avoiding and Reporting Gift Card Scams, July 2023",
+    "https://consumer.ftc.gov/articles/avoiding-and-reporting-gift-card-scams"
+   ],
+   [
+    "FTC, Refund and Recovery Scams, December 2023",
+    "https://consumer.ftc.gov/articles/refund-and-recovery-scams"
+   ]
+  ]
+ },
+ {
   "slug": "xbox-game-pass-leaving-dlc",
   "title": "Xbox Game Pass: Can you still use paid DLC when a game leaves?",
   "category": "Technology",
