@@ -1,4 +1,35 @@
 export const catalog = {
+ 'minutes-to-decimal-hours':{
+ name:'Minutes to decimal hours calculator',topic:'Time entries',title:'Minutes to Decimal Hours Calculator | Add Multiple Entries',
+ summary:'Divide total minutes by 60 to get decimal hours. Paste a list of sessions to see the exact total and how much rounding each entry would change it.',
+ formula:'Total decimal hours = sum of all minutes ÷ 60.',
+ example:'Three 20-minute calls take 60 minutes. Rounded separately they add up to 0.99 hours. Rounding once gives 1.00 hour, a difference of 36 seconds.',
+ question:'How many hours is 135 minutes?',
+ answer:'135 minutes is 2.25 hours. Two hours use 120 minutes. The remaining 15 minutes are a quarter of an hour.',
+ limit:'Use whole minutes separated by commas, spaces or line breaks. Follow your billing agreement for rounding. For hours and minutes together, use the clock converter.',
+ link:'/tools/time-to-decimal-calculator',action:'Convert hours and minutes or reverse a decimal entry'
+ },
+ 'hourly-to-daily-rate':{
+ name:'Hourly to daily rate converter',topic:'Day bookings',title:'Hourly to Daily Rate Converter | Compare Paid and Reserved Hours',
+ summary:'Multiply your hourly rate by paid hours to get a day rate. Compare that with what you earn for each hour you set aside for the client.',
+ formula:'Day fee = hourly rate × paid hours. Effective rate = day fee ÷ reserved hours.',
+ example:'At $80 an hour, six paid hours bring in $480. If the booking ties up eight hours, you earn $60 for each reserved hour. Covering all eight at $80 requires a $640 fee.',
+ question:'How much is a $480 day rate per hour?',
+ answer:'It is $80 for each of six paid hours or $60 spread over eight hours. Switch to Daily to hourly to check an offer before accepting it.',
+ limit:'Use reserved hours for the full time you cannot sell to someone else. Include unpaid setup or travel if it blocks other work. These figures exclude expenses and taxes.',
+ link:'/blog/freelance-day-rate',action:'Build a day quote with direct costs'
+ },
+ 'freelance-writing-price-calculator':{
+ name:'Freelance writing price calculator',topic:'Writing quotes',title:'Freelance Writing Price Calculator | Quote by Word or Project',
+ summary:'Compare your per-word fee with the project price needed to cover research, drafting, revisions and expenses. See which number sets your minimum quote.',
+ formula:'Suggested quote = the higher of word count × word rate and total hours × target hourly rate + expenses.',
+ example:'At $0.25 per word, 1,200 words pay $300. Two hours of research, five of drafting and one of edits at $45 per hour plus $20 in costs require $380. The gap is $80.',
+ question:'What if the client pays only for published words?',
+ answer:'Use the expected paid count. If the editor cuts 1,200 words to 1,000 at $0.25, the fee drops by $50. Agree on a minimum fee or a paid word count before drafting.',
+ limit:'The hourly target is yours. This estimate assumes expenses come out of your fee. Leave expenses at zero if reimbursed separately. The minimum per-word rate rounds up to a tenth of a cent.',
+ link:'/blog/freelance-writer-per-word-rate',action:'Compare two writing assignments'
+ },
+
  'overtime-calculator': {
  name:'Overtime calculator', topic:'Weekly pay', title:'Overtime Calculator | Time and a Half & Double Time',
  summary:'Estimate weekly gross pay from your regular rate, hours worked and overtime multiplier. See regular wages, overtime wages and the extra premium separately.',
@@ -30,8 +61,8 @@ export const catalog = {
  link:'/blog/freelance-hourly-rate',action:'Estimate a freelance hourly rate'
  },
  'business-days-calculator':{
- name:'Business days calculator',topic:'Deadlines',title:'Business Days Calculator | Count Workdays or Add Days',
- summary:'Count working days between two dates or add business days to a start date. Choose your weekend, exclude holidays and control whether the first day counts.',
+ name:'Business days calculator',topic:'Deadlines',title:'Business Days From Today or Between Two Dates | Calculator',
+ summary:'Count working days between two dates or find a deadline from today. Choose your weekend, exclude holidays and control whether the first day counts.',
  formula:'Business days = calendar dates in the selected interval − weekend dates − weekday closures.',
  example:'From Friday, January 8 to Friday, January 15, 2027, excluding the first Friday, there are five Monday to Friday workdays. Close on Wednesday, January 13 and only four remain.',
  question:'When is five business days after Friday?',
