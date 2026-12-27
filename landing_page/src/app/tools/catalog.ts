@@ -61,8 +61,8 @@ export const catalog = {
  link:'/blog/freelance-hourly-rate',action:'Estimate a freelance hourly rate'
  },
  'business-days-calculator':{
- name:'Business days calculator',topic:'Deadlines',title:'Business Days From Today or Between Two Dates | Calculator',
- summary:'Count working days between two dates or find a deadline from today. Choose your weekend, exclude holidays and control whether the first day counts.',
+ name:'Business days calculator',topic:'Deadlines',title:'Business Days Calculator | Count Workdays or Add Days',
+ summary:'Count working days between two dates or add business days to a start date. Choose your weekend, exclude holidays and control whether the first day counts.',
  formula:'Business days = calendar dates in the selected interval − weekend dates − weekday closures.',
  example:'From Friday, January 8 to Friday, January 15, 2027, excluding the first Friday, there are five Monday to Friday workdays. Close on Wednesday, January 13 and only four remain.',
  question:'When is five business days after Friday?',
