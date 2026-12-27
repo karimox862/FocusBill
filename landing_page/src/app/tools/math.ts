@@ -17,6 +17,28 @@ export function calculate(tool:Tool,v:Values):string[][]{
  }
  const alt=v.mode==='1'
  switch(tool){
+ case 'minutes-to-decimal-hours':{
+  const items=v.entries.trim().split(/[\s,]+/)
+  if(items.length>1000||items.some(s=>!/^\d{1,6}$/.test(s)))throw Error('Enter up to 1,000 whole-minute entries, each from 0 to 999999.')
+  const total=items.reduce((n,s)=>n+Number(s),0)
+  const separate=items.reduce((n,s)=>n+Math.round(Number(s)*100/60),0)
+  const once=Math.round(total*100/60)
+  return [['Decimal hours',String(+(total/60).toFixed(6))],['Total minutes',String(total)],['Rounded once (h)',(once/100).toFixed(2)],['Rounded separately (h)',(separate/100).toFixed(2)],['Separate minus once',((separate-once)*36)+' seconds']]
+ }
+ case 'hourly-to-daily-rate':{
+  const paid=num('paid',24,0.01),reserved=num('reserved',24,paid)
+  const cents=Math.round(num(alt?'daily':'hourly',1000000)*100)
+  const fee=alt?cents:Math.round(cents*Math.round(paid*100)/100)
+  const hourly=alt?fee/paid/100:cents/100
+  return [alt?['Hourly rate',usd(hourly)]:['Day rate',usd(fee/100)],['Per reserved hour',usd(fee/reserved/100)],['Unpaid hours',String(+(reserved-paid).toFixed(2))],['All hours paid',usd(hourly*reserved)]]
+ }
+ case 'freelance-writing-price-calculator':{
+  const words=num('words',1000000,1,0)
+  const base=Math.round(words*Math.round(num('word rate',100,0,3)*1000)/10)
+  const hours=Math.round((num('research',10000)+num('drafting',10000)+num('edits',10000))*100)
+  const floor=Math.round(hours*Math.round(num('goal',10000)*100)/100)+Math.round(num('expenses',1000000)*100)
+  return [['Suggested quote',usd(Math.max(base,floor)/100)],['Word fee',usd(base/100)],['Hours including edits',String(hours/100)],['Time and expenses',usd(floor/100)],['Shortfall on word fee',usd(Math.max(0,floor-base)/100)],['Minimum per word','$'+(Math.ceil(floor*10/words)/1000).toFixed(3)]]
+ }
  case 'overtime-calculator':{
   const h=num('hours',168),rate=num('rate'),limit=num('threshold',168),m=num('multiplier',10,1)
   const extra=Math.max(0,Math.round((h-limit)*100)/100),base=Math.min(h,limit)
