@@ -4,6 +4,7 @@ import {useState} from "react";
 const usd=(n:number)=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
 type Tool={title:string, fields:[string,number][], compute:(...values:number[])=>string};
 const tools:Record<string,Tool>={
+ "freelance-rate-increase-letter":{title:"Compare next year’s rates",fields:[["Current rate ($)",80],["New rate ($)",92],["Hours",10]],compute:(a,b,h)=>!a?"Enter a positive starting rate":((b/a-1)*100).toFixed(1)+"% change · "+usd(b*h)+" new total"},
  "bill-ai-code-review":{title:"Estimate review cost",fields:[["Review minutes",30],["Hourly rate ($)",96],["Approved cap ($)",48]],compute:(m,r,c)=>usd(m*r/60)+(m*r/60>c?" · above cap, seek approval":" · within cap")},
  "invoice-partial-payment":{title:"Calculate the balance",fields:[["Invoice total ($)",1200],["Payments allocated ($)",450],["Credits ($)",0]],compute:(t,p,c)=>t<p+c?"Check overpayment or credit":usd(t-p-c)+" due"},
  "christmas-timesheet-reminder":{title:"Plan a review window",fields:[["Logs to review",6],["Minutes per log",10]],compute:(a,b)=>a*b+" minutes to reserve"},

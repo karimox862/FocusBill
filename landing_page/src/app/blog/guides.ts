@@ -2,6 +2,60 @@ import {pricing} from "./pricing";
 import {trendGuides} from "./trendGuides";
 export const guides = [
 {
+  "slug": "freelance-rate-increase-letter",
+  "topic": "Client communication",
+  "title": "Freelance rate increase letter for 2027 with two email templates",
+  "summary": "State the new rate, its effective date and which work it covers. Give the client a clear choice about future work and honor existing commitments.",
+  "intro": "A client has a monthly budget of $800. Raising your hourly rate from $80 to $92 sounds like a $12 conversation. For a buyer who books ten hours, the real decision is whether to approve another $120 or reduce the work. Put that decision in the email.",
+  "caption": "Two ways to keep the relationship at $92 an hour",
+  "columns": [
+    "Option",
+    "Hours",
+    "Total"
+  ],
+  "rows": [
+    [
+      "Current plan",
+      "10",
+      "$800"
+    ],
+    [
+      "Keep hours",
+      "10",
+      "$920"
+    ],
+    [
+      "Keep near budget",
+      "8.5",
+      "$782"
+    ]
+  ],
+  "result": "The increase is 15%. At 8.5 hours the client has $18 left in the budget.",
+  "sections": [
+    [
+      "How much notice should I give?",
+      "Read the renewal and notice clauses first. If you send a message on December 27, a January 1 start leaves only a few days. Choose a later date that meets the agreement and gives the client a realistic approval window. The examples below assume February 1 is permitted."
+    ],
+    [
+      "Email for a regular client",
+      "“Hi Alex, from February 1, 2027, my proposed rate for new design requests is $92 an hour. Your current project stays at the signed price. Ten hours per month would come to $920. If you’d like to stay under $800, I can reserve 8.5 hours and prioritize the newsletter. Which option fits your plans?”"
+    ],
+    [
+      "Email for a returning project client",
+      "“Hi Noor, thanks for asking about the spring catalog. My rate for new bookings from February 1 is $92 an hour. I estimate six hours for the existing layout, or $552. I’ll confirm the scope with you before starting. Would you like a fixed quote for the full catalog instead?”"
+    ],
+    [
+      "What if they ask for the old rate?",
+      "Ask which deliverable matters most. Cutting a meeting, reducing revision rounds or batching requests may preserve the result within budget. If the client needs all ten hours, avoid promising the same scope in less time without evidence."
+    ],
+    [
+      "How do I avoid changing past invoices?",
+      "Save written acceptance and export or retain the prior records before changing billing settings. Review the first new session in FocusBill against the approved rate. Check an older session separately so you can catch any discrepancy before invoicing."
+    ]
+  ]
+},
+
+{
   "slug": "bill-ai-code-review",
   "topic": "AI and development",
   "title": "Can a freelancer bill for reviewing AI-generated code?",
