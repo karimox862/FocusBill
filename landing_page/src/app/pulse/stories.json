@@ -1,5 +1,36 @@
 [
  {
+  "slug": "game-update-download-time",
+  "title": "How long will a game update take? Estimate it in five minutes",
+  "category": "Technology",
+  "date": "2026-12-28",
+  "alt": "An example download moves from 6 to 8 GB in five minutes. Six more blocks of 2 GB take 30 minutes at that pace.",
+  "summary": "Write down how much has downloaded, then check again five minutes later. Divide the remaining size by the amount downloaded in those five minutes and multiply by five. If you gained 2 GB and have 12 GB left, allow about 30 minutes for the download at that pace.",
+  "sections": [
+   [
+    "Can I finish before my friends start playing?",
+    "Suppose a 20 GB update shows 6 GB downloaded at 7:00 pm. At 7:05 pm it shows 8 GB. You have 12 GB left, or six more stretches of 2 GB. At five minutes per stretch, the download would finish around 7:35 pm.",
+    "For a 7:30 pm start, you would already be five minutes late. Tell your group when you expect the transfer to finish and leave time for any separate installation step. All sizes here are examples. Use the download total on your own screen."
+   ],
+   [
+    "Why does an 80 Mbps connection suggest only 20 minutes?",
+    "A byte contains eight bits. So 80 megabits per second (Mbps) works out to 10 megabytes per second (MB/s). Using decimal units, 12 GB is 12,000 MB. At a steady 10 MB/s, that takes 1,200 seconds, or 20 minutes.",
+    "Your five-minute sample averaged about 6.7 MB/s. That explains the ten-minute difference. If the display already says MB/s, use that number directly. Dividing it by eight again would turn a 20-minute estimate into 160 minutes."
+   ],
+   [
+    "What if the screen only shows a percentage?",
+    "For a single download with a fixed total, subtract the starting percentage from the current one. Moving from 30% to 40% in five minutes means ten percentage points per interval. The remaining 60 points would take six intervals, or 30 minutes.",
+    "If the counter stops moving, you have no usable rate. Check whether the label now says installing or verifying. Start a fresh sample if the download resumes. You can also use this method with GiB as long as every size in the calculation uses the same unit."
+   ]
+  ],
+  "sources": [
+   [
+    "NIST | Binary prefixes and byte conversions, IEC amendment published January 1999",
+    "https://physics.nist.gov/cuu/Units/binary.html"
+   ]
+  ]
+ },
+ {
   "slug": "notam-flight-status-passenger-check",
   "title": "Does a NOTAM mean your flight is canceled? What passengers should check",
   "category": "Travel",
