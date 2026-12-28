@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" font-family="DejaVu Sans" fill="#102650" font-weight="bold">
+<rect width="1200" height="675" fill="#f3f7ff"/>
+<text x="60" y="76" fill="#234fc0" font-size="27">FOCUSBILL   /   PULSE     •     TRAVEL EXAMPLE</text>
+<text x="58" y="163" font-size="55">Can you still make the gate?</text>
+<rect x="55" y="205" width="1090" height="335" rx="28" fill="white"/>
+<g font-size="30"><text x="95" y="277">2:00 pm arrival</text><text x="95" y="421">2:35 pm arrival</text>
+<text x="792" y="246">Boarding closes</text><text x="944" y="283">3:10 pm</text></g>
+<path d="M1000 320V500" stroke="#102650" stroke-width="5" stroke-dasharray="8 6"/>
+<rect x="100" y="301" width="900" height="65" rx="10" fill="#2254ce"/>
+<rect x="550" y="421" width="450" height="65" rx="10" fill="#007465"/>
+<g fill="white" font-size="34"><text x="132" y="345">70 minutes</text><text x="578" y="465">35 minutes</text></g>
+<text x="60" y="611" font-size="32">Boarding ends 20 minutes before the 3:30 pm departure.</text>
+</svg>

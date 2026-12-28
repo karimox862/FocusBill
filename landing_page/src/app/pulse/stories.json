@@ -1,5 +1,44 @@
 [
  {
+  "slug": "notam-flight-status-passenger-check",
+  "title": "Does a NOTAM mean your flight is canceled? What passengers should check",
+  "category": "Travel",
+  "date": "2026-12-28",
+  "alt": "Example itinerary. A 2 pm arrival leaves 70 minutes before boarding closes at 3:10 pm. A 2:35 pm arrival leaves 35 minutes.",
+  "summary": "No. A NOTAM tells flight crews about a change that matters to flight operations. Check your airline’s record for your flight and date before changing a booking. For a connection, compare the new arrival time with the next boarding cutoff.",
+  "sections": [
+   [
+    "What does a NOTAM actually tell you?",
+    "The Federal Aviation Administration describes a NOTAM as a way to get important information to people working on a flight when ordinary publication would come too late. Its examples include a change to an approach procedure and a temporary flight restriction. Those two notices can have very different consequences.",
+    "A screenshot may show the name of a place on your itinerary. It cannot, on its own, tell you what the airline has decided about your seat. Look for a flight-specific update before paying for a replacement ticket."
+   ],
+   [
+    "Which details should I check in my booking?",
+    "Open the airline app or website directly. Match the date, flight number and airports to your confirmation. Check each leg separately. Write down the latest departure, expected arrival and the time you checked. If the flight still shows as scheduled, keep following the airline’s check-in instructions.",
+    "If two screens disagree, ask the airline a specific question: “My reservation still shows the original departure, but the status page shows a delay. Which check-in time applies to my booking?”"
+   ],
+   [
+    "How much connection time would I really have?",
+    "Imagine your first flight arrives at 2:00 pm. Your next flight leaves at 3:30 pm, but its boarding pass says boarding closes at 3:10 pm. Your original window to reach the gate is 70 minutes. Use local times at the connecting airport.",
+    "Now move arrival to 2:35 pm. Counting to departure suggests 55 minutes. Counting to the gate cutoff gives you 35. If getting off the plane and walking takes 25 minutes, just 10 minutes remain. These times are illustrative. Check your own cutoff and allow for any security or terminal changes."
+   ],
+   [
+    "What should I ask before changing plans?",
+    "If the new window looks too short, give the airline both flight numbers and the revised times. Ask whether the connection is still possible and which alternatives are available under your ticket. If you have separate bookings, check each reservation before agreeing to a change."
+   ]
+  ],
+  "sources": [
+   [
+    "FAA, What is a NOTAM?, updated September 30, 2025",
+    "https://www.faa.gov/about/initiatives/notam/what_is_a_notam"
+   ],
+   [
+    "US Department of Transportation, Fly Rights, updated September 26, 2025",
+    "https://www.transportation.gov/airconsumer/fly-rights"
+   ]
+  ]
+ },
+ {
   "slug": "credit-score-settlement-verification",
   "title": "How to check a $100 million credit score settlement notice before you click",
   "category": "Money",
