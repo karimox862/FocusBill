@@ -2,6 +2,60 @@ import {pricing} from "./pricing";
 import {trendGuides} from "./trendGuides";
 export const guides = [
 {
+  "slug": "retainer-invoice-overage",
+  "topic": "Retainers",
+  "title": "How to invoice a January retainer and December overage",
+  "summary": "Separate next month’s prepaid work from last month’s approved extra hours. Label each service period and subtract any usable credits before calculating the balance.",
+  "intro": "A studio prepays $1,000 for ten hours each month. Its December log shows 12 hours and 20 minutes. The buyer expects a January invoice for $1,000. Sending a bare total of $1,210 invites a question that two clear lines could answer.",
+  "caption": "Sample invoice where combined billing is allowed",
+  "columns": [
+    "Service period",
+    "Basis",
+    "Amount"
+  ],
+  "rows": [
+    [
+      "January 2027",
+      "10 h prepaid",
+      "$1,000"
+    ],
+    [
+      "December 2026",
+      "140 min at $90/h",
+      "$210"
+    ],
+    [
+      "Invoice total",
+      "Before tax",
+      "$1,210"
+    ]
+  ],
+  "result": "The December base fee was already paid. Charging those ten hours again would duplicate $1,000.",
+  "sections": [
+    [
+      "How do I calculate a 20-minute fraction?",
+      "Subtract the 600 included minutes from 740 eligible minutes. Multiply the remaining 140 by $90 and divide by 60. Entering 2.20 hours instead would produce $198. That is $12 short because 0.20 of an hour is only 12 minutes."
+    ],
+    [
+      "What if the client has rollover time?",
+      "Check whether the credit is valid for December and whether it applies before the overage. A 30-minute credit leaves 110 extra minutes, or $165. The combined invoice becomes $1,165. Record which balance you used so the credit cannot roll forward twice."
+    ],
+    [
+      "What if only one extra hour was authorized?",
+      "At $90 an hour, include $90 of approved overage if the contract permits. Hold the other 80 minutes for discussion. Send the request history and ask the client to confirm whether those tasks fall inside the original scope. A time log documents work but cannot grant permission."
+    ],
+    [
+      "Can I use two invoices instead?",
+      "Yes, if the agreement and local requirements allow it. A buyer may require separate purchase orders or a different fiscal period for each charge. Ask accounts payable before combining them. Keep separate references for each document."
+    ],
+    [
+      "What should accompany the invoice?",
+      "“January reserves ten hours. December’s approved additional work covers the launch fixes on 16 and 18 December. I’ve attached the time breakdown and approval.” Review the December project entries in FocusBill and include only the relevant detail."
+    ]
+  ]
+},
+
+{
   "slug": "freelance-rate-increase-letter",
   "topic": "Client communication",
   "title": "Freelance rate increase letter for 2027 with two email templates",

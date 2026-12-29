@@ -13,6 +13,7 @@ export const generateStaticParams = () => posts.map(({slug})=>({slug}));
 function find({params}:Props){return posts.find(p=>p.slug===params.slug) ?? notFound()}
 const base = "https://www.focusbill.me";
 const releases: Record<string,string[]> = {
+  "retainer-invoice-overage": ["2026-12-29","FocusBill’s monthly retainer worksheet","https://www.focusbill.me/blog/monthly-retainer-hours"],
   "freelance-rate-increase-letter": ["2026-12-27","FocusBill’s hourly rate worksheet","https://www.focusbill.me/blog/freelance-hourly-rate"],
   "bill-ai-code-review": ["2026-12-25","GitHub’s guide to agentic engineering","https://github.blog/ai-and-ml/github-copilot/beyond-code-generation-a-developers-guide-to-agentic-engineering/"],
   "invoice-partial-payment": ["2026-12-23","Stripe’s guide to partial payments","https://docs.stripe.com/invoicing/partial-payments"],
@@ -31,6 +32,7 @@ const releases: Record<string,string[]> = {
   "gpt-63-astra-freelance-billing": ["2026-12-19","OpenAI’s GPT-6.3 Astra announcement","https://openai.com/index/introducing-gpt-6-3-astra/"],
 };
 const groups = [
+  ["retainer-invoice-overage","monthly-retainer-hours"],
   ["freelance-rate-increase-letter","freelance-hourly-rate"],
   ["bill-ai-code-review","hourly-invoice-example"],
   ["invoice-partial-payment","deposit-invoice-example"],
