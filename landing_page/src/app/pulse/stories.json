@@ -1,5 +1,44 @@
 [
  {
+  "slug": "lake-tahoe-chain-controls",
+  "title": "Do AWD cars need chains for Lake Tahoe? California R2 and R3 explained",
+  "category": "Travel",
+  "date": "2026-12-29",
+  "alt": "California chain controls for an AWD car with four snow-tread tires. At R2 carry traction devices. At R3 fit them as directed.",
+  "summary": "Yes, bring traction devices for California chain control areas even if you drive an all-wheel-drive car. Under R2, AWD or four-wheel drive with snow-tread tires on all four wheels qualifies for an exception to fitting them. Under R3, every vehicle must use them.",
+  "sections": [
+   [
+    "What should I check before leaving for Tahoe?",
+    "Look up the road you plan to drive on Caltrans QuickMap. Check both closures and chain controls along the whole route. A forecast for the lake tells you little about the restrictions at a particular checkpoint. This guide covers California only.",
+    "For example, if you plan to take I-80 over Donner Summit, check that stretch separately from the roads near your lodging. If the highway is closed, a set of chains does not give you permission to continue."
+   ],
+   [
+    "Does my rental car qualify for the R2 exception?",
+    "Suppose the booking says “AWD SUV.” That answers only one question. You still need to confirm that all four wheels have snow-tread tires and that you can carry compatible traction devices. Ask the rental desk to check the actual car with you.",
+    "Compare that with a two-wheel-drive car with four snow-tread tires. Under California’s standard R2 rule, that car still needs traction devices fitted. Tires alone do not meet both conditions."
+   ],
+   [
+    "What if the sign says R3 but my phone says R2?",
+    "Follow the posted signs and instructions from Caltrans or California Highway Patrol staff. R3 requires chains or traction devices on every vehicle, including the AWD rental in the example.",
+    "Before you book, ask whether the rental agreement allows you to fit the devices specified in the vehicle manual. If you cannot meet the requirements, change your travel plans. Recheck the route before the return trip, too."
+   ]
+  ],
+  "sources": [
+   [
+    "Caltrans | Chain control requirements, checked December 29, 2026",
+    "https://dot.ca.gov/travel/winter-driving-tips/chain-controls"
+   ],
+   [
+    "Caltrans | Winter Driving brochure, October 2019 (PDF)",
+    "https://dot.ca.gov/-/media/dot-media/programs/maintenance/documents/winter-driving-working-2019-a11y.pdf"
+   ],
+   [
+    "Caltrans QuickMap | Live California road conditions",
+    "https://quickmap.dot.ca.gov/"
+   ]
+  ]
+ },
+ {
   "slug": "game-update-download-time",
   "title": "How long will a game update take? Estimate it in five minutes",
   "category": "Technology",
