@@ -1,5 +1,40 @@
 [
  {
+  "slug": "store-closed-prepaid-order",
+  "title": "Store closed before pickup? How to dispute a prepaid order on a US credit card",
+  "category": "Money",
+  "date": "2026-12-29",
+  "alt": "A sample receipt shows a $96 credit card charge, $24 already refunded and $72 still unresolved.",
+  "summary": "If a shop missed your agreed pickup and you received nothing, save the order confirmation and check for refunds. Ask the seller for the outstanding amount and contact your credit card issuer promptly. A store closure alone does not tell you what happened to your order.",
+  "sections": [
+   [
+    "What if the pickup date is still ahead?",
+    "Look for a cancellation email, a change of pickup location or a refund notice. Ask the seller in writing whether it will fulfill your specific order. If the date is still ahead, describe the uncertainty accurately when you call your issuer.",
+    "Save the promised pickup time and address, the amount charged and any reply. A screenshot of a closed storefront tells the issuer much less than a dated message canceling your order."
+   ],
+   [
+    "How much should I report after a partial refund?",
+    "Suppose you prepaid $96 for four pastry boxes. The shop canceled the order and a $24 credit has posted. You received no boxes. The amount still unresolved is $96 minus $24, or $72. If a refund is only promised, identify it as pending and tell the issuer when it posts.",
+    "Here is a description you can adapt. “I authorized a $96 purchase on December 12 for pickup on December 20. The shop canceled and supplied nothing. A $24 credit posted on December 22. I am disputing the remaining $72 for goods I did not receive.”"
+   ],
+   [
+    "Which date starts the 60-day window?",
+    "For US consumer credit cards, the FTC says an item that was not delivered as agreed can qualify as a billing error. Your written notice must reach the issuer within 60 days after it sent the first bill showing the error. Check that statement now. Waiting for the shop to reply could cost you time.",
+    "Use the billing inquiries address on the statement. Include your name, address, account number, disputed amount and explanation. Send copies of supporting records, keep the originals and retain proof of delivery. Continue paying the undisputed part of the bill."
+   ],
+   [
+    "What if I paid another way?",
+    "This example covers a purchase made directly with a personal US credit card. For a debit card, gift card or business card, ask the provider which procedure and deadline apply. Keep your receipt and refund records whichever method you used."
+   ]
+  ],
+  "sources": [
+   [
+    "Federal Trade Commission | Using Credit Cards and Disputing Charges, May 2022",
+    "https://consumer.ftc.gov/articles/using-credit-cards-disputing-charges"
+   ]
+  ]
+ },
+ {
   "slug": "lake-tahoe-chain-controls",
   "title": "Do AWD cars need chains for Lake Tahoe? California R2 and R3 explained",
   "category": "Travel",
