@@ -1,5 +1,40 @@
 [
  {
+  "slug": "premier-league-game-in-hand",
+  "title": "Premier League table: Can a game in hand erase a three-point gap?",
+  "category": "Sports",
+  "date": "2026-12-30",
+  "alt": "Two fictional clubs. Blue has 40 points and plus 12 goal difference. Green starts on 37 and plus 10. A 3-0 win takes Green to 40 and plus 13.",
+  "summary": "Yes. A win in a game in hand can close a three-point gap. Whether it puts your club ahead depends on the score. Check the opponent first. If the two clubs play each other, both add a match to their totals and the difference in games played stays the same.",
+  "sections": [
+   [
+    "How do I spot a game in hand?",
+    "Look at the matches played column, often marked P or PL. If Blue has played 19 matches and Green has played 18, Green has one game in hand relative to Blue. Both clubs are fictional. The example below keeps Blue idle while Green plays a third club.",
+    "Blue has 40 points and Green has 37. A loss leaves Green on 37, a draw takes it to 38 and a win brings it to 40. Only a win makes the other columns matter for this comparison."
+   ],
+   [
+    "Why might a 2-0 win leave Green behind?",
+    "Start Blue on 35 goals scored and 23 conceded, a goal difference of +12. Green has scored 31 and conceded 21, giving it +10. A 2-0 win gives Green +12 too. Blue stays ahead because it has scored 35 goals to Green’s 33.",
+    "Now try 5-3 instead. The winning margin is still two, so the clubs still share the same goal difference. But Green has now scored 36 goals and moves ahead on goals scored. A 3-0 win also puts Green ahead, this time on goal difference alone at +13."
+   ],
+   [
+    "What changes if Green plays Blue directly?",
+    "Reset the example to the original standings. A 1-0 win for Green adds one to its goal difference and takes one away from Blue’s. Both end on 40 points and +11. Blue still leads on goals scored, 35 to 32.",
+    "Count the games again. Blue has played 20 and Green has played 19. Green has drawn level on points and still has a game in hand. When comparing a fixture list with a table, write down both new match counts before you add any more points."
+   ]
+  ],
+  "sources": [
+   [
+    "Premier League | Points and table rules, checked December 30, 2026",
+    "https://www.premierleague.com/en/premier-league-explained"
+   ],
+   [
+    "Premier League | When head-to-head records matter, July 14, 2019",
+    "https://www.premierleague.com/en/news/1262217"
+   ]
+  ]
+ },
+ {
   "slug": "snowfall-vs-snow-depth",
   "title": "Snowfall vs. snow depth: Which number counts on a snow removal invoice?",
   "category": "Business",
