@@ -1,5 +1,36 @@
 [
  {
+  "slug": "snowfall-vs-snow-depth",
+  "title": "Snowfall vs. snow depth: Which number counts on a snow removal invoice?",
+  "category": "Business",
+  "date": "2026-12-30",
+  "alt": "Example invoice check. A station recorded 3.6 inches of new snowfall and 5 inches of total depth. Only the depth meets a four-inch threshold.",
+  "summary": "Check which measurement your agreement names. Snowfall tells you how much new snow accumulated over a period. Snow depth tells you how much is on the ground at a particular time, including older snow. The two figures can put the same job on opposite sides of a pricing threshold.",
+  "sections": [
+   [
+    "How can 3.6 inches of snowfall leave 5 inches on the ground?",
+    "Imagine a weather station reports 3.6 inches of new snow over 24 hours and a total depth of 5 inches at 7 am. Snow left from an earlier storm can contribute to that depth. You cannot reliably subtract 3.6 from 5 to find out how much old snow there was.",
+    "The National Weather Service instructs observers to measure new snowfall to the nearest tenth of an inch and report depth to the nearest whole inch. Snow can also settle or melt before the depth reading. Even a careful observer can produce two numbers that do not add up neatly."
+   ],
+   [
+    "Would a four-inch surcharge apply?",
+    "Suppose a contractor charges $80 per visit plus $25 when new snowfall reaches at least 4 inches in the 24 hours ending at 7 am. The contract names the station above. Its 3.6-inch snowfall report leaves the invoice at $80. Rounding that figure to 4 would change the bill.",
+    "Change just one term. If the surcharge instead depends on total depth at that station at 7 am, the 5-inch reading qualifies. The invoice becomes $105. These are illustrative prices. A contract based on conditions at the property would need a reading from that location."
+   ],
+   [
+    "What should I ask for before approving the bill?",
+    "Ask for the measurement label, location and observation time. For snowfall, ask when the reporting period started, too. A storm spanning midnight may cover parts of two reporting days. Adding two full daily reports could include snow from outside the agreed window.",
+    "Try this wording. “Could you send the observation used for the $25 charge? Our agreement specifies new snowfall for the 24 hours ending at 7 am. The screenshot I have shows total depth.” Keep the reply with the invoice so both sides can check the same record."
+   ]
+  ],
+  "sources": [
+   [
+    "National Weather Service | Snow Measurement Guidelines, September 2013 (PDF)",
+    "https://www.weather.gov/media/coop/Snow_Measurement_Guidelines-2014.pdf"
+   ]
+  ]
+ },
+ {
   "slug": "store-closed-prepaid-order",
   "title": "Store closed before pickup? How to dispute a prepaid order on a US credit card",
   "category": "Money",
