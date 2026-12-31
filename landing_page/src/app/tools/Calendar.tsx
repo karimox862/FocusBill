@@ -5,7 +5,7 @@ export const regions:Record<string,string[]>={'Manual only':[],...holidays}
 export function closed(v:Values){return [...(regions[v.region]||[]),...v.closures.split(/[\s,]+/).filter(Boolean)]}
 const fmt=(d:Date)=>d.toISOString().slice(0,10)
 export function Calendar({v,rows}:{v:Values,rows:string[][]}){
- const [offset,move]=useState(0)
+ const [offset,move]=useState(v.mode==="0"||v.mode==="2"?0:9999)
  const [msg,set]=useState('')
  const end=v.mode==='0'?v.end:rows[0][1], start=v.start
  const low=start<end?start:end,high=start>end?start:end
@@ -19,7 +19,7 @@ export function Calendar({v,rows}:{v:Values,rows:string[][]}){
  const weekend=v.weekend==='Sun only'?[0]:v.weekend==='Fri + Sat'?[5,6]:[0,6]
  for(let d=new Date(first);d.getUTCMonth()===month;d.setUTCDate(d.getUTCDate()+1)){
  const k=fmt(d),reason=k<low||k>high?'Outside':k===start&&v.include!=='yes'?'Start excluded':weekend.includes(d.getUTCDay())?'Weekend':skip.has(k)?'Closure':v.mode==='3'&&k>=rows[1][1]?'Window':'Workday'
- days.push(<button key={k} title={reason} aria-label={k+' '+reason} data-kind={reason} style={{gridColumnStart:days.length?undefined:blank+1}} onClick={()=>set(k+' · '+reason)}>{d.getUTCDate()}</button>)
+ days.push(<button key={k} title={reason} aria-label={k+' '+reason} data-kind={reason} data-due={k===end&&v.mode!=='0'} style={{gridColumnStart:days.length?undefined:blank+1}} onClick={()=>set(k+' · '+reason)}>{d.getUTCDate()}</button>)
  }
  const from=v.mode==='3'?rows[1][1]:end
  function save(){
@@ -29,7 +29,7 @@ export function Calendar({v,rows}:{v:Values,rows:string[][]}){
  }
  return <div className="planner"><div className="flex justify-between items-center"><button disabled={!at} aria-label="Previous month" onClick={()=>move(at-1)}>←</button><b>{first.toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'})}</b><button disabled={at===max} aria-label="Next month" onClick={()=>move(at+1)}>→</button></div>
  <div className="days">{'SMTWTFS'.split('').map((x,i)=><b key={i}>{x}</b>)}{days}</div>
- <p>Blue counts · Peach skips · Green marks the delivery window. Select a date for details.</p><p role="status">{msg}</p>
+ <p><span className="key">Workday</span><span className="key off">Skipped</span>{v.mode!=='0'&&<span className="key due">{v.mode==='3'?'Delivery':'Due date'}</span>}</p><p role="status">{msg}</p>
  {v.mode!=='0'&&<button onClick={save}>Save to calendar</button>}
- <button onClick={async()=>{try{await navigator.clipboard.writeText(location.origin+location.pathname+'#plan='+encodeURIComponent(JSON.stringify(v)));set('Link copied including dates and closures')}catch{set('Clipboard unavailable')}}}>Copy link with dates &amp; closures</button></div>
+ <button title="Includes dates and closures" onClick={async()=>{try{await navigator.clipboard.writeText(location.origin+location.pathname+'#plan='+encodeURIComponent(JSON.stringify(v)));set('Link copied including dates and closures')}catch{set('Clipboard unavailable')}}}>Copy plan link</button></div>
 }

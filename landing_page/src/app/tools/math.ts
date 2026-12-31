@@ -85,7 +85,7 @@ export function calculate(tool:Tool,v:Values):string[][]{
   for(let t=start+(v.include==='yes'?0:step);t<=end&&count<target;t+=step){
    if(t>Date.UTC(2199,11,31))throw Error('Result falls after 2199.')
    if(t<Date.UTC(1900,0,1))throw Error('Result before 1900.')
-   if(v.region&&v.region!=='Manual only'&&(t<Date.UTC(2026,0,1)||t>=Date.UTC(2029,0,1)))throw Error('Holiday presets cover 2026 through 2028. Switch to Manual only for other dates.')
+   if(v.region&&v.region!=='Manual only'&&(t<Date.UTC(2026,0,1)||t>=Date.UTC(2029,0,1)))throw Error('Holiday presets cover 2026 through 2028. Switch to No automatic holidays for other dates.')
    last=t
    if(weekend.includes(new Date(t).getUTCDay()))off++
    else if(closed.has(t))holidays++

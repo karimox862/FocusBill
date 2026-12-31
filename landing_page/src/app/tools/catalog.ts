@@ -64,13 +64,13 @@ export const catalog = {
  link:'/blog/freelance-hourly-rate',action:'Estimate a freelance hourly rate'
  },
  'business-days-calculator':{
- name:'Business days calculator',topic:'Deadlines',title:'Business Days Calculator | Add, Subtract or Find Delivery Dates',
- summary:'Count working days between two dates or add business days to a start date. Choose your weekend, exclude holidays and control whether the first day counts.',
+ name:'Business days calculator',topic:'Deadlines',title:'Business Days Calculator | Add, Subtract or Count Workdays',
+ summary:'Count working days between two dates, find a deadline or estimate delivery. Choose which weekends and holidays to skip.',
  formula:'Business days = calendar dates in the selected interval − weekend dates − weekday closures.',
  example:'From Friday, January 8 to Friday, January 15, 2027, excluding the first Friday, there are five Monday to Friday workdays. Close on Wednesday, January 13 and only four remain.',
  question:'When is five business days after Friday?',
  answer:'With Saturday and Sunday off, start counting on Monday. The fifth day is the following Friday. A weekday holiday pushes the deadline to Monday if that Monday is open.',
- limit:'Add the dates your organization actually closes, including observed holidays. No public holidays are assumed. Duplicate dates and closures on weekends never count twice. Check contract rules for legal deadlines.',
+ limit:'Add the dates your organization actually closes, including observed holidays. By default, public holidays count as workdays unless you select a calendar or add closures. Duplicate dates and closures on weekends never count twice. Check contract rules for legal deadlines.',
  link:'/blog/invoice-partial-payment',action:'Record a payment before the due date'
  },
  'profit-margin-calculator':{

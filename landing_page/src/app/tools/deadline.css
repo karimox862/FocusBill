@@ -1,0 +1,61 @@
+.deadline{margin:26px 0 40px;color:#14274a;--ink:#183cae}
+.desk{display:grid;grid-template-columns:1.06fr 1fr;border:1px solid #d7e0f1;border-radius:26px;overflow:hidden;box-shadow:0 16px 46px #10276210;background:#fff}
+.controls,.outcome{min-width:0;padding:24px}
+.controls{display:flex;flex-direction:column;gap:14px}
+.deadline .pair,.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.modes{background:#eef3fc;border-radius:15px;padding:5px;gap:4px}
+.deadline button,.controls summary{cursor:pointer;font-size:14px;font-weight:600;border-radius:10px}
+.modes button{padding:10px 1px}
+.deadline .controls [aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink);box-shadow:0 3px 9px #19377522}
+.deadline button:hover:not(:disabled){box-shadow:0 0 0 2px #7b99ec}
+.deadline button:disabled{cursor:default}
+.deadline .controls :is(input,select){margin:5px 0 0;font-size:16px;padding:10px 8px;height:46px;min-width:0;max-width:100%;border-radius:10px}
+.deadline .today{align-self:flex-start;color:var(--ink);margin-top:-9px;text-decoration:underline}
+.controls strong,.controls label,.controls small{font-size:14px;letter-spacing:0;text-transform:none;line-height:1.4}
+.controls small{margin-top:-10px;color:#4d6081;font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips strong{width:100%;margin-bottom:2px}
+.chips button{flex:1;min-width:34px;padding:8px 4px;border:1px solid #d4deef;color:var(--ink)}
+.outcome{background:#f2f6ff;display:flex;flex-direction:column;gap:12px}
+.sky{background:#102671 url('/tools/workday-hills.svg') right bottom/cover no-repeat;color:white;border-radius:18px;padding:19px 20px 39px}
+.sky strong{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#a9f6e6}
+.sky output{display:block;font-size:clamp(23px,2.2vw,33px);font-weight:750;line-height:1.15;letter-spacing:-.04em;margin:6px 0}
+.sky span,.omit{font-size:14px}
+.deadline .planner{background:white;margin:0;width:100%;padding:14px;line-height:1.35}
+.deadline .planner button{font-size:13px;background:#edf2ff;color:var(--ink);padding:10px}
+.deadline .days [data-kind=Outside]{visibility:visible;background:white;color:#69748b;font-weight:400}
+.deadline .days button{background:#ffeadb;color:#983f14;padding:9px 0}
+.deadline .days [data-kind=Workday]{background:#deebff;color:#1642a8}
+.deadline .days :is([data-due=true],[data-kind=Window]){background:#087564;color:white}
+.deadline .days b{font-size:12px;color:#536385}
+.key{font-size:12px;margin-right:10px}
+.key:before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:#88b6ff}
+.key.off:before{background:#ffb788}.key.due:before{background:#087564}
+.deadline .planner p{font-size:13px;margin-bottom:6px}
+.deadline .copydate{background:var(--ink);color:white;padding:12px}
+.reference{margin-top:34px}
+.reference dl{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px;margin-top:14px}
+.reference dl div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px solid #dae3f1;padding:12px 0}
+.reference dd{font-weight:650;color:var(--ink)}
+@media(max-width:850px){.desk,.reference dl{grid-template-columns:1fr}.controls,.outcome{padding:15px}.chips button{min-width:28px}.deadline .pair{gap:5px}.deadline .controls input{padding:6px 2px}.deadline .planner{padding:10px}.sky{padding:14px 12px 35px}.sky span{font-size:12px}.controls label{font-size:13px}}
+.sky{background-size:100% 100%;padding-bottom:47px}
+.chips button{white-space:nowrap}
+.controls .pair{align-items:end}
+.reference h2{font-size:clamp(22px,3vw,31px);font-weight:700;letter-spacing:-.035em}
+@media(max-width:850px){
+ .desk{background:#f2f6ff;padding:12px;gap:12px}
+ .outcome{display:contents}
+ .sky{order:-1;padding:15px 12px 42px}
+ .controls{background:white;border-radius:17px;padding:12px}
+ .deadline .controls .chips button{font-size:13px;min-width:23px}
+ .chips{gap:3px}
+ .deadline .controls .pair .pair{gap:3px}
+ .deadline .controls .pair .pair label{font-size:12px}
+ .deadline .controls .pair .pair input{padding-left:6px}
+ .deadline .controls input[type=date]{font-size:14px}
+}
+@media(max-width:370px){
+ .deadline .controls>.pair{grid-template-columns:1fr}
+ .deadline .controls .chips button{font-size:12px;padding:9px 1px}
+ .deadline .controls .pair .pair{gap:8px}
+}
