@@ -2,6 +2,60 @@ import {pricing} from "./pricing";
 import {trendGuides} from "./trendGuides";
 export const guides = [
 {
+  "slug": "freelance-income-plan-2027",
+  "topic": "Annual planning",
+  "title": "2027 freelance income calculator based on billable days",
+  "summary": "Divide your annual revenue target by the days you expect to invoice. For $90,000 across 150 billable days, you need an average of $600 per day before costs and taxes.",
+  "intro": "Start with last year’s calendar. Pick four normal weeks and mark the days you actually invoiced. If you worked five days but billed three, building next year’s plan around five paid days assumes every proposal, sales call and admin task will disappear.",
+  "caption": "Illustrative 2027 capacity plan",
+  "columns": [
+    "Step",
+    "Calculation",
+    "Result"
+  ],
+  "rows": [
+    [
+      "Available days",
+      "46 weeks × 5",
+      "230 days"
+    ],
+    [
+      "Nonbillable time",
+      "230 minus 80",
+      "150 days"
+    ],
+    [
+      "Required rate",
+      "$90,000 ÷ 150",
+      "$600/day"
+    ]
+  ],
+  "result": "At six billable hours per paid day the target is $100 per billable hour.",
+  "sections": [
+    [
+      "How do I count half days?",
+      "Choose one standard day length. If yours is six hours, two three-hour client sessions equal one billable day even when they occur on different dates. Add the eligible hours first and divide once. Use FocusBill’s client logs to check your estimate against completed work."
+    ],
+    [
+      "What should the annual target include?",
+      "Work backward from the business revenue you need. For example, $78,000 for owner compensation and reserves plus $12,000 of overhead gives a $90,000 sales target. This simplified total is before personal taxes. Check your own costs and tax obligations separately."
+    ],
+    [
+      "What if January starts slowly?",
+      "Try 135 paid days instead of 150. The same $90,000 target needs about $666.67 per day. At the original $600 rate you would bring in $81,000, leaving a $9,000 gap. Decide whether to raise future quotes, book more paid days or revise the goal."
+    ],
+    [
+      "How do I price a fixed project?",
+      "For a three-day assignment, $600 per day gives a starting point of $1,800 before separate expenses. Include briefing, revisions and handoff in the estimate. A fourth day at the same fixed price brings the realized rate down to $450."
+    ],
+    [
+      "What should I check each month?",
+      "Write down revenue earned, money collected, billable days and remaining booked work. Divide remaining target revenue by remaining billable capacity. Keep late payments on a separate cash-flow list so a collection delay does not distort the price of your next project."
+    ]
+  ]
+},
+
+{
   "slug": "retainer-invoice-overage",
   "topic": "Retainers",
   "title": "How to invoice a January retainer and December overage",
