@@ -1,5 +1,40 @@
 [
  {
+  "slug": "flood-damage-inventory-home-office",
+  "title": "How to make a flood damage inventory for your home office",
+  "category": "Business",
+  "date": "2026-12-31",
+  "alt": "An example $820 receipt splits into a $600 monitor, a $140 dock and an $80 keyboard. The two damaged items cost $740 originally.",
+  "summary": "Give each damaged item its own row and link it to a photo and proof of purchase. If you have flood insurance, notify your carrier or agent immediately. You can start with email receipts from a safe location while you wait for authorities to clear the property for reentry.",
+  "sections": [
+   [
+    "What belongs in each row?",
+    "Start with an item ID, room, description, make, model, serial number, purchase date, original price and a short note about visible damage. Add the names of any supporting files. FEMA’s flood insurance handbook recommends attaching records such as receipts or purchase orders.",
+    "For example, give a monitor the ID Office-01. Save the order confirmation as Order-184.pdf and put that filename in the row. Once officials say it is safe to return and floodwaters have receded, photograph the damage from a safe position. Use Office-01 for the photo filenames too. Leave the serial number pending if you cannot safely read it."
+   ],
+   [
+    "What if one receipt covers three items?",
+    "Suppose an $820 order included a $600 monitor, a $140 dock and an $80 keyboard. Water reached the monitor and dock, but the keyboard was stored upstairs and stayed dry. Enter $600 for Office-01 and $140 for Office-02. Reference Order-184.pdf in both rows.",
+    "The original prices of the affected items add up to $740. Note the dry keyboard alongside the receipt so a reviewer can account for the remaining $80. Counting the entire order twice would turn $740 into $1,640. Neither the receipt total nor your subtotal establishes an insurance payout."
+   ],
+   [
+    "How should I record equipment that belongs to a client?",
+    "Keep a separate owner column. For a borrowed laptop, record the client’s name and any asset tag from the handover email. Keep it out of your own purchase subtotal. If you lack a receipt for something you bought, flag the missing record and ask your adjuster what other evidence they can use.",
+    "Send the insurer a specific question about business use and ownership. “I work from home and have listed my own equipment separately from a client laptop. Which items should I document under this policy, and what records do you need for each?” Keep the response with your inventory."
+   ]
+  ],
+  "sources": [
+   [
+    "FEMA | National Flood Insurance Program Claims Handbook, August 6, 2024",
+    "https://agents.floodsmart.gov/resource-library/en/nfip-claims-handbook"
+   ],
+   [
+    "FloodSmart | Starting a flood claim, checked December 31, 2026",
+    "https://www.floodsmart.gov/recover/start-a-claim"
+   ]
+  ]
+ },
+ {
   "slug": "premier-league-game-in-hand",
   "title": "Premier League table: Can a game in hand erase a three-point gap?",
   "category": "Sports",
