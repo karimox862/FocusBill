@@ -1,3 +1,4 @@
+import Batch from '../Batch'
 import {notFound} from 'next/navigation'
 import {catalog,keys,type Tool} from '../catalog'
 import {art} from '../art'
@@ -19,6 +20,11 @@ export default function Page({params:{slug}}:Props){
  return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(data)}}/>
  <a href="/tools" className="tag">Tools / {t.topic}</a><h1>{t.name}</h1><p className="intro">{t.summary}</p>
  <Panel key={slug} tool={slug}/>
+ {slug==='business-days-calculator'&&<div className="reading"><h2>How long is 7 to 10 business days?</h2><p>Usually 9 to 14 calendar days when counting after the start, skipping Saturdays and Sundays. For a Thursday, December 31, 2026 start, skipping New Year’s Day moves the range to January 12 through 15, 2027. Choose a range above and check the start date. Add processing time separately if shipping starts after dispatch.</p>
+ <p>Choose a regional calendar for observed closures in 2026 to 2028. Canada assumes next available weekdays for weekend holidays. Substitute days and employer schedules vary. Use Manual only to replace the preset. Saved calendar windows include intervening days.</p>
+ <a href="/tools/resources">Compare calendars and download 2027 workdays →</a></div>}
+ {slug==='time-to-decimal-calculator'&&<><Batch/><div className="reading"><h2>How do I convert a week of timesheets?</h2><p>Paste 7:45, 6:20, 8:15, 7:30 and 5:50 on separate lines. The 2,140 minutes total 35.6667 hours. At $50 per hour that gives $1,783.33 with a single final rounding. Compare an increment of 15 with 1 before invoicing.</p></div></>}
+ <div className="planner"><a href="/tools/resources">Free PDF charts and Excel templates</a><a href="/blog/biweekly-timesheet-calculator#card">Two-week time card</a><a href="/blog/time-clock-calculator-lunch-break">Hours minus lunch</a></div>
  {slug==='business-days-calculator'&&<div className="reading"><h2>How do I find 3 business days from today?</h2><p>Choose From today to use your device’s local date. Select 3 days. Starting on Friday, Monday is day one and Wednesday is day three if weekends are off. If Monday is closed, enter its date and the deadline moves to Thursday.</p><h2>How many working days are between two dates?</h2><p>Choose Between dates. The end counts if open. Set Count start to yes for a full work schedule. Monday through Friday then counts as five days instead of four.</p></div>}
  {art[slug]?.map(x=><img key={x.src} src={x.src} alt={x.alt} width="1200" height="630" loading="lazy" className="mx-auto mt-8 rounded-2xl w-full max-w-2xl"/>)}
  <div className="reading"><small>Calculation guide · FocusBill</small><h2>How does the {t.name.toLowerCase()} work?</h2>

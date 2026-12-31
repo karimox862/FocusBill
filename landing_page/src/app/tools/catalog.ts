@@ -1,4 +1,7 @@
 export const catalog = {
+ 'salary-to-hourly':{name:'Salary to hourly calculator',topic:'Pay',title:'Salary to Hourly Calculator | Compare Paid and Worked Hours',summary:'Compare gross pay per scheduled hour with pay per hour actually worked after paid leave. Include regular unpaid extra hours.',formula:'Scheduled rate = annual salary ÷ (weekly hours × 52). Effective rate uses weeks worked and extra hours.',example:'At $62,400 a year for 40 hours a week, scheduled pay is $30 per hour. With four paid weeks off and five extra hours each working week, $62,400 ÷ 2,160 is $28.89.',question:'Should I subtract unpaid leave?',answer:'Use the gross amount you actually expect to receive for the year. The weeks off field here assumes paid leave.',limit:'This comparison excludes tax, benefits and additional overtime pay. It does not determine a legal pay rate.',link:'/tools/overtime-calculator',action:'Compare overtime pay'},
+ 'project-profitability':{name:'Freelance project profitability calculator',topic:'Pricing',title:'Project Profit Calculator | Include Your Own Time',summary:'Find your effective hourly earnings, break-even fee and profit after allowing for your time.',formula:'Economic profit = fee minus expenses minus hours × target hourly rate.',example:'A $900 project with $120 of expenses leaves $780. After 15 hours at a $50 target, the surplus is $30. One more hour turns it into a $20 shortfall.',question:'Should revisions count?',answer:'Include calls, revisions and admin even if you cannot bill them separately. Add any subcontractor costs to expenses.',limit:'A planning estimate before tax. The allowance for your own time is not a tax deduction.',link:'/blog/freelance-day-rate',action:'Plan a day rate'},
+
  'minutes-to-decimal-hours':{
  name:'Minutes to decimal hours calculator',topic:'Time entries',title:'Minutes to Decimal Hours Calculator | Add Multiple Entries',
  summary:'Divide total minutes by 60 to get decimal hours. Paste a list of sessions to see the exact total and how much rounding each entry would change it.',
@@ -41,7 +44,7 @@ export const catalog = {
  link:'/blog/time-clock-calculator-lunch-break', action:'Subtract unpaid lunch from a shift'
  },
  'time-to-decimal-calculator':{
- name:'Time to decimal calculator',topic:'Timesheets',title:'Time to Decimal Calculator | Hours and Minutes Conversion',
+ name:'Time to decimal calculator',topic:'Timesheets',title:'Time to Decimal Calculator | Convert Timesheets to Excel',
  summary:'Convert hours and minutes to decimal hours for a timesheet or turn decimal hours back into clock time. Compare exact minutes with rounded entries.',
  formula:'Decimal hours = whole hours + minutes ÷ 60.',
  example:'7 hours 45 minutes is 7 + 45 ÷ 60 = 7.75 hours. Entering 7.45 instead records 7 hours 27 minutes. At $60 per hour the missing 18 minutes cost $18.',
@@ -61,7 +64,7 @@ export const catalog = {
  link:'/blog/freelance-hourly-rate',action:'Estimate a freelance hourly rate'
  },
  'business-days-calculator':{
- name:'Business days calculator',topic:'Deadlines',title:'Business Days Calculator | Count Workdays or Add Days',
+ name:'Business days calculator',topic:'Deadlines',title:'Business Days Calculator | Add, Subtract or Find Delivery Dates',
  summary:'Count working days between two dates or add business days to a start date. Choose your weekend, exclude holidays and control whether the first day counts.',
  formula:'Business days = calendar dates in the selected interval − weekend dates − weekday closures.',
  example:'From Friday, January 8 to Friday, January 15, 2027, excluding the first Friday, there are five Monday to Friday workdays. Close on Wednesday, January 13 and only four remain.',

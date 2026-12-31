@@ -15,8 +15,16 @@ export function calculate(tool:Tool,v:Values):string[][]{
    throw Error('Check '+key+'. Enter '+min+' to '+max+(places?' with up to '+places+' decimals.':' in whole numbers.'))
   return n
  }
- const alt=v.mode==='1'
+ const alt=v.mode==='1'||(tool==='business-days-calculator'&&v.mode!=='0')
  switch(tool){
+ case 'salary-to-hourly':{
+ const pay=num('salary'),h=num('weekly',168,.01),w=52-num('leave',51.99),x=num('extra',168-h)
+ return [['Effective hourly rate',usd(pay/(w*(h+x)))],['Scheduled rate',usd(pay/(52*h))],['Worked hours',String(+((h+x)*w).toFixed(4))]]
+ }
+ case 'project-profitability':{
+ const f=num('fee'),e=num('expenses'),h=num('time',100000,.01),g=num('goal'),cost=e+h*g
+ return [['After time allowance',usd(f-cost)],['Earnings per hour',usd((f-e)/h)],['Break-even fee',usd(cost)],['Margin after time',f?pct((f-cost)/f*100):'Undefined']]
+ }
  case 'minutes-to-decimal-hours':{
   const items=v.entries.trim().split(/[\s,]+/)
   if(items.length>1000||items.some(s=>!/^\d{1,6}$/.test(s)))throw Error('Enter up to 1,000 whole-minute entries, each from 0 to 999999.')
@@ -71,15 +79,19 @@ export function calculate(tool:Tool,v:Values):string[][]{
   if(end<start)throw Error('Choose an end date on or after the start.')
   const closed=new Set(v.closures.split(/[\s,]+/).filter(Boolean).map(date))
   const weekend=v.weekend==='Fri + Sat'?[5,6]:v.weekend==='Sun only'?[0]:[6,0]
-  let count=0,off=0,holidays=0,last=start
-  for(let t=start+(v.include==='yes'?0:day);t<=end&&count<target;t+=day){
+  const step=v.mode==='2'?-day:day,windowed=v.mode==='3'
+  const min=windowed?num('min',target,1,0):0
+  let count=0,off=0,holidays=0,last=start,early=start
+  for(let t=start+(v.include==='yes'?0:step);t<=end&&count<target;t+=step){
    if(t>Date.UTC(2199,11,31))throw Error('Result falls after 2199.')
+   if(t<Date.UTC(1900,0,1))throw Error('Result before 1900.')
+   if(v.region&&v.region!=='Manual only'&&(t<Date.UTC(2026,0,1)||t>=Date.UTC(2029,0,1)))throw Error('Holiday presets cover 2026 through 2028. Switch to Manual only for other dates.')
    last=t
    if(weekend.includes(new Date(t).getUTCDay()))off++
    else if(closed.has(t))holidays++
-   else count++
+   else {count++;if(count===min)early=t}
   }
-  return [...(alt?[['Due date',new Date(last).toISOString().slice(0,10)]]:[]),['Business days',String(count)],['Weekend days',String(off)],['Other closures',String(holidays)],['Calendar days counted',String(count+off+holidays)]]
+  return [...(windowed?[['Latest',new Date(last).toISOString().slice(0,10)],['Earliest',new Date(early).toISOString().slice(0,10)]]:alt?[['Due date',new Date(last).toISOString().slice(0,10)]]:[]),['Business days',String(count)],['Weekend days',String(off)],['Other closures',String(holidays)],['Calendar days counted',String(count+off+holidays)]]
  }
  }
 }

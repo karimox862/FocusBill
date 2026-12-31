@@ -36,3 +36,15 @@
  .toolkit label{font-size:13px}
 }
 @media(max-width:375px){.toolkit .inputs:has(input[type=date]){grid-template-columns:1fr}}
+.planner{background:#f5f8ff;border:1px solid #dfe6f3;border-radius:20px;padding:clamp(14px,3vw,30px);margin:22px auto;color:#0c214a;line-height:1.6}
+.planner h2{font-size:clamp(23px,3vw,32px);font-weight:700;letter-spacing:-.035em}
+.planner p{margin:10px 0;color:#425372}
+.planner button,.planner a{display:inline-block;margin:4px 6px 4px 0;border-radius:10px;padding:10px 14px;background:#143bb0;color:white;font-weight:600;font-size:15px}
+.planner button:disabled{opacity:.4}
+.planner textarea,.planner input{display:block;width:100%;border:1px solid #ccd5eb;border-radius:10px;padding:10px;margin:6px 0;background:white}
+.planner output{display:block;padding:18px;background:#fff;border-left:4px solid #087866;font-size:18px}
+.planner .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;margin:15px auto}
+.planner .days button{margin:0;padding:10px 0;background:#ffebdc;color:#853817}
+.planner [data-kind=Outside]{visibility:hidden}
+.planner .days [data-kind=Workday]{background:#dce9ff;color:#153baa}
+.planner .days [data-kind=Window]{background:#00685c;color:white}

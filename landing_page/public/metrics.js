@@ -16,6 +16,7 @@
       return;
     }
   } catch { return; }
+  if (!['www.focusbill.me','focusbill.me'].includes(location.hostname) || /[.]preview[.]chatgpt[.]site$|[.]vercel[.]app$/.test((document.referrer.split('/')[2]||''))) return;
   let choice;
   try { choice = localStorage.getItem(key); } catch { return; }
   const panel = document.createElement('aside');
@@ -85,20 +86,24 @@
     document.head.append(script);
     document.addEventListener('click', e=>{
       const link = e.target.closest('a');
+      if(link?.origin===location.origin){
+        if(/^\/(blog|pulse)\//.test(location.pathname)&&/^\/(tools\/|invoice-generator|billable-hours)/.test(link.pathname)) tag('event','article_to_tool',{source_path:location.pathname});
+        if(link.pathname.startsWith('/downloads/'))tag('event','resource_download',{resource:link.pathname});
+      }
       if (link?.hostname === 'chromewebstore.google.com' && link.pathname.split('/').includes('glplibjdioejcpplfcighonmllnmhall')) tag('event','chrome_store_click',{source_path:location.pathname});
     },true);
     // Only record completed tool actions. Never forward invoice or session values.
     // Hydration may finish before this script loads. Only count with prior consent.
     if (choice === 'yes' && performance.getEntriesByName('invoice_hours_imported','mark').length)
       tag('event','invoice_hours_imported',{source_path:location.pathname});
-    for (const event of ['invoice_hours_imported','invoice_pdf_created','focus_round_started','focus_round_completed']) {
+    for (const event of ['result_copied','excel_export','csv_export','invoice_hours_imported','invoice_pdf_created','focus_round_started','focus_round_completed']) {
       window.addEventListener(event,()=>tag('event',event,{source_path:location.pathname}));
     }
     const measured = new WeakSet();
     document.addEventListener('change',e=>{
       const calculator = e.target.closest('[data-billing-calculator]');
       if (calculator && !measured.has(calculator) && calculator.dataset.valid === 'true' &&
-          e.target.matches('input:valid')) {
+          e.target.matches('input:valid,textarea:valid,select:valid')) {
         measured.add(calculator);
         tag('event','calculator_use',{source_path:location.pathname});
       }

@@ -1,3 +1,5 @@
+import Card from '../../tools/Card'
+import '../../tools/tools.css'
 import Calculator from "../Calculator";
 import {pricing} from "../pricing";
 import {guides} from "../guides";
@@ -95,7 +97,9 @@ export default function Post(props:Props){
       {p.slug==="time-clock-calculator-lunch-break" ? null : interactive ? <Calculator key={p.slug} slug={p.slug}/> : <a className="inline-block text-[#001391] underline" href="/billable-hours-calculator.html">Try your own numbers in the free calculator</a>}
       {p.sections.map(([question,answer])=><section className="pt-3" key={question}><h2 className="font-bold text-2xl mb-3">{question}</h2><p>{answer}</p></section>)}
     {release && <p><a className="underline text-[#001391]" href={release[2]}>{release[1]}</a></p>}
-    {p.slug==='freelance-day-rate'&&<a className="underline" href="/tools/hourly-to-daily-rate">Compare paid and reserved hours</a>}
+    {p.slug==='biweekly-timesheet-calculator'&&<div id="card"><Card/></div>}
+    {['biweekly-timesheet-calculator','time-clock-calculator-lunch-break','freelance-day-rate'].includes(p.slug)&&<div className="planner"><a href="/tools/time-to-decimal-calculator#batch">Convert timesheets</a><a href="/tools/resources">Get free worksheets</a><a href="/tools/project-profitability">Check project profit</a></div>}
+    {p.slug==='freelance-day-rate' &&<a className="underline" href="/tools/hourly-to-daily-rate">Compare paid and reserved hours</a>}
     {p.slug==='freelance-writer-per-word-rate'&&<a className="underline" href="/tools/freelance-writing-price-calculator">Price research, writing and revisions</a>}
     </article>
     <div className="my-12"><CTA/></div>
