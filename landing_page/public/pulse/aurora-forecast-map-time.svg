@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<defs><linearGradient id="a" x2="0" y2="1"><stop stop-color="#15e9bb" stop-opacity="0"/><stop offset="1" stop-color="#7affbe"/></linearGradient><linearGradient id="b" x2=".4" y2="1"><stop stop-color="#101334"/><stop offset="1" stop-color="#124563"/></linearGradient></defs>
+<path fill="url(#b)" d="M0 0H1200V675H0Z"/>
+<path fill="url(#a)" d="M0 290H1200V350Q960 550 800 490T330 530Q120 600 0 420Z"/>
+<path fill="url(#a)" opacity=".65" d="M0 320H1200V560Q940 400 740 540T0 480Z"/>
+<path fill="#0d1934" d="M0 600L200 512 370 606 440 590 600 638 920 537 985 571 1120 493 1200 558V675H0Z"/>
+<g font-family="DejaVu Sans,sans-serif" fill="white" text-anchor="middle"><text x="600" y="90" font-size="27" letter-spacing="6" fill="#85ffcc">PULSE / AURORA FORECAST</text>
+<g font-size="78" font-weight="bold"><text x="252" y="245">20:52</text><text x="948" y="245">21:33</text></g>
+<path stroke="#94ffd1" stroke-width="5" fill="none" d="M420 222H780l-19 -18m19 18-19 18"/>
+<text x="600" y="194" font-size="32">41 minutes</text>
+<g font-size="28"><text x="252" y="302">Observation (UTC)</text><text x="948" y="302">Forecast (UTC)</text></g></g></svg>

@@ -1,5 +1,40 @@
 [
  {
+  "slug": "aurora-forecast-map-time",
+  "title": "How to read NOAA’s aurora forecast map before heading outside",
+  "category": "Science",
+  "date": "2026-12-31",
+  "alt": "A clock diagram shows a 41-minute gap from observation at 20:52 UTC to forecast at 21:33 UTC above a green aurora.",
+  "summary": "Use the forecast time to decide when to look. The observation time tells you when the solar wind was measured. Even on NOAA’s 30-minute aurora map, those times can be more than half an hour apart.",
+  "sections": [
+   [
+    "Why does a 30-minute map show a 41-minute gap?",
+    "On December 31, 2026, one update in NOAA’s OVATION data showed an observation at 20:52 UTC and a forecast for 21:33 UTC. Count eight minutes to the next hour, then another 33. That gives 41 minutes of lead time.",
+    "NOAA describes a typical window of 30 to 90 minutes. The delay depends on how long the solar wind takes to travel from the observing point near L1 to Earth. Those 41 minutes tell you nothing about how long the lights will last."
+   ],
+   [
+    "Is the screenshot in your group chat still useful?",
+    "Suppose a friend forwards that map at 21:25 UTC. You have eight minutes until the forecast time. If you read the same message at 22:00 UTC, the forecast time passed 27 minutes ago. Open NOAA’s latest northern hemisphere map before making plans.",
+    "Compare both clocks in the same time zone. In the linked data file, Z means UTC. When a forecast crosses midnight, check the date too. For example, 00:10 UTC on January 1 is 7:10 p.m. on December 31 for someone five hours behind UTC."
+   ],
+   [
+    "Does the green oval have to cover my town?",
+    "No. NOAA says a bright aurora can sometimes be seen from up to 1,000 km away under favorable conditions. That distance is an upper example, not a viewing radius. The oval shows where the model places the aurora, with red indicating greater intensity.",
+    "For a US viewer, start with the northern hemisphere map. Check whether it will be dark at your location at the forecast time, then check local cloud cover. If the forecast is for daylight, a stronger color on the map will not make the lights visible. Check a fresh map after dark."
+   ]
+  ],
+  "sources": [
+   [
+    "NOAA Space Weather Prediction Center | Aurora 30-Minute Forecast and map key",
+    "https://www.swpc.noaa.gov/products/aurora-30-minute-forecast"
+   ],
+   [
+    "NOAA | Live OVATION data, sampled December 31, 2026 at forecast time 21:33 UTC. This file updates in place.",
+    "https://services.swpc.noaa.gov/json/ovation_aurora_latest.json"
+   ]
+  ]
+ },
+ {
   "slug": "flood-damage-inventory-home-office",
   "title": "How to make a flood damage inventory for your home office",
   "category": "Business",
