@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<rect width="1200" height="675" fill="#eff5ff"/><rect x="40" y="40" width="1120" height="595" rx="32" fill="white"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#10235b">
+<circle cx="118" cy="126" r="44" fill="#244de5"/><path d="M107 105v42l33-21Z" fill="white"/>
+<text x="192" y="121" font-size="45" font-weight="bold">45 minutes on Netflix</text><text x="194" y="163" font-size="25">Upper estimates for one device</text>
+<g fill="#edf1fb"><rect x="275" y="244" width="630" height="54" rx="12"/><rect x="275" y="365" width="630" height="54" rx="12"/><rect x="275" y="486" width="630" height="54" rx="12"/></g>
+<rect x="275" y="244" width="63" height="54" rx="12" fill="#00b798"/><rect x="275" y="365" width="270" height="54" rx="12" fill="#244de5"/><rect x="275" y="486" width="630" height="54" rx="12" fill="#ff976a"/>
+<path d="M875 230V555" stroke="#112457" stroke-width="4" stroke-dasharray="8 7"/>
+<text x="875" y="212" text-anchor="middle" font-size="25">5 GB left</text>
+<g font-size="32" font-weight="bold"><text x="95" y="282">Medium</text><text x="95" y="403">HD</text><text x="95" y="524">4K</text>
+<text x="938" y="282">0.525 GB</text><text x="938" y="403">2.25 GB</text><text x="938" y="524">5.25 GB</text></g>
+<text x="95" y="598" font-size="22">FocusBill Pulse   /   Netflix Help Center rates × 0.75 hours</text></g></svg>

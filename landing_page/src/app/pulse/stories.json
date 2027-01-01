@@ -1,5 +1,40 @@
 [
  {
+  "slug": "netflix-data-use-by-episode",
+  "title": "How much data does a Netflix episode use on a hotspot?",
+  "category": "Technology",
+  "date": "2027-01-01",
+  "alt": "A 45-minute stream can use up to 0.525 GB on Medium, 2.25 GB in HD or 5.25 GB in 4K. Bars compare those amounts against 5 GB remaining.",
+  "summary": "A 45-minute Netflix episode on a laptop can use up to 2.25 GB in HD or 5.25 GB in 4K. With 5 GB left on a phone hotspot, a single 4K episode could exceed your allowance. Check the playback profile before pressing play.",
+  "sections": [
+   [
+    "How do I estimate data for a specific episode?",
+    "If you are looking up The Twin or another series, start with the minutes shown for the episode you want to watch. The 45 minutes here is a sample runtime. Divide the minutes by 60, then multiply by the hourly rate for one device.",
+    "Netflix lists up to 0.7 GB per hour on Medium, 3 GB for HD on High and 7 GB for 4K on High. For a 45-minute episode, multiply each by 0.75. That gives 0.525 GB, 2.25 GB and 5.25 GB respectively. These are planning estimates at the top of each range. Auto can change the quality as the connection changes."
+   ],
+   [
+    "Can I watch two episodes with 5 GB left?",
+    "Suppose the first episode runs 48 minutes and the second runs 54. Together they last 102 minutes, or 1.7 hours. At the HD upper rate, that comes to 5.1 GB. Two 45-minute episodes would come to 4.5 GB. Those extra 12 minutes can change your decision.",
+    "For a 5 GB allowance with 1 GB reserved for other tasks, budget 4 GB for streaming. At 3 GB per hour, that buys 80 minutes at the upper rate. Switching to Medium for both episodes brings the 102-minute estimate down to 1.19 GB. Check the hotspot balance separately if your carrier sets a tethering limit."
+   ],
+   [
+    "Which setting should I change for a laptop?",
+    "Open Netflix in a browser, go to Account, select Profiles, choose the profile you plan to use and open Playback settings. Choose Medium to use the lower estimate above. The picture may look softer. Other profiles can have different settings.",
+    "A laptop can show a Wi-Fi connection while the phone supplying that connection uses mobile data. Check which network the laptop joined. If you watch directly in the phone app instead, use the mobile controls in the Netflix guide below."
+   ]
+  ],
+  "sources": [
+   [
+    "Netflix Help Center | Data per hour per device and profile controls, checked January 1, 2027",
+    "https://help.netflix.com/en/node/87"
+   ],
+   [
+    "FocusBill | Convert episode minutes to decimal hours",
+    "https://www.focusbill.me/tools/minutes-to-decimal-hours"
+   ]
+  ]
+ },
+ {
   "slug": "aurora-forecast-map-time",
   "title": "How to read NOAA’s aurora forecast map before heading outside",
   "category": "Science",
