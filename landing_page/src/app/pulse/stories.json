@@ -1,5 +1,40 @@
 [
  {
+  "slug": "college-football-bracket-no-reseeding",
+  "title": "Does the College Football Playoff reseed after an upset?",
+  "category": "Sports",
+  "date": "2027-01-01",
+  "alt": "The 8 or 9 winner plays seed 1 and the 5 or 12 winner plays seed 4. Those two quarterfinal winners meet in one semifinal.",
+  "summary": "No. The 2026–27 College Football Playoff keeps the original bracket through the final. To find a team’s next opponent, follow its line to the next game, even if the lowest remaining seed wins.",
+  "sections": [
+   [
+    "Who plays whom in the quarterfinals?",
+    "Start with the four teams that had byes. No. 1 faces the winner of 8 versus 9. No. 4 faces the winner of 5 versus 12. The winners of those two quarterfinals meet in one semifinal.",
+    "On the other side, No. 2 faces the winner of 7 versus 10, and No. 3 faces the winner of 6 versus 11. The two winners on that side meet in the other semifinal."
+   ],
+   [
+    "Could No. 1 play No. 12 before the final?",
+    "Yes, in a semifinal. Imagine No. 12 beats No. 5. No. 12 would play No. 4 next, even if No. 1 was still in the field. If No. 12 then beat No. 4 and No. 1 won its quarterfinal, they would meet one round before the title game. This is a hypothetical path, not a score update.",
+    "Try the same exercise with No. 11. Its quarterfinal opponent would be No. 3. Because that game sits on the opposite side of the draw, No. 11 could meet No. 1 only in the final."
+   ],
+   [
+    "How many picks should a complete bracket have?",
+    "Count four first-round games, four quarterfinals, two semifinals and one final. That gives 11 picks for 12 teams. A quick check is that each game eliminates one team, so 11 losses leave one champion.",
+    "If you start filling in a bracket at the quarterfinals, you have seven games to pick. Write the winner of each game in the next connected space. If you have sorted the four semifinalists by seed, go back to the original lines before comparing your picks."
+   ]
+  ],
+  "sources": [
+   [
+    "College Football Playoff | 2026–27 format and quarterfinal pairings",
+    "https://collegefootballplayoff.com/sports/2024/5/29/12-team-format.aspx"
+   ],
+   [
+    "College Football Playoff | Official 2026–27 bracket, seeds set December 6, 2026",
+    "https://collegefootballplayoff.com/sports/2026/8/9/bracket"
+   ]
+  ]
+ },
+ {
   "slug": "netflix-data-use-by-episode",
   "title": "How much data does a Netflix episode use on a hotspot?",
   "category": "Technology",
