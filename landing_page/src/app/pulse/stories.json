@@ -1,5 +1,44 @@
 [
  {
+  "slug": "ai-chat-timesheet-check",
+  "title": "How to check a timesheet with AI chat without sharing client data",
+  "category": "Technology",
+  "date": "2027-01-02",
+  "alt": "Three fictional 20-minute sessions at $90 per hour total $90. Rounding each to 0.33 hours gives $89.10, a 90-cent difference.",
+  "summary": "Ask for a formula using invented entries. Keep the real timesheet in your own spreadsheet and test the formula on a row you can check by hand. Three 20-minute sessions make a useful test because rounding too early can quietly change the bill.",
+  "sections": [
+   [
+    "What can I ask without uploading the file?",
+    "Try this prompt with a blank example. “In a spreadsheet, B2 through B4 contain whole minutes. Each cell holds 20. C2 holds a rate of 90 dollars per hour. Write a formula for the total fee. Round only the final amount to cents. Show the units and the expected result.”",
+    "The example needs no client name, meeting date, project description or real rate. Even after removing a name, a distinctive task and date could identify a project. NIST describes how separate details can reveal sensitive information when combined. If your agreement restricts AI use, follow it and use the calculation below directly."
+   ],
+   [
+    "Why does one formula give $89.10 instead of $90?",
+    "If you round 20 divided by 60 to two decimal places, you get 0.33 hours. Repeat that three times and the sheet bills 0.99 hours. At $90 per hour, that comes to $89.10.",
+    "For a contract that bills actual minutes at one rate, use =ROUND(SUM(B2:B4)/60*C2,2). The three entries add up to 60 minutes, which is exactly one hour and $90. If you display 0.33 but the underlying value still holds the full fraction, the display alone does not cause this error. Check the formula before changing it."
+   ],
+   [
+    "How do I test the answer before invoicing?",
+    "Replace the last 20 with 35. The total should become 75 minutes, or 1.25 hours, and the fee should be $112.50. A formula that still returns $90 may contain a fixed value or point at the wrong cells. OpenAI describes why a plausible answer can still be wrong.",
+    "Check that your own spreadsheet stores whole minutes before copying the formula. A duration like 0:20 is a different input. For an independent check, enter 0:20, 0:20 and 0:35 on separate lines in the linked converter. Set the rate to 90 and the rounding interval to one minute. If your agreement requires rounding each visit or using different rates, calculate those entries under their own rules."
+   ]
+  ],
+  "sources": [
+   [
+    "NIST | Generative AI Profile, section 2.4 on data privacy, July 2024",
+    "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+   ],
+   [
+    "OpenAI | Why language models hallucinate, September 5, 2025",
+    "https://openai.com/index/why-language-models-hallucinate/"
+   ],
+   [
+    "FocusBill | Check a list of durations and compare rounding",
+    "https://www.focusbill.me/tools/time-to-decimal-calculator#batch"
+   ]
+  ]
+ },
+ {
   "slug": "college-football-bracket-no-reseeding",
   "title": "Does the College Football Playoff reseed after an upset?",
   "category": "Sports",

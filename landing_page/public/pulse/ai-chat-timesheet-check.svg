@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<rect width="1200" height="675" fill="#eef3ff"/><rect x="40" y="40" width="1120" height="595" rx="34" fill="white"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#102552"><text x="93" y="113" font-size="25" fill="#2048c7">FOCUSBILL PULSE   /   TIMESHEET CHECK</text>
+<text x="90" y="193" font-weight="bold" font-size="52">Where did the 90 cents go?</text>
+<g transform="translate(135 286)" stroke="#274fd2" stroke-width="12" fill="none"><circle r="44" stroke="#dee8ff"/><path d="M0 -44 A44 44 0 0 1 38 22"/></g>
+<text x="213" y="299" font-size="37">3 × 20 minutes at $90 per hour</text>
+<rect x="90" y="366" width="490" height="216" rx="24" fill="#fff2e3"/><rect x="610" y="366" width="500" height="216" rx="24" fill="#d5f8ef"/>
+<g font-size="28" text-anchor="middle"><text x="335" y="420">Round each entry</text><text x="860" y="420">Add minutes first</text><text x="335" y="544">3 × 0.33 hours</text><text x="860" y="544">60 minutes = 1 hour</text>
+<g font-size="59" font-weight="bold"><text x="335" y="496">$89.10</text><text x="860" y="496" fill="#006451">$90.00</text></g></g></g></svg>
